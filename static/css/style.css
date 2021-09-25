@@ -17,6 +17,15 @@
   box-sizing: border-box;
 }
 
+a {
+  color: var(--sub-color);
+  transition: 0.25s;
+}
+
+a:hover {
+  color: var(--text-color);
+}
+
 div {
   display: block;
 }
@@ -68,6 +77,12 @@ body {
 
 :-webkit-scrollbar-track {
   background: 0 0;
+}
+
+::placeholder {
+  color: var(--sub-color);
+  opacity: 1;
+  /* Firefox */
 }
 
 .button {
@@ -171,208 +186,87 @@ input {
   outline: none;
 }
 
-/*
-* Skeleton V2.0.4
-* Copyright 2014, Dave Gamache
-* www.getskeleton.com
-* Free to use under the MIT license.
-* http://www.opensource.org/licenses/mit-license.php
-* 12/9/2014
-* Sass Version by Seth Coelen https://github.com/whatsnewsaes
-*/
-.u-full-width {
+.main {
+  display: flex;
+  justify-content: center;
+}
+
+.center {
+  max-width: 1080px;
+  display: grid;
+  grid-auto-flow: row;
+  min-height: 100vh;
+  padding: 2rem;
+  gap: 2rem;
+  z-index: 999;
+  align-items: center;
+  grid-template-rows: auto 1fr auto;
+  padding: 2rem;
   width: 100%;
-  box-sizing: border-box;
 }
 
-.u-max-full-width {
-  max-width: 100%;
-  box-sizing: border-box;
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.25rem;
+  align-items: center;
+}
+.navbar .logo {
+  display: grid;
+}
+.navbar .title {
+  font-size: 2rem;
+  font-weight: bold;
+}
+.navbar .desc {
+  color: var(--sub-color);
+}
+.navbar .menu {
+  display: flex;
+  justify-content: space-evenly;
+  gap: 2rem;
+  flex-flow: row wrap;
+}
+.navbar .menu .item {
+  font-size: 1rem;
 }
 
-.u-pull-right {
-  float: right;
+.home-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+}
+.home-screen .row {
+  padding-top: 3rem;
+  display: flex;
+  gap: 1rem;
+}
+.home-screen .title {
+  font-size: 3rem;
+}
+.home-screen .text {
+  font-size: 1rem;
+  color: var(--sub-color);
 }
 
-.u-pull-left {
-  float: left;
+.register, .sign-in {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
 }
-
-.container {
-  position: relative;
-  width: 100%;
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 0 20px;
-  box-sizing: border-box;
+.register form, .sign-in form {
+  display: flex;
+  gap: 0.5rem;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
 }
-
-.column,
-.columns {
-  width: 100%;
-  float: left;
-  box-sizing: border-box;
-}
-
-@media (min-width: 400px) {
-  .container {
-    width: 85%;
-    padding: 0;
-  }
-}
-@media (min-width: 550px) {
-  .container {
-    width: 80%;
-  }
-
-  .column,
-.columns {
-    margin-left: 4%;
-  }
-
-  .column:first-child,
-.columns:first-child {
-    margin-left: 0;
-  }
-
-  .one.column,
-.one.columns {
-    width: 4.6666666667%;
-  }
-
-  .two.columns {
-    width: 13.3333333333%;
-  }
-
-  .three.columns {
-    width: 22%;
-  }
-
-  .four.columns {
-    width: 30.6666666667%;
-  }
-
-  .five.columns {
-    width: 39.3333333333%;
-  }
-
-  .six.columns {
-    width: 48%;
-  }
-
-  .seven.columns {
-    width: 56.6666666667%;
-  }
-
-  .eight.columns {
-    width: 65.3333333333%;
-  }
-
-  .nine.columns {
-    width: 74%;
-  }
-
-  .ten.columns {
-    width: 82.6666666667%;
-  }
-
-  .eleven.columns {
-    width: 91.3333333333%;
-  }
-
-  .twelve.columns {
-    width: 100%;
-    margin-left: 0;
-  }
-
-  .one-third.column {
-    width: 30.6666666667%;
-  }
-
-  .two-thirds.column {
-    width: 65.3333333333%;
-  }
-
-  .one-half.column {
-    width: 48%;
-  }
-
-  .offset-by-one.column,
-.offset-by-one.columns {
-    margin-left: 8.6666666667%;
-  }
-
-  .offset-by-two.column,
-.offset-by-two.columns {
-    margin-left: 17.3333333333%;
-  }
-
-  .offset-by-three.column,
-.offset-by-three.columns {
-    margin-left: 26%;
-  }
-
-  .offset-by-four.column,
-.offset-by-four.columns {
-    margin-left: 34.6666666667%;
-  }
-
-  .offset-by-five.column,
-.offset-by-five.columns {
-    margin-left: 43.3333333333%;
-  }
-
-  .offset-by-six.column,
-.offset-by-six.columns {
-    margin-left: 52%;
-  }
-
-  .offset-by-seven.column,
-.offset-by-seven.columns {
-    margin-left: 60.6666666667%;
-  }
-
-  .offset-by-eight.column,
-.offset-by-eight.columns {
-    margin-left: 69.3333333333%;
-  }
-
-  .offset-by-nine.column,
-.offset-by-nine.columns {
-    margin-left: 78%;
-  }
-
-  .offset-by-ten.column,
-.offset-by-ten.columns {
-    margin-left: 86.6666666667%;
-  }
-
-  .offset-by-eleven.column,
-.offset-by-eleven.columns {
-    margin-left: 95.3333333333%;
-  }
-
-  .offset-by-one-third.column,
-.offset-by-one-third.columns {
-    margin-left: 34.6666666667%;
-  }
-
-  .offset-by-two-thirds.column,
-.offset-by-two-thirds.columns {
-    margin-left: 69.3333333333%;
-  }
-
-  .offset-by-one-half.column,
-.offset-by-one-half.column {
-    margin-left: 52%;
-  }
-}
-.container:after,
-.row:after,
-.u-cf {
-  content: "";
-  display: table;
-  clear: both;
+.register form .input[password], .sign-in form .input[password] {
+  -webkit-text-security: disc;
 }
 
 /*# sourceMappingURL=style.css.map */

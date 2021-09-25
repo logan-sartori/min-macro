@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "sass": "sass ./src/sass/style.scss ./static/css/style.css"
+    "sassc": "sass ./src/sass/style.scss ./static/css/style.css",
+    "sassw": "sass --watch ./src/sass/style.scss ./static/css/style.css"
   },
   "repository": {
     "type": "git",
