@@ -1,0 +1,29 @@
+{
+  "name": "macro-track",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "sass": "sass ./src/sass/style.scss ./static/css/style.css"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/logan-sartori/macro-track.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/logan-sartori/macro-track/issues"
+  },
+  "homepage": "https://github.com/logan-sartori/macro-track#readme",
+  "devDependencies": {
+    "nodemon": "^2.0.13",
+    "sass": "^1.42.1"
+  },
+  "dependencies": {
+    "express": "^4.17.1",
+    "mongoose": "^6.0.7"
+  }
+}
