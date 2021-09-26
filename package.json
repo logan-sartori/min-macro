@@ -2,9 +2,9 @@
   "name": "macro-track",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "/backend/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev-start": "nodemon ./backend/server.js",
     "sassc": "sass ./src/sass/style.scss ./static/css/style.css",
     "sassw": "sass --watch ./src/sass/style.scss ./static/css/style.css"
   },

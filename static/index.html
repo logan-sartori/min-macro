@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <title>Min-Macro</title>
     <link rel="stylesheet" href="css/style.css" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script type="module" src="/js/min-macro.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
   </head>
   <body>
@@ -27,22 +29,22 @@
           </div>
         </div>
         <div class="page">
-          <div class="home-screen hidden">
+          <div class="home-screen">
             <div class="title">welcome to min-macro :)</div>
             <div class="text">sign-in to access macro tracker and food search</div>
             <div class="row">
-              <div class="button">register</div>
+              <div id="home-register" class="button">register</div>
               <div class="button">sign in</div>
             </div>
           </div>
-          <div class="register">
+          <div class="register  hidden">
             <div class="text">create min-macro user account</div>
             <form>
               <input type="text" placeholder="username">
               <input type="password" placeholder="password">
               <input type="password" placeholder="verify password">
             </form>
-            <div class="button">register</div>
+            <div id="register-button" class="button">register</div>
           </div>
           <div class="sign-in hidden">
             <div class="text">enter account info</div>
@@ -50,11 +52,11 @@
               <input type="text" placeholder="username">
               <input type="password" placeholder="password">
             </form>
-            <div class="button">sign-in</div>
+            <div id="sign-in-button" class="button">sign-in</div>
           </div>
         </div>
         <div class="footer">
-          <h4>developed by logan sartori</h4>
+          <h4>developed by logan sartori, inspired by monkeytype</h4>
         </div>
       </div>
     </div>
