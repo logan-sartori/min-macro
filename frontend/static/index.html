@@ -5,7 +5,7 @@
     <title>Min-Macro</title>
     <link rel="stylesheet" href="css/style.css" />
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-    <script type="module" src="/js/min-macro.js"></script>
+    <script type="module" src="/js/index.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
   </head>
   <body>
@@ -30,14 +30,14 @@
         </div>
         <div class="page">
           <div class="home-screen active">
-            <div class="title">welcome to min-macro :)</div>
+            <div class="title">welcome to min-macro!</div>
             <div class="text">sign-in to access macro tracker and food search</div>
             <div class="row">
-              <div id="home-register" class="button">register</div>
-              <div class="button">sign in</div>
+              <div id="home-register-button" class="button">register</div>
+              <div id="home-sign-in-button" class="button">sign in</div>
             </div>
           </div>
-          <div class="register hidden">
+          <div id="register" class="register hidden">
             <div class="text">create min-macro user account</div>
             <form>
               <input type="text" placeholder="username">
@@ -46,7 +46,7 @@
             </form>
             <div id="register-button" class="button">register</div>
           </div>
-          <div class="sign-in hidden">
+          <div id="sign-in" class="sign-in hidden">
             <div class="text">enter account info</div>
             <form>
               <input type="text" placeholder="username">

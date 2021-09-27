@@ -50,7 +50,6 @@ body {
   height: 0;
   opacity: 0;
   visibility: hidden;
-  padding: 10px;
   -webkit-transition: opacity 600ms, visibility 600ms;
   transition: opacity 600ms, visibility 600ms;
 }
@@ -115,6 +114,7 @@ body {
   border-radius: var(--roundness);
   background: rgba(0, 0, 0, 0.1);
   text-align: center;
+  user-select: none;
   -webkit-user-select: none;
   align-content: center;
   height: min-content;
@@ -211,6 +211,7 @@ input {
 .main {
   display: flex;
   justify-content: center;
+  overflow: hidden;
 }
 
 .center {
@@ -276,6 +277,7 @@ input {
 }
 
 .register, .sign-in {
+  transition: transform 0.2s ease-in-out;
   display: flex;
   flex-direction: column;
   align-items: center;
