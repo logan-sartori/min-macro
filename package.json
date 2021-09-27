@@ -3,8 +3,9 @@
   "version": "1.0.0",
   "description": "",
   "main": "/backend/server.js",
+  "type": "module",
   "scripts": {
-    "dev-start": "nodemon ./backend/server.js"
+    "start": "nodemon ./backend/server.js"
   },
   "repository": {
     "type": "git",
@@ -22,7 +23,9 @@
     "sass": "^1.42.1"
   },
   "dependencies": {
+    "body-parser": "^1.19.0",
+    "cors": "^2.8.5",
     "express": "^4.17.1",
-    "mongoose": "^6.0.7"
+    "mongoose": "^6.0.8"
   }
 }
