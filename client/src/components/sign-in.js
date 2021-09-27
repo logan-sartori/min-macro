@@ -3,7 +3,7 @@ import React from 'react';
 
 const SignIn = () => {
     return (
-        <div id="sign-in" className="sign-in">
+        <div id="sign-in" className="sign-in fade">
             <div className="text">enter account info</div>
                 <form>
                     <input type="text" placeholder="username" />

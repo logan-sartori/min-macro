@@ -1,9 +1,15 @@
 import React from 'react';
+import { useHistory } from "react-router-dom";
 
 const Header = () => {
+    let history = useHistory();
+
+    const titleClick = () => {
+      history.push("/");
+    }
     return (
         <div className="navbar">
-          <div className="logo">
+          <div className="logo" onClick={titleClick}>
             <div id="nav-title" className="title">min-macro</div>
             <div className="desc">minimalist macro tracker</div>
           </div>

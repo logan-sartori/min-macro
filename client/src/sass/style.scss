@@ -50,22 +50,8 @@ body {
   background: var(--bg-color);
 }
 
-.hidden {
-  display: none;
-  height: 0;
-  opacity: 0;
-  visibility: hidden;
-  //padding: 10px;
-  -webkit-transition: opacity 600ms, visibility 600ms;
-  transition: opacity 600ms, visibility 600ms;
-}
-
-.active  {
-  display: block;
-  visibility: visible;
-  opacity: 1;
-  animation: fade .5s;
-  height:auto;
+.fade  {
+  animation: fade .75s ease-in-out;
 }
 
 @keyframes fade {
@@ -250,8 +236,8 @@ input {
   justify-content: space-between;
   font-size: 1.25rem;
   align-items: center;
-  cursor: pointer;
   .logo {
+    cursor: pointer;
     display: grid;
   }
   .title {
@@ -266,9 +252,6 @@ input {
     justify-content: space-evenly;
     gap: 2rem;
     flex-flow: row wrap;
-    .item {
-      font-size: 1rem;
-    }
   }
 }
 

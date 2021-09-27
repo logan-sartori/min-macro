@@ -45,21 +45,8 @@ body {
   background: var(--bg-color);
 }
 
-.hidden {
-  display: none;
-  height: 0;
-  opacity: 0;
-  visibility: hidden;
-  -webkit-transition: opacity 600ms, visibility 600ms;
-  transition: opacity 600ms, visibility 600ms;
-}
-
-.active {
-  display: block;
-  visibility: visible;
-  opacity: 1;
-  animation: fade 0.5s;
-  height: auto;
+.fade {
+  animation: fade 0.75s ease-in-out;
 }
 
 @keyframes fade {
@@ -233,9 +220,9 @@ input {
   justify-content: space-between;
   font-size: 1.25rem;
   align-items: center;
-  cursor: pointer;
 }
 .navbar .logo {
+  cursor: pointer;
   display: grid;
 }
 .navbar .title {
@@ -250,9 +237,6 @@ input {
   justify-content: space-evenly;
   gap: 2rem;
   flex-flow: row wrap;
-}
-.navbar .menu .item {
-  font-size: 1rem;
 }
 
 .home-screen {
