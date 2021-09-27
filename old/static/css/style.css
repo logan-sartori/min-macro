@@ -1,0 +1,298 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Mono&display=swap");
+:root {
+  --roundness: 0.5rem;
+  --font: "Roboto Mono";
+  --bg-color: #737373;
+  --main-color: #212222;
+  --caret-color: #212222;
+  --sub-color: #aaaaaa;
+  --text-color: #212222;
+  --error-color: #c82931;
+  --error-extra-color: #ac1823;
+  --colorful-error-color: #c82931;
+  --colorful-error-extra-color: #ac1823;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: var(--sub-color);
+  transition: 0.25s;
+}
+
+a:hover {
+  color: var(--text-color);
+}
+
+div {
+  display: block;
+}
+
+.ffscroll, html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--sub-color) transparent;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: var(--font);
+  color: var(--text-color);
+  overflow-x: hidden;
+  background: var(--bg-color);
+}
+
+.hidden {
+  display: none;
+  height: 0;
+  opacity: 0;
+  visibility: hidden;
+  -webkit-transition: opacity 600ms, visibility 600ms;
+  transition: opacity 600ms, visibility 600ms;
+}
+
+.active {
+  display: block;
+  visibility: visible;
+  opacity: 1;
+  animation: fade 0.5s;
+  height: auto;
+}
+
+@keyframes fade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+/* width */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: var(--sub-color);
+  transition: 0.25s;
+  border-radius: 2px !important;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: var(--main-color);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--sub-color);
+}
+
+:-webkit-scrollbar-track {
+  background: 0 0;
+}
+
+::placeholder {
+  color: var(--sub-color);
+  opacity: 1;
+  /* Firefox */
+}
+
+.button {
+  color: var(--text-color);
+  cursor: pointer;
+  transition: 0.25s;
+  padding: 0.4rem;
+  border-radius: var(--roundness);
+  background: rgba(0, 0, 0, 0.1);
+  text-align: center;
+  user-select: none;
+  -webkit-user-select: none;
+  align-content: center;
+  height: min-content;
+  height: -moz-min-content;
+  line-height: 1rem;
+}
+.button:hover {
+  color: var(--bg-color);
+  background: var(--text-color);
+  outline: none;
+}
+.button:focus {
+  color: var(--main-color);
+  background: var(--sub-color);
+  outline: none;
+}
+.button.active {
+  background: var(--main-color);
+  color: var(--bg-color);
+}
+.button.active:hover {
+  background: var(--text-color);
+  outline: none;
+}
+.button.active:focus {
+  color: var(--bg-color);
+  background: var(--main-color);
+  outline: none;
+}
+.button.disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.button.disabled:hover {
+  color: var(--text-color);
+  background: rgba(0, 0, 0, 0.1);
+  outline: none;
+}
+.button.disabled.active {
+  opacity: 0.5;
+  cursor: default;
+}
+.button.disabled.active:hover {
+  color: var(--bg-color);
+  background: var(--main-color);
+  outline: none;
+}
+
+input {
+  outline: none;
+  border: none;
+  border-radius: var(--roundness);
+  background: rgba(0, 0, 0, 0.1);
+  color: var(--text-color);
+  padding: 0.5rem;
+  font-size: 1rem;
+  line-height: 1rem;
+  font-family: var(--font);
+}
+
+.text-button {
+  transition: 0.25s;
+  color: var(--sub-color);
+  cursor: pointer;
+  margin-right: 0.25rem;
+  cursor: pointer;
+  outline: none;
+}
+.text-button.active {
+  color: var(--main-color);
+}
+.text-button:hover, .text-button:focus {
+  color: var(--text-color);
+}
+
+.icon-button {
+  display: grid;
+  grid-auto-flow: column;
+  align-content: center;
+  transition: 0.25s;
+  padding: 0.5rem;
+  border-radius: var(--roundness);
+  cursor: pointer;
+}
+.icon-button:hover {
+  color: var(--text-color);
+}
+.icon-button:focus {
+  color: var(--sub-color);
+  border: none;
+  outline: none;
+}
+
+.main {
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.center {
+  max-width: 1080px;
+  display: grid;
+  grid-auto-flow: row;
+  min-height: 100vh;
+  padding: 2rem;
+  gap: 2rem;
+  z-index: 999;
+  align-items: center;
+  grid-template-rows: auto 1fr auto;
+  padding: 2rem;
+  width: 100%;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.25rem;
+  align-items: center;
+  cursor: pointer;
+}
+.navbar .logo {
+  display: grid;
+}
+.navbar .title {
+  font-size: 2rem;
+  font-weight: bold;
+}
+.navbar .desc {
+  color: var(--sub-color);
+}
+.navbar .menu {
+  display: flex;
+  justify-content: space-evenly;
+  gap: 2rem;
+  flex-flow: row wrap;
+}
+.navbar .menu .item {
+  font-size: 1rem;
+}
+
+.home-screen {
+  transition: transform 0.2s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+}
+.home-screen .row {
+  padding-top: 3rem;
+  display: flex;
+  gap: 1rem;
+}
+.home-screen .title {
+  font-size: 3rem;
+}
+.home-screen .text {
+  font-size: 1rem;
+  color: var(--sub-color);
+}
+
+.register, .sign-in {
+  transition: transform 0.2s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+.register form, .sign-in form {
+  display: flex;
+  gap: 0.5rem;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+.register form .input[password], .sign-in form .input[password] {
+  -webkit-text-security: disc;
+}
+
+/*# sourceMappingURL=style.css.map */

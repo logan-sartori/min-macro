@@ -4,9 +4,7 @@
   "description": "",
   "main": "/backend/server.js",
   "scripts": {
-    "dev-start": "nodemon ./backend/server.js",
-    "sassc": "sass ./src/sass/style.scss ./static/css/style.css",
-    "sassw": "sass --watch ./src/sass/style.scss ./static/css/style.css"
+    "dev-start": "nodemon ./backend/server.js"
   },
   "repository": {
     "type": "git",
