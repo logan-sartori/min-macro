@@ -1,6 +1,8 @@
+import { toggleView } from "../util.js";
 
 export function setHomeRegisterButton() {
     $("#home-register").click(() => {
-        $(".home-screen").addClass("hidden");
+        toggleView(".home-screen");
+        toggleView(".register");
     });
 }

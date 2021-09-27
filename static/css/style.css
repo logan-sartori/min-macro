@@ -46,9 +46,31 @@ body {
 }
 
 .hidden {
-  display: none !important;
+  display: none;
+  height: 0;
+  opacity: 0;
+  visibility: hidden;
+  padding: 10px;
+  -webkit-transition: opacity 600ms, visibility 600ms;
+  transition: opacity 600ms, visibility 600ms;
 }
 
+.active {
+  display: block;
+  visibility: visible;
+  opacity: 1;
+  animation: fade 0.5s;
+  height: auto;
+}
+
+@keyframes fade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
 /* width */
 ::-webkit-scrollbar {
   width: 7px;
@@ -210,6 +232,7 @@ input {
   justify-content: space-between;
   font-size: 1.25rem;
   align-items: center;
+  cursor: pointer;
 }
 .navbar .logo {
   display: grid;
