@@ -1,8 +1,10 @@
 GET http://localhost:3000/users
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImxvZ3VydCIsInBhc3N3b3JkIjoiJDJiJDEwJHVKMzRFa1B2Qk9QUFo5T3pEbWNiSC5MTFJ4NXBjVGtMRk5LRG1HZk8vYThNZE15OXBpRW9HIiwiaWF0IjoxNjMyNzk5ODIwfQ.aKeDe-tlRlwh-3-4MMg0awPG2znKDErRYQoLo5-b3EE
 ### 
+GET http://localhost:3000/users
 
-POST http://localhost:3000/register
+###
+POST http://localhost:3000/api/register
 Content-Type: application/json
 
 {
@@ -11,7 +13,7 @@ Content-Type: application/json
 }
 ###
 
-POST http://localhost:3000/signin
+POST http://localhost:3000/api/signin
 Content-Type: application/json
 
 {
