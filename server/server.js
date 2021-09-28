@@ -4,12 +4,15 @@ const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const connectToDatabase = require('./db.js');
 const User = require('./models/user.js');
+const cors = require('cors');
+
 require('dotenv').config()
 
 connectToDatabase();
 
 const app = express();
 app.use(express.json());
+app.use(cors());
 
 const port = 3000;
 
@@ -55,12 +58,17 @@ app.post("/api/signin", async (req, res) => {
 
     try {
         if (await bcrypt.compare(password, user.password)) {
-            const accessToken = jwt.sign(user, process.env.ACCESS_TOKEN_SECRET);
-            res.json({ accessToken: accessToken });
+            const tok = jwt.sign(user.toJSON(), process.env.ACCESS_TOKEN_SECRET);
+            const u = {
+                token: tok,
+                username: user.username
+            }
+            res.json(u);
         } else {
-            res.send("not allowed")
+            res.send({error: "incorrect password"});
         } 
-    } catch {
+    } catch (e) {
+        console.log(e);
         res.status(500).send()
     }
 });

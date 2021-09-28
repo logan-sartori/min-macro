@@ -1,13 +1,17 @@
-import React from 'react';
+import React, {useState} from 'react';
 import './style.css';
 import Header from './components/header';
 import Footer from './components/footer';
 import Home from './components/home';
 import Register from './components/register';
 import SignIn from './components/sign-in';
+import Track from './components/track';
+import Storage from './util/storageUtil';
 import {BrowserRouter as Router, Switch, Route, Redirect } from 'react-router-dom';
 
 function App() {
+
+  const [user, setUser] = useState(null);
 
   return (
     <Router>
@@ -18,6 +22,11 @@ function App() {
             <Route exact path="/" component={Home} />
             <Route path="/register" component={Register} />
             <Route path="/signin" component={SignIn} />
+            {
+              Storage.loadUser() || user ? (
+                <Route path="/track" component={Track} />
+              ) : (<Redirect to="/" />)
+            }
             <Route render={() => <Redirect to={{pathname: "/"}} />} />
           </Switch>
           <Footer />
