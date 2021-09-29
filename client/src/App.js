@@ -6,7 +6,7 @@ import Home from './components/home';
 import Register from './components/register';
 import SignIn from './components/sign-in';
 import Track from './components/track';
-import Storage from './util/storageUtil';
+import {loadUser} from './util/storageUtil';
 import {BrowserRouter as Router, Switch, Route, Redirect } from 'react-router-dom';
 
 function App() {
@@ -21,9 +21,11 @@ function App() {
           <Switch>
             <Route exact path="/" component={Home} />
             <Route path="/register" component={Register} />
-            <Route path="/signin" component={SignIn} />
+            <Route path="/signin">
+              <SignIn setUser={setUser} />
+            </Route>
             {
-              Storage.loadUser() || user ? (
+              loadUser() || user ? (
                 <Route path="/track" component={Track} />
               ) : (<Redirect to="/" />)
             }

@@ -5,7 +5,7 @@ const saveUser = (user) => localStorage.setItem(storageKeyUser, JSON.stringify(u
 const loadUser = () => JSON.parse(localStorage.getItem(storageKeyUser));
 const logoutUser = () => localStorage.removeItem(storageKeyUser);
 
-export default {
+export {
     saveUser,
     loadUser,
     logoutUser,

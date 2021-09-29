@@ -2,15 +2,13 @@
 import React, {useState} from 'react';
 
 import {signin} from '../services/auth';
-import Storage from '../util/storageUtil';
+import {saveUser} from '../util/storageUtil';
 
-const SignIn = (setUser) => {
+const SignIn = ({setUser}) => {
     const[info, setInfo] = useState({
         username: "",
         password: "",
     });
-
-    // const {username, password } = info;
     
     const handleChange = (e) => {
         setInfo({ ...info, [e.target.name]: e.target.value});
@@ -20,6 +18,7 @@ const SignIn = (setUser) => {
         if (info.username !== "" && info.password !== "") {
             const user = await signin(info);
             console.log(user);
+
             setUser(user);
         }
     }
