@@ -1,10 +1,12 @@
 
 import React, {useState} from 'react';
-
+import { useHistory } from "react-router-dom";
 import {signin} from '../services/auth';
 import {saveUser} from '../util/storageUtil';
 
 const SignIn = ({setUser}) => {
+
+    const history = useHistory();
     const[info, setInfo] = useState({
         username: "",
         password: "",
@@ -17,9 +19,11 @@ const SignIn = ({setUser}) => {
     const handleSubmit = async (e) => {
         if (info.username !== "" && info.password !== "") {
             const user = await signin(info);
-            console.log(user);
-            
-            setUser(user);
+            if (user.token !== "") {
+                setUser(user);
+                saveUser(user);
+                history.push("/track");
+            }
         }
     }
 
