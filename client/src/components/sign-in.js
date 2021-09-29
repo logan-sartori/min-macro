@@ -18,7 +18,7 @@ const SignIn = ({setUser}) => {
         if (info.username !== "" && info.password !== "") {
             const user = await signin(info);
             console.log(user);
-
+            
             setUser(user);
         }
     }
