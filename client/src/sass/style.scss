@@ -171,6 +171,13 @@ input {
   font-size: 1rem;
   line-height: 1rem;
   font-family: var(--font);
+  &.error {
+    border: solid 2px var(--error-color);
+  }
+}
+
+.error-text {
+  color: var(--error-color);
 }
 
 .text-button {

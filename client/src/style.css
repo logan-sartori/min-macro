@@ -161,6 +161,13 @@ input {
   line-height: 1rem;
   font-family: var(--font);
 }
+input.error {
+  border: solid 2px var(--error-color);
+}
+
+.error-text {
+  color: var(--error-color);
+}
 
 .text-button {
   transition: 0.25s;

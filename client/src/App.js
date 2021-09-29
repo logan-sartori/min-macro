@@ -18,7 +18,7 @@ function App() {
     if (signedInUser) {
       setUser(signedInUser);
     }
-  }); 
+  }, []); 
 
   return (
     <Router>
