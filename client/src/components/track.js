@@ -1,8 +1,8 @@
 import React from 'react';
 
-const Track = () => {
+const Track = ({user}) => {
     return (
-        <h1>This is the track page</h1>
+        <h1>{user}</h1>
     )
 }
 

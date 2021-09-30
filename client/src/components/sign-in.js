@@ -1,53 +1,28 @@
 
-import React, {useEffect, useState} from 'react';
+import React, {useState} from 'react';
 import { useHistory } from "react-router-dom";
 import {signin} from '../services/auth';
 import {saveUser} from '../util/storageUtil';
 
 const SignIn = ({setUser}) => {
     const history = useHistory();
-
-    useEffect(() => {
-        if (!error) {
-            handleSignIn();
-        }
-    }, [error])
-
+    const [error, setError] = useState(false);
     const[info, setInfo] = useState({
         username: "",
         password: "",
     });
-
-    const [error, setError] = useState(false);
 
     const handleChange = (e) => {
         setError(false);
         setInfo({ ...info, [e.target.name]: e.target.value});
     }
 
-    const isError = (inf) => {
-        const {username, password} = inf;
-        if (username === "" && password === "") {
-            return true;
-        } else if (username === "") {
-            return true;
-        } else if (password === "") {
-            return true
-        }
-        return false;
-    }
-
-    const handler = () => {
-        setError(isError(info), () => {
-            if (!error) handleSignIn();
-        });
-    }
-
-    const handleSignIn = async (e) => {
+    const handleSignIn = async () => {
         const res = await signin(info);
-        console.log(res);
-        if (res.error !== "") {
-            await setUser(res);
+        console.log(res.username);
+        if (!res.error) {
+            setUser(res);
+            console.log(res)
             saveUser(res);
             history.push("/track");
         } else {
@@ -63,7 +38,7 @@ const SignIn = ({setUser}) => {
                 <input className={error ? "error" : ""} name="username" onChange={handleChange} type="text" placeholder="username" />
                 <input className={error ? "error" : ""} name="password" onChange={handleChange} type="password" placeholder="password" />
             </form>
-            <div id="sign-in-button" onClick= {handler} className="button">sign-in</div>
+            <div id="sign-in-button" onClick= {handleSignIn} className="button">sign-in</div>
         </div>
     );
 }

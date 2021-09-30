@@ -11,7 +11,7 @@ import {loadUser} from './util/storageUtil';
 import {BrowserRouter as Router, Switch, Route, Redirect } from 'react-router-dom';
 
 function App() {
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState();
 
   useEffect(() => {
     const signedInUser = loadUser();
@@ -33,10 +33,10 @@ function App() {
             </Route> 
             {
               loadUser() || user !== null ? ([
-                <Route key="1" path="/account">
-                  <Account setUser={setUser}/>
+                <Route key="account" path="/account">
+                  <Account setUser={setUser} />
                 </Route>,
-                <Route key="2" path="/track" component={Track} />
+                <Route user={user} key="track" path="/track" component={Track} />
               ]) : (<Redirect to="/" />)
             }
             <Route render={() => <Redirect to={{pathname: "/"}} />} />

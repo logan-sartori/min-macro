@@ -30,7 +30,7 @@ app.post("/api/register", async (req, res) => {
     const existingUser = await User.findOne({username});
 
     if (existingUser) {
-        res.status(409).send();
+        res.status(409).send({error: "username already exists"});
     } else {
         try {
             const hashedPassword = await bcrypt.hash(password, 10)
@@ -53,7 +53,7 @@ app.post("/api/signin", async (req, res) => {
     const user = await User.findOne({username});
 
     if (!user) {
-        return res.status(400).send("cannot find user")
+        return res.status(400).json({error: "invalid log in"})
     }
 
     try {
@@ -65,7 +65,7 @@ app.post("/api/signin", async (req, res) => {
             }
             res.json(u);
         } else {
-            res.send({error: "incorrect password"});
+            res.status(400).json({error: "invalid log in"});
         } 
     } catch (e) {
         console.log(e);
