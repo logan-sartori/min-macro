@@ -1,5 +1,5 @@
 
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import { useHistory } from "react-router-dom";
 import {signin} from '../services/auth';
 import {saveUser} from '../util/storageUtil';
@@ -22,7 +22,6 @@ const SignIn = ({setUser}) => {
         console.log(res.username);
         if (!res.error) {
             setUser(res);
-            console.log(res)
             saveUser(res);
             history.push("/track");
         } else {

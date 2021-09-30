@@ -8,10 +8,11 @@ import SignIn from './components/sign-in';
 import Track from './components/track';
 import Account from './components/account';
 import {loadUser} from './util/storageUtil';
+import Search from './components/search';
 import {BrowserRouter as Router, Switch, Route, Redirect } from 'react-router-dom';
 
 function App() {
-  const [user, setUser] = useState();
+  const [user, setUser] = useState(null);
 
   useEffect(() => {
     const signedInUser = loadUser();
@@ -24,18 +25,19 @@ function App() {
     <Router>
       <div className="main">
         <div className="center">
-          <Header showMenu={loadUser() || user} />
+          <Header />
           <Switch>
             <Route exact path="/" component={Home} />
             <Route path="/register" component={Register} />
             <Route path="/signin">
               <SignIn setUser={setUser} />
-            </Route> 
+            </Route>  
             {
-              loadUser() || user !== null ? ([
+              user || loadUser() ? ([
                 <Route key="account" path="/account">
                   <Account setUser={setUser} />
                 </Route>,
+                <Route key="search" path="/search" component={Search} />,
                 <Route user={user} key="track" path="/track" component={Track} />
               ]) : (<Redirect to="/" />)
             }

@@ -3,11 +3,12 @@ import React from 'react';
 import { useHistory } from "react-router-dom";
 
 const Account = ({setUser}) => {
+
     const history = useHistory();
     const handleClick = () => {
         localStorage.clear();
         setUser(null);
-        history.push("/signin");
+        history.push("/");
     }
 
     return (

@@ -13,6 +13,9 @@ const Header = () => {
     const trackClick = () => {
       history.push("/track");
     }
+    const searchClick = () => {
+      history.push("/search");
+    }
     return (
         <div className="navbar">
           <div className="logo" onClick={titleClick}>
@@ -21,7 +24,7 @@ const Header = () => {
           </div>
           <div className="menu">
             <div className="item">
-              <div className="text-button">search</div>
+              <div className="text-button" onClick={searchClick}>search</div>
             </div>
             <div className="item">
               <div className="text-button" onClick={trackClick}>track</div>
