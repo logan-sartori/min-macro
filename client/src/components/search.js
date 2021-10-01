@@ -1,10 +1,11 @@
-
-import React from 'react';
+import React from "react";
 
 const Search = () => {
-    return (
-        <h1>search page</h1>
-    )
-}   
+  return (
+    <div className="fade">
+      <h1>search page</h1>
+    </div>
+  );
+};
 
-export default Search
+export default Search;

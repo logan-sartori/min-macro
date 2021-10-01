@@ -107,6 +107,7 @@ body {
   height: min-content;
   height: -moz-min-content;
   line-height: 1rem;
+  min-width: 10rem;
 }
 .button:hover {
   color: var(--bg-color);
@@ -246,6 +247,10 @@ input.error {
   flex-flow: row wrap;
 }
 
+.footer {
+  color: var(--sub-color);
+}
+
 .home-screen {
   transition: transform 0.2s ease-in-out;
   display: flex;
@@ -267,14 +272,16 @@ input.error {
   color: var(--sub-color);
 }
 
-.register, .sign-in {
+.register,
+.sign-in {
   transition: transform 0.2s ease-in-out;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.5rem;
 }
-.register form, .sign-in form {
+.register form,
+.sign-in form {
   display: flex;
   gap: 0.5rem;
   flex-direction: column;
@@ -282,8 +289,31 @@ input.error {
   align-items: center;
   padding: 1rem;
 }
-.register form .input[password], .sign-in form .input[password] {
+.register form .input[password],
+.sign-in form .input[password] {
   -webkit-text-security: disc;
+}
+
+.account {
+  transition: transform 0.2s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+.account .user {
+  font-size: 1.5rem;
+}
+.account .title {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.track {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
 }
 
 /*# sourceMappingURL=style.css.map */

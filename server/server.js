@@ -1,12 +1,12 @@
-const express = require('express');
-const path = require('path');
-const bcrypt = require('bcrypt');
-const jwt = require('jsonwebtoken');
-const connectToDatabase = require('./db.js');
-const User = require('./models/user.js');
-const cors = require('cors');
+const express = require("express");
+const path = require("path");
+const bcrypt = require("bcrypt");
+const jwt = require("jsonwebtoken");
+const connectToDatabase = require("./db.js");
+const User = require("./models/user.js");
+const cors = require("cors");
 
-require('dotenv').config()
+require("dotenv").config();
 
 connectToDatabase();
 
@@ -21,74 +21,75 @@ app.use(express.static(path.join(__dirname, "../client/build")));
 console.log(__dirname);
 
 app.get("/users", authenticateToken, async (req, res) => {
-    const data = await User.find();
-    res.json(data);
+  const data = await User.find();
+  res.json(data);
 });
 
 app.post("/api/register", async (req, res) => {
-    const { username, password } = req.body;
-    const existingUser = await User.findOne({username});
+  const { username, password } = req.body;
+  const existingUser = await User.findOne({ username });
 
-    if (existingUser) {
-        res.status(409).send({error: "username already exists"});
-    } else {
-        try {
-            const hashedPassword = await bcrypt.hash(password, 10)
-            const user = new User({
-                username: username,
-                password: hashedPassword,
-            });
-            const savedUser = await user.save();
-            res.status(201).send({username: savedUser.username, password: savedUser.password})
-        } catch(e) {
-            console.log(e);
-            res.status(500).send();
-        }
+  if (existingUser) {
+    res.status(409).send({ error: "username already exists" });
+  } else {
+    try {
+      const hashedPassword = await bcrypt.hash(password, 10);
+      const user = new User({
+        username: username,
+        password: hashedPassword,
+      });
+      const savedUser = await user.save();
+      res
+        .status(201)
+        .send({ username: savedUser.username, password: savedUser.password });
+    } catch (e) {
+      console.log(e);
+      res.status(500).send();
     }
+  }
 });
 
 app.post("/api/signin", async (req, res) => {
-    const { username, password } = req.body;
+  const { username, password } = req.body;
 
-    const user = await User.findOne({username});
+  const user = await User.findOne({ username });
 
-    if (!user) {
-        return res.status(400).json({error: "invalid log in"})
+  if (!user) {
+    return res.status(400).json({ error: "invalid log in" });
+  }
+
+  try {
+    if (await bcrypt.compare(password, user.password)) {
+      const tok = jwt.sign(user.toJSON(), process.env.ACCESS_TOKEN_SECRET);
+      const u = {
+        token: tok,
+        username: user.username,
+      };
+      res.json(u);
+    } else {
+      res.status(400).json({ error: "invalid log in" });
     }
-
-    try {
-        if (await bcrypt.compare(password, user.password)) {
-            const tok = jwt.sign(user.toJSON(), process.env.ACCESS_TOKEN_SECRET);
-            const u = {
-                token: tok,
-                username: user.username
-            }
-            res.json(u);
-        } else {
-            res.status(400).json({error: "invalid log in"});
-        } 
-    } catch (e) {
-        console.log(e);
-        res.status(500).send()
-    }
+  } catch (e) {
+    console.log(e);
+    res.status(500).send();
+  }
 });
 
 app.get("/*", (req, res) => {
-    res.sendFile(path.join(__dirname, "../client/build/index.html"));
+  res.sendFile(path.join(__dirname, "../client/build/index.html"));
 });
 
 app.listen(port, () => {
-    console.log(`server listening at http://localhost:${port}`)
+  console.log(`server listening at http://localhost:${port}`);
 });
 
 function authenticateToken(req, res, next) {
-    const authHeader = req.headers['authorization'];
-    const token = authHeader && authHeader.split(" ")[1];
-    if (token == null) return res.sendStatus(401);
-    jwt.verify(token, process.env.ACCESS_TOKEN_SECRET, (err, user) => {
-        if (err) return res.sendStatus(403);
-        req.user = user;
-        next();
-    })
-
+  const authHeader = req.headers["authorization"];
+  const token = authHeader && authHeader.split(" ")[1];
+  if (token == null) return res.sendStatus(401);
+  jwt.verify(token, process.env.ACCESS_TOKEN_SECRET, (err, user) => {
+    if (err) return res.sendStatus(403);
+    req.user = user;
+    next();
+  });
 }

@@ -50,8 +50,8 @@ body {
   background: var(--bg-color);
 }
 
-.fade  {
-  animation: fade .75s ease-in-out;
+.fade {
+  animation: fade 0.75s ease-in-out;
 }
 
 @keyframes fade {
@@ -114,6 +114,7 @@ body {
   height: min-content;
   height: -moz-min-content;
   line-height: 1rem;
+  min-width: 10rem;
 
   &:hover {
     color: var(--bg-color);
@@ -262,6 +263,10 @@ input {
   }
 }
 
+.footer {
+  color: var(--sub-color);
+}
+
 .home-screen {
   transition: transform 0.2s ease-in-out;
   display: flex;
@@ -283,15 +288,16 @@ input {
   }
 }
 
-.register, .sign-in {
+.register,
+.sign-in {
   transition: transform 0.2s ease-in-out;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: .5rem;
+  gap: 0.5rem;
   form {
     display: flex;
-    gap: .5rem;
+    gap: 0.5rem;
     flex-direction: column;
     justify-content: center;
     align-items: center;
@@ -299,5 +305,29 @@ input {
     .input[password] {
       -webkit-text-security: disc;
     }
+  }
+}
+
+.account {
+  transition: transform 0.2s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  .user {
+    font-size: 1.5rem;
+  }
+  .title {
+    font-size: 2rem;
+    font-weight: bold;
+  }
+}
+
+.track {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  .table {
   }
 }
