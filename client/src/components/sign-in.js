@@ -1,28 +1,25 @@
 
 import React, { useState } from 'react';
 import { useHistory } from "react-router-dom";
-import {signin} from '../services/auth';
-import {saveUser} from '../util/storageUtil';
+import { useAuth } from '../services/authContext';
 
-const SignIn = ({setUser}) => {
+const SignIn = () => {
     const history = useHistory();
     const [error, setError] = useState(false);
     const[info, setInfo] = useState({
         username: "",
         password: "",
     });
+    const { signIn } = useAuth();
 
     const handleChange = (e) => {
         setError(false);
         setInfo({ ...info, [e.target.name]: e.target.value});
     }
 
-    const handleSignIn = async () => {
-        const res = await signin(info);
-        console.log(res.username);
-        if (!res.error) {
-            setUser(res);
-            saveUser(res);
+    const handleSignIn = async (e) => {
+        e.preventDefault();
+        if (await signIn(info)) {
             history.push("/track");
         } else {
             setError(true);
