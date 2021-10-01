@@ -5,7 +5,7 @@ const Footer = () => {
     return (
         <div className="footer">
             <div className="text">
-                <h4>developed by logan sartori</h4>
+            developed by logan sartori
             </div>
         </div>
     );

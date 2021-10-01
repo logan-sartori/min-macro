@@ -324,10 +324,47 @@ input {
 }
 
 .track {
+  @extend .ffscroll;
+  overflow-y: scroll;
+  overflow-x: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
-  .table {
+
+  .title {
+    font-size: 3rem;
   }
+
+  .footer {
+    font-weight: bold;
+  }
+  .table-wrapper {
+    table {
+      border-collapse: collapse;
+    }
+    td, th {
+      text-align: left;
+      padding: .5rem 4rem;
+    }
+    th {
+      color: var(--sub-color)
+    }
+    tbody {
+      color: var(--text-color);
+
+      tr:nth-child(odd) td {
+        background: rgba(0, 0, 0, 0.1);
+      }
+    }
+  }
+  .controls {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    padding-top: 2rem;
+  }
+}
+
+.modal-background {
+  
 }

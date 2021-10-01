@@ -30,7 +30,7 @@ div {
   display: block;
 }
 
-.ffscroll, html {
+.ffscroll, .track, html {
   scrollbar-width: thin;
   scrollbar-color: var(--sub-color) transparent;
 }
@@ -310,10 +310,39 @@ input.error {
 }
 
 .track {
+  overflow-y: scroll;
+  overflow-x: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+.track .title {
+  font-size: 3rem;
+}
+.track .footer {
+  font-weight: bold;
+}
+.track .table-wrapper table {
+  border-collapse: collapse;
+}
+.track .table-wrapper td, .track .table-wrapper th {
+  text-align: left;
+  padding: 0.5rem 4rem;
+}
+.track .table-wrapper th {
+  color: var(--sub-color);
+}
+.track .table-wrapper tbody {
+  color: var(--text-color);
+}
+.track .table-wrapper tbody tr:nth-child(odd) td {
+  background: rgba(0, 0, 0, 0.1);
+}
+.track .controls {
+  display: flex;
+  flex-direction: row;
   gap: 1rem;
+  padding-top: 2rem;
 }
 
 /*# sourceMappingURL=style.css.map */
