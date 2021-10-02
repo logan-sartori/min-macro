@@ -51,7 +51,7 @@ body {
 }
 
 .fade {
-  animation: fade 0.75s ease-in-out;
+  animation: fade 0.4s ease-in-out;
 }
 
 @keyframes fade {
@@ -342,7 +342,7 @@ input {
     }
     td, th {
       text-align: left;
-      padding: .5rem 4rem;
+      padding: .5rem 2rem;
     }
     th {
       color: var(--sub-color)
@@ -361,6 +361,18 @@ input {
     gap: 1rem;
     padding-top: 2rem;
   }
+
+  .control-wrapper {
+    display: flex;
+    width: 2rem;
+    padding-left: 0;
+    .button {
+      min-width: 2rem;
+      width: 2rem;
+    }
+  }
+
+  
 }
 
 .modal {
@@ -379,9 +391,8 @@ input {
 
   .modal-header {
     display: flex;
-    justify-content: flex-end;
+    justify-content:space-between;
   }
-  
   .modal-content {
     display: flex;
     flex-direction: column;
@@ -402,5 +413,21 @@ input {
   right: 0;
   left: 0;
   background-color: rgba(0, 0, 0, 0.85);
+}
+
+.search-bar {
+  padding: .5rem;
+  display: flex;
+  gap: 1rem;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  .button {
+    //width: 2rem;
+  }
+}
+
+i {
+  padding-right: .5rem;
 }
 

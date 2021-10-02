@@ -4,7 +4,7 @@ const SearchBar = () => {
     return (
         <div className="search-bar">
             <input type="text" placeholder="search database..." />
-            <span className="button">search</span>
+            <div className="button"><i className="fas fa-search"></i></div>
         </div>
     )
 }

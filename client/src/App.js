@@ -8,6 +8,8 @@ import Track from "./components/track";
 import Account from "./components/account";
 import Search from "./components/search";
 import PrivateRoute from "./components/privateRoute";
+import "./all.css"
+
 import {
   BrowserRouter as Router,
   Switch,
