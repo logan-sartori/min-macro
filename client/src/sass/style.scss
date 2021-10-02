@@ -232,10 +232,8 @@ input {
   min-height: 100vh;
   padding: 2rem;
   gap: 2rem;
-  z-index: 999;
   align-items: center;
   grid-template-rows: auto 1fr auto;
-  padding: 2rem;
   width: 100%;
 }
 
@@ -332,7 +330,7 @@ input {
   align-items: center;
 
   .title {
-    font-size: 3rem;
+    font-size: 1.5rem;
   }
 
   .footer {
@@ -365,6 +363,44 @@ input {
   }
 }
 
-.modal-background {
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--bg-color);
+  border-radius: var(--roundness);
+  z-index: 1000;
+  height: auto;
+  width: auto;
+  padding: .5rem;
+  justify-content: center;
+  align-items: center;
+
+  .modal-header {
+    display: flex;
+    justify-content: flex-end;
+  }
   
+  .modal-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .button {
+    min-width: 2rem;
+    width: 2rem;
+  }
 }
+
+.modal-background {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  background-color: rgba(0, 0, 0, 0.85);
+}
+

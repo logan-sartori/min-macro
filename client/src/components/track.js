@@ -1,6 +1,7 @@
 import React, {useEffect, useState} from "react";
 import { useAuth } from "../services/authContext";
-import SearchModal from "./searchBar";
+import Modal from "./modal";
+import SearchBar from "./searchBar";
 
 const test_data = [{
   name: "protein bar",
@@ -67,7 +68,9 @@ const Track = () => {
   return (
     <div className="track fade">
       <div className="title">macro track</div>
-      <SearchModal open={isOpen} onClose={() => setIsOpen(false)}>Search Modal</SearchModal>
+      <Modal open={isOpen} title="search" onClose={() => setIsOpen(false)}>
+        <SearchBar />
+      </Modal>
       <div className="table-wrapper">
         <table>
           <thead>

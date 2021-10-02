@@ -1,14 +1,12 @@
-import React, { useState } from "react";
+import React from 'react';
 
-const SearchModal = ({ open, children, onClose }) => {
-  if (!open) return null;
+const SearchBar = () => {
+    return (
+        <div className="search-bar">
+            <input type="text" placeholder="search database..." />
+            <span className="button">search</span>
+        </div>
+    )
+}
 
-  return (
-    <div>
-      <div className="button" onClick={onClose}>close</div>
-      <div>{children}</div>
-    </div>
-  );
-};
-
-export default SearchModal;
+export default SearchBar;
