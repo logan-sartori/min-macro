@@ -328,31 +328,47 @@ input {
   display: flex;
   flex-direction: column;
   align-items: center;
+  height: 100%;
+  justify-content: center;
+  gap:5rem;
+
+  .macro-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    .text {
+      font-size: 2rem;
+      color: var(--sub-color);
+    }
+    .total {
+      color: var(--main-color);
+    }
+  }
 
   .title {
-    font-size: 1.5rem;
+    font-size: 2rem;
   }
 
   .footer {
     font-weight: bold;
   }
-  .table-wrapper {
-    table {
-      border-collapse: collapse;
-    }
-    td, th {
-      text-align: left;
-      padding: .5rem 2rem;
-    }
-    th {
-      color: var(--sub-color)
-    }
-    tbody {
-      color: var(--text-color);
 
-      tr:nth-child(odd) td {
-        background: rgba(0, 0, 0, 0.1);
-      }
+  table {
+    border-collapse: collapse;
+  }
+  td, th {
+    text-align: left;
+    padding: .5rem 2rem;
+  }
+  th {
+    color: var(--sub-color)
+  }
+  tbody {
+    color: var(--text-color);
+
+    tr:nth-child(odd) td {
+      background: rgba(0, 0, 0, 0.1);
     }
   }
   .controls {
@@ -412,7 +428,8 @@ input {
   bottom: 0;
   right: 0;
   left: 0;
-  background-color: rgba(0, 0, 0, 0.85);
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(3px);
 }
 
 .search-bar {
