@@ -3,10 +3,8 @@ import React from 'react';
 
 const Footer = () => {
     return (
-        <div className="footer">
-            <div className="text">
+        <div className="footer-container">
             developed by logan sartori
-            </div>
         </div>
     );
 }

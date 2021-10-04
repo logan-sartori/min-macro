@@ -219,23 +219,23 @@ input {
   }
 }
 
-.main {
-  display: flex;
-  justify-content: center;
-  overflow: hidden;
-}
+// .main {
+//   display: flex;
+//   justify-content: center;
+//   overflow: hidden;
+// }
 
-.center {
-  max-width: 1080px;
-  display: grid;
-  grid-auto-flow: row;
-  min-height: 100vh;
-  padding: 2rem;
-  gap: 2rem;
-  align-items: center;
-  grid-template-rows: auto 1fr auto;
-  width: 100%;
-}
+// .center {
+//   max-width: 1080px;
+//   display: grid;
+//   grid-auto-flow: row;
+//   min-height: 100vh;
+//   padding: 2rem;
+//   gap: 2rem;
+//   align-items: center;
+//   grid-template-rows: auto 1fr auto;
+//   width: 100%;
+// }
 
 .navbar {
   display: flex;
@@ -445,6 +445,6 @@ input {
 }
 
 i {
-  padding-right: .5rem;
+  // padding-right: .5rem;
 }
 

@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
 import Modal from "./modal";
-import SearchBar from "./searchBar";
 
 const test_data = [
   {
@@ -89,7 +88,6 @@ const Track = () => {
   return (
     <>
       <Modal open={isOpen} title="search" onClose={() => setIsOpen(false)}>
-        <SearchBar search={search} />
       </Modal>
       <div className="track fade">
         <div className="macro-container">

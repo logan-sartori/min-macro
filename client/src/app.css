@@ -3,13 +3,17 @@
   box-sizing: border-box;
 }
 
+i {
+  padding-right: 0;
+}
+
 a {
-  color: var(--sub-color);
+  color: #aaaaaa;
   transition: 0.25s;
 }
 
 a:hover {
-  color: var(--text-color);
+  color: #212222;
 }
 
 div {
@@ -20,10 +24,10 @@ body {
   margin: 0;
   padding: 0;
   min-height: 100vh;
-  font-family: var(--font);
-  color: var(--text-color);
+  font-family: "Roboto Mono";
+  color: #212222;
   overflow-x: hidden;
-  background: var(--bg-color);
+  background: #737373;
 }
 
 .button {
@@ -40,6 +44,8 @@ body {
   height: min-content;
   height: -moz-min-content;
   line-height: 1rem;
+  display: flex;
+  gap: 0.4rem;
 }
 .button:hover {
   color: #737373;
@@ -78,24 +84,24 @@ body {
   cursor: default;
 }
 .button.disabled.active:hover {
-  color: var(--bg-color);
-  background: var(--main-color);
+  color: #737373;
+  background: #212222;
   outline: none;
 }
 
 .text-button {
   transition: 0.25s;
-  color: var(--sub-color);
+  color: #aaaaaa;
   cursor: pointer;
   margin-right: 0.25rem;
   cursor: pointer;
   outline: none;
 }
 .text-button.active {
-  color: var(--main-color);
+  color: #212222;
 }
 .text-button:hover, .text-button:focus {
-  color: var(--text-color);
+  color: #212222;
 }
 
 .icon-button {
@@ -104,14 +110,14 @@ body {
   align-content: center;
   transition: 0.25s;
   padding: 0.5rem;
-  border-radius: var(--roundness);
+  border-radius: 0.5rem;
   cursor: pointer;
 }
 .icon-button:hover {
-  color: var(--text-color);
+  color: #212222;
 }
 .icon-button:focus {
-  color: var(--sub-color);
+  color: #aaaaaa;
   border: none;
   outline: none;
 }
@@ -168,6 +174,8 @@ input {
   height: min-content;
   height: -moz-min-content;
   line-height: 1rem;
+  display: flex;
+  gap: 0.4rem;
 }
 .button:hover {
   color: #737373;
@@ -206,24 +214,24 @@ input {
   cursor: default;
 }
 .button.disabled.active:hover {
-  color: var(--bg-color);
-  background: var(--main-color);
+  color: #737373;
+  background: #212222;
   outline: none;
 }
 
 .text-button {
   transition: 0.25s;
-  color: var(--sub-color);
+  color: #aaaaaa;
   cursor: pointer;
   margin-right: 0.25rem;
   cursor: pointer;
   outline: none;
 }
 .text-button.active {
-  color: var(--main-color);
+  color: #212222;
 }
 .text-button:hover, .text-button:focus {
-  color: var(--text-color);
+  color: #212222;
 }
 
 .icon-button {
@@ -232,20 +240,103 @@ input {
   align-content: center;
   transition: 0.25s;
   padding: 0.5rem;
-  border-radius: var(--roundness);
+  border-radius: 0.5rem;
   cursor: pointer;
 }
 .icon-button:hover {
-  color: var(--text-color);
+  color: #212222;
 }
 .icon-button:focus {
-  color: var(--sub-color);
+  color: #aaaaaa;
   border: none;
   outline: none;
 }
 
 .error-text {
   color: #c82931;
+}
+
+.home-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.home-container .main-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.home-container .main-text .title-text {
+  font-size: 2rem;
+}
+.home-container .main-text .sub-text {
+  color: #aaaaaa;
+}
+.home-container .button-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+.home-container .panel-container {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
+}
+.home-container .panel-container .panel {
+  -webkit-user-select: none;
+  user-select: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  width: 150px;
+  height: 175px;
+  border-radius: 0.5rem;
+  background: rgba(0, 0, 0, 0.1);
+  color: #aaaaaa;
+  gap: 1rem;
+  cursor: pointer;
+  transition: 0.25s;
+}
+.home-container .panel-container .panel .icon {
+  font-size: 2rem;
+}
+.home-container .panel-container .panel:hover {
+  background-color: #212222;
+}
+
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.header-container .logo-container {
+  font-weight: bold;
+}
+.header-container .logo-container .logo-text {
+  font-size: 2rem;
+  cursor: pointer;
+}
+.header-container .logo-container .sub-text {
+  color: #aaaaaa;
+  cursor: pointer;
+}
+.header-container .menu-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.header-container .menu-container .menu-item {
+  color: #aaaaaa;
+}
+
+.footer-container {
+  color: #aaaaaa;
 }
 
 .main-container {
@@ -255,12 +346,11 @@ input {
 }
 
 .center-container {
-  max-width: 1400px;
+  max-width: 1200px;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
   padding: 2rem;
-  align-items: center;
   justify-content: space-between;
   width: 100%;
 }

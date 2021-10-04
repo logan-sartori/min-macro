@@ -12,6 +12,8 @@
   height: min-content;
   height: -moz-min-content;
   line-height: 1rem;
+  display: flex;
+  gap: 0.4rem;
 
   &:hover {
     color: $bg-color;
@@ -53,8 +55,8 @@
     opacity: 0.5;
     cursor: default;
     &:hover {
-      color: var(--bg-color);
-      background: var(--main-color);
+      color: $bg-color;
+      background: $main-color;
       outline: none;
     }
   }
@@ -62,19 +64,19 @@
 
 .text-button {
   transition: 0.25s;
-  color: var(--sub-color);
+  color: $sub-color;
   cursor: pointer;
   margin-right: 0.25rem;
   cursor: pointer;
   outline: none;
 
   &.active {
-    color: var(--main-color);
+    color: $main-color;
   }
 
   &:hover,
   &:focus {
-    color: var(--text-color);
+    color: $text-color;
   }
 }
 
@@ -84,15 +86,15 @@
   align-content: center;
   transition: 0.25s;
   padding: 0.5rem;
-  border-radius: var(--roundness);
+  border-radius: $roundness;
   cursor: pointer;
 
   &:hover {
-    color: var(--text-color);
+    color: $text-color;
   }
   &:focus {
     // background: var(--sub-color);
-    color: var(--sub-color);
+    color: $sub-color;
     border: none;
     outline: none;
   }

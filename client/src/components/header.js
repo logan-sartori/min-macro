@@ -10,34 +10,17 @@ const Header = () => {
   const accountClick = () => {
     history.push("/account");
   };
-  const trackClick = () => {
-    history.push("/track");
-  };
-  const searchClick = () => {
-    history.push("/search");
-  };
+
   return (
-    <div className="navbar">
-      <div className="logo" onClick={titleClick}>
-        <div id="nav-title" className="title">
-          min-macro
-        </div>
-        <div className="desc">minimalist macro tracker</div>
+    <div className="header-container">
+      <div className="logo-container">
+        <div className="logo-text" onClick={titleClick}>min-macro</div>
+        <div className="sub-text">minimalist macro tracker</div>
       </div>
-      <div className="menu">
-        <div className="item">
-          <div className="text-button" onClick={searchClick}>
-            <i className="fas fa-search"></i>search
-          </div>
-        </div>
-        <div className="item">
-          <div className="text-button" onClick={trackClick}>
-            <i className="fas fa-utensils"></i>track
-          </div>
-        </div>
-        <div className="item">
-          <div className="text-button" onClick={accountClick}>
-            <i className="fas fa-user"></i>account
+      <div className="menu-container">
+        <div className="menu-item">
+          <div className="icon-button">
+            <i className="fas fa-cogs" onClick={accountClick}/>
           </div>
         </div>
       </div>

@@ -1,49 +1,48 @@
 import { useHistory } from "react-router-dom";
 import { useAuth } from "../services/authContext";
-import MacroChart from "./macroChart";
+
+import React from "react";
 
 const Home = () => {
+  const { currentUser } = useAuth();
   let history = useHistory();
 
-  const { currentUser } = useAuth();
-
-  const registerButton = () => {
-    history.push("/register");
-  };
-
-  const signInButton = () => {
+  const handleSignIn = () => {
     history.push("/signin");
   };
 
-  const trackButton = () => {
-    history.push("/track");
+  const handleRegister = () => {
+    history.push("/register");
   };
-
   return (
-    <div className="home-screen fade">
-      <div className="title">welcome to min-macro!</div>
-      {!currentUser ? (
-        <div className="text">sign-in to access macro tracker and food search</div>
-      ) : (
-        <div className="text">version 0.1</div>
-      )}
-      <MacroChart />
-      <div className="row">
-        {!currentUser
-          ? [
-              <div id="home-sign-in-button" className="button" onClick={signInButton}>
-                sign in
-              </div>,
-              <div id="home-register-button" className="button" onClick={registerButton}>
-                register
-              </div>,
-            ]
-          : ((<div className="button">track</div>),
-            (
-              <div className="button" onClick={trackButton}>
-                track
-              </div>
-            ))}
+    <div className="home-container">
+      <div className="main-text">
+        <div className="title-text">welcome to min-macro</div>
+        <div className="sub-text">to begin tracking, sign-in</div>
+      </div>
+      <div className="button-container">
+        <div className="button" onClick={handleSignIn}>
+          <i className="fas fa-sign-in-alt" />
+          sign-in
+        </div>
+        <div className="button" onClick={handleRegister}>
+          <i className="fas fa-sign-in-alt" />
+          register
+        </div>
+      </div>
+      <div className="panel-container">
+        <div className="panel">
+          <i className="icon fas fa-chart-line" />
+          <div className="panel-text">view</div>
+        </div>
+        <div className="panel">
+          <i className="icon fas fa-search" />
+          <div className="panel-text">search</div>
+        </div>
+        <div className="panel">
+          <i className="icon far fa-edit" />
+          <div className="panel-text">track</div>
+        </div>
       </div>
     </div>
   );

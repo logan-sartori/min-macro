@@ -203,24 +203,6 @@ input.error {
   outline: none;
 }
 
-.main {
-  display: flex;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.center {
-  max-width: 1080px;
-  display: grid;
-  grid-auto-flow: row;
-  min-height: 100vh;
-  padding: 2rem;
-  gap: 2rem;
-  align-items: center;
-  grid-template-rows: auto 1fr auto;
-  width: 100%;
-}
-
 .navbar {
   display: flex;
   justify-content: space-between;
@@ -414,9 +396,6 @@ input.error {
   flex-direction: row;
   justify-content: center;
   align-items: center;
-}
-i {
-  padding-right: 0.5rem;
 }
 
 /*# sourceMappingURL=style.css.map */
