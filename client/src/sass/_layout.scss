@@ -1,0 +1,16 @@
+.main-container {
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.center-container {
+  max-width: 1400px;
+  display: flex;
+  flex-direction: row;
+  min-height: 100vh;
+  padding: 2rem;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}

@@ -1,0 +1,288 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Mono&display=swap");
+*, *:before, *:after {
+  box-sizing: border-box;
+}
+
+html, body, div, span, object, iframe, figure, h1, h2, h3, h4, h5, h6, p, blockquote, pre, a, code, em, img, small, strike, strong, sub, sup, tt, b, u, i, ol, ul, li, fieldset, form, label, table, caption, tbody, tfoot, thead, tr, th, td, main, canvas, embed, footer, header, nav, section, video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 100%;
+  font: inherit;
+  vertical-align: baseline;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  text-size-adjust: none;
+}
+
+footer, header, nav, section, main {
+  display: block;
+}
+
+body {
+  line-height: 1;
+}
+
+ol, ul {
+  list-style: none;
+}
+
+blockquote, q {
+  quotes: none;
+}
+
+blockquote:before, blockquote:after, q:before, q:after {
+  content: "";
+  content: none;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+input {
+  -webkit-appearance: none;
+  border-radius: 0;
+}
+
+.button {
+  color: #212222;
+  cursor: pointer;
+  transition: 0.25s;
+  padding: 0.4rem;
+  border-radius: 0.5rem;
+  background: rgba(0, 0, 0, 0.1);
+  text-align: center;
+  -webkit-user-select: none;
+  user-select: none;
+  align-content: center;
+  height: min-content;
+  height: -moz-min-content;
+  line-height: 1rem;
+}
+.button:hover {
+  color: #737373;
+  background: #212222;
+  outline: none;
+}
+.button:focus {
+  color: #212222;
+  background: #aaaaaa;
+  outline: none;
+}
+.button.active {
+  background: #212222;
+  color: #737373;
+}
+.button.active:hover {
+  background: #212222;
+  outline: none;
+}
+.button.active:focus {
+  color: #737373;
+  background: #212222;
+  outline: none;
+}
+.button.disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.button.disabled:hover {
+  color: var(--text-color);
+  background: rgba(0, 0, 0, 0.1);
+  outline: none;
+}
+.button.disabled.active {
+  opacity: 0.5;
+  cursor: default;
+}
+.button.disabled.active:hover {
+  color: var(--bg-color);
+  background: var(--main-color);
+  outline: none;
+}
+
+.text-button {
+  transition: 0.25s;
+  color: var(--sub-color);
+  cursor: pointer;
+  margin-right: 0.25rem;
+  cursor: pointer;
+  outline: none;
+}
+.text-button.active {
+  color: var(--main-color);
+}
+.text-button:hover, .text-button:focus {
+  color: var(--text-color);
+}
+
+.icon-button {
+  display: grid;
+  grid-auto-flow: column;
+  align-content: center;
+  transition: 0.25s;
+  padding: 0.5rem;
+  border-radius: var(--roundness);
+  cursor: pointer;
+}
+.icon-button:hover {
+  color: var(--text-color);
+}
+.icon-button:focus {
+  color: var(--sub-color);
+  border: none;
+  outline: none;
+}
+
+input {
+  outline: none;
+  border: none;
+  border-radius: 0.5rem;
+  background: rgba(0, 0, 0, 0.1);
+  color: #212222;
+  padding: 0.5rem;
+  font-size: 1rem;
+  line-height: 1rem;
+  font-family: "Roboto Mono";
+}
+
+/* width */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: var(--sub-color);
+  transition: 0.25s;
+  border-radius: 2px !important;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: var(--main-color);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--sub-color);
+}
+
+.button {
+  color: #212222;
+  cursor: pointer;
+  transition: 0.25s;
+  padding: 0.4rem;
+  border-radius: 0.5rem;
+  background: rgba(0, 0, 0, 0.1);
+  text-align: center;
+  -webkit-user-select: none;
+  user-select: none;
+  align-content: center;
+  height: min-content;
+  height: -moz-min-content;
+  line-height: 1rem;
+}
+.button:hover {
+  color: #737373;
+  background: #212222;
+  outline: none;
+}
+.button:focus {
+  color: #212222;
+  background: #aaaaaa;
+  outline: none;
+}
+.button.active {
+  background: #212222;
+  color: #737373;
+}
+.button.active:hover {
+  background: #212222;
+  outline: none;
+}
+.button.active:focus {
+  color: #737373;
+  background: #212222;
+  outline: none;
+}
+.button.disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.button.disabled:hover {
+  color: var(--text-color);
+  background: rgba(0, 0, 0, 0.1);
+  outline: none;
+}
+.button.disabled.active {
+  opacity: 0.5;
+  cursor: default;
+}
+.button.disabled.active:hover {
+  color: var(--bg-color);
+  background: var(--main-color);
+  outline: none;
+}
+
+.text-button {
+  transition: 0.25s;
+  color: var(--sub-color);
+  cursor: pointer;
+  margin-right: 0.25rem;
+  cursor: pointer;
+  outline: none;
+}
+.text-button.active {
+  color: var(--main-color);
+}
+.text-button:hover, .text-button:focus {
+  color: var(--text-color);
+}
+
+.icon-button {
+  display: grid;
+  grid-auto-flow: column;
+  align-content: center;
+  transition: 0.25s;
+  padding: 0.5rem;
+  border-radius: var(--roundness);
+  cursor: pointer;
+}
+.icon-button:hover {
+  color: var(--text-color);
+}
+.icon-button:focus {
+  color: var(--sub-color);
+  border: none;
+  outline: none;
+}
+
+.error-text {
+  color: #c82931;
+}
+
+.main-container {
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.center-container {
+  max-width: 1400px;
+  display: flex;
+  flex-direction: row;
+  min-height: 100vh;
+  padding: 2rem;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+/*# sourceMappingURL=app.css.map */

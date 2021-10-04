@@ -1,0 +1,99 @@
+.button {
+  color: $text-color;
+  cursor: pointer;
+  transition: 0.25s;
+  padding: 0.4rem;
+  border-radius: $roundness;
+  background: rgba(0, 0, 0, 0.1);
+  text-align: center;
+  -webkit-user-select: none;
+  user-select: none;
+  align-content: center;
+  height: min-content;
+  height: -moz-min-content;
+  line-height: 1rem;
+
+  &:hover {
+    color: $bg-color;
+    background: $text-color;
+    outline: none;
+  }
+  &:focus {
+    color: $main-color;
+    background: $sub-color;
+    outline: none;
+  }
+
+  &.active {
+    background: $main-color;
+    color: $bg-color;
+    &:hover {
+      // color: var(--text-color);
+      background: $text-color;
+      outline: none;
+    }
+    &:focus {
+      color: $bg-color;
+      background: $main-color;
+      outline: none;
+    }
+  }
+
+  &.disabled {
+    opacity: 0.5;
+    cursor: default;
+    &:hover {
+      color: var(--text-color);
+      background: rgba(0, 0, 0, 0.1);
+      outline: none;
+    }
+  }
+
+  &.disabled.active {
+    opacity: 0.5;
+    cursor: default;
+    &:hover {
+      color: var(--bg-color);
+      background: var(--main-color);
+      outline: none;
+    }
+  }
+}
+
+.text-button {
+  transition: 0.25s;
+  color: var(--sub-color);
+  cursor: pointer;
+  margin-right: 0.25rem;
+  cursor: pointer;
+  outline: none;
+
+  &.active {
+    color: var(--main-color);
+  }
+
+  &:hover,
+  &:focus {
+    color: var(--text-color);
+  }
+}
+
+.icon-button {
+  display: grid;
+  grid-auto-flow: column;
+  align-content: center;
+  transition: 0.25s;
+  padding: 0.5rem;
+  border-radius: var(--roundness);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--text-color);
+  }
+  &:focus {
+    // background: var(--sub-color);
+    color: var(--sub-color);
+    border: none;
+    outline: none;
+  }
+}
