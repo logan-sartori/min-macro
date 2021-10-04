@@ -8,7 +8,8 @@ import Track from "./components/track";
 import Account from "./components/account";
 import Search from "./components/search";
 import PrivateRoute from "./components/privateRoute";
-import "./all.css"
+import "./all.css";
+import "./app.css";
 
 import {
   BrowserRouter as Router,
@@ -22,8 +23,8 @@ function App() {
   return (
     <Router>
       <AuthProvider>
-        <div className="main">
-          <div className="center">
+        <div className="main-container">
+          <div className="center-container">
             <Header />
             <Switch>
               <Route exact path="/" component={Home} />
