@@ -6,8 +6,8 @@ import SignIn from "./components/sign-in";
 import Account from "./components/account";
 import Track from "./components/track";
 import PrivateRoute from "./components/privateRoute";
-import "./all.css";
-import "./app.css";
+import "./css/all.css";
+import "./css/app.css";
 
 import {
   BrowserRouter as Router,
