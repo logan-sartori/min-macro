@@ -19,14 +19,14 @@ const SignIn = () => {
   const handleSignIn = async (e) => {
     e.preventDefault();
     if (await signIn(info)) {
-      history.push("/track");
+      history.push("/");
     } else {
       setError(true);
     }
   };
 
   return (
-    <div className="signin-container">
+    <div className="signin-container fade">
       {error ? (
         <div className="text error-text">invalid username or password</div>
       ) : (

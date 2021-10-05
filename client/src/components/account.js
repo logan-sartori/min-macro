@@ -12,9 +12,10 @@ const Account = () => {
   };
 
   return (
-    <div className="settings-container">
+    <div className="settings-container fade">
       <div className="main-text">settings</div>
       <div className="settings-container">
+        <div>welcome {currentUser.username} </div>
         <div className="button" onClick={handleLogout}><i className="fas fa-sign-out-alt" />logout</div>
       </div>
     </div>

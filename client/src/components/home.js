@@ -1,11 +1,13 @@
 import { useHistory } from "react-router-dom";
 import { useAuth } from "../services/authContext";
+import Modal from "./modal";
 
-import React from "react";
+import React, { useState } from "react";
 
 const Home = () => {
   const { currentUser } = useAuth();
   let history = useHistory();
+  const [showSearch, setShowSearch] = useState(false);
 
   const handleSignIn = () => {
     history.push("/signin");
@@ -14,8 +16,13 @@ const Home = () => {
   const handleRegister = () => {
     history.push("/register");
   };
+
+  const handleSearch = () => {
+    setShowSearch(true);
+  };
+
   return (
-    <div className="home-container">
+    <div className="home-container fade">
       <div className="main-text">
         <div className="title-text">welcome to min-macro</div>
         {!currentUser ? (
@@ -38,13 +45,13 @@ const Home = () => {
       ) : (
         <div></div>
       )}
-      
-      <div className="panel-container">
+
+      <div className={currentUser ? "panel-container" : "panel-container hidden" }>
         <div className="panel">
           <i className="icon fas fa-chart-line" />
           <div className="panel-text">view</div>
         </div>
-        <div className="panel">
+        <div className="panel" onClick={handleSearch}>
           <i className="icon fas fa-search" />
           <div className="panel-text">search</div>
         </div>

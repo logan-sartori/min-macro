@@ -38,3 +38,13 @@ body {
   overflow-x: hidden;
   background: $bg-color;
 }
+
+.fade {
+  animation: fadeIn 2s;
+}
+
+
+@keyframes fadeIn {
+  0% {opacity:0;}
+  100% {opacity:1;}
+}

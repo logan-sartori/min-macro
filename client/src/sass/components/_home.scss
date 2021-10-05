@@ -1,58 +1,63 @@
 .home-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  .main-text {
     display: flex;
     flex-direction: column;
-    gap: 2rem;
-   
-    .main-text {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        .title-text {
-            font-size: 2rem;
-        }
-        .sub-text {
-            color: $sub-color;
-        }
+    justify-content: center;
+    align-items: center;
+    .title-text {
+      font-size: 2rem;
     }
-    .button-container {
-        display: flex;
-        flex-direction: row;
-        justify-content: center;
-        align-items: center;
-        gap: 1rem;  
+    .sub-text {
+      color: $sub-color;
     }
-    
+  }
+  .button-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+  }
 
-    .panel-container {
-        display: flex;
-        flex-direction: row;
-        gap: 1rem;
-        justify-content: center;
-        align-items: center;
-        
-        .panel {
-            -webkit-user-select: none;
-            user-select: none;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-direction: column;
-            width: 150px;
-            height: 175px;
-            border-radius: $roundness;
-            background: rgba(0, 0, 0, 0.1);
-            color: $sub-color;
-            gap: 1rem;
-            cursor: pointer;
-            transition: 0.25s;
-            .icon {
-                font-size: 2rem;
-            }
-            &:hover {
-                background-color: $main-color;
-            }
-            
-        }
+  .panel-container {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+
+    .panel {
+      -webkit-user-select: none;
+      user-select: none;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      width: 10vw;
+      height: 20vh;
+      border-radius: $roundness;
+      background: rgba(0, 0, 0, 0.1);
+      color: $main-color;
+      gap: 1rem;
+      cursor: pointer;
+      transition: ease-in 0.25s;
+
+      &:hover {
+        background-color: $main-color;
+        color: $bg-color;
+        transform: scale(1.05);
+      }
+
+      .icon {
+        font-size: 2rem;
+      }
     }
+  }
+}
+
+.hidden {
+  display: none !important;
 }

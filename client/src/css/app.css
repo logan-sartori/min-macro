@@ -30,6 +30,18 @@ body {
   background: #737373;
 }
 
+.fade {
+  animation: fadeIn 2s;
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
 .button {
   color: #212222;
   cursor: pointer;
@@ -294,20 +306,26 @@ input {
   justify-content: center;
   align-items: center;
   flex-direction: column;
-  width: 150px;
-  height: 175px;
+  width: 10vw;
+  height: 20vh;
   border-radius: 0.5rem;
   background: rgba(0, 0, 0, 0.1);
-  color: #aaaaaa;
+  color: #212222;
   gap: 1rem;
   cursor: pointer;
-  transition: 0.25s;
+  transition: ease-in 0.25s;
+}
+.home-container .panel-container .panel:hover {
+  background-color: #212222;
+  color: #737373;
+  transform: scale(1.05);
 }
 .home-container .panel-container .panel .icon {
   font-size: 2rem;
 }
-.home-container .panel-container .panel:hover {
-  background-color: #212222;
+
+.hidden {
+  display: none !important;
 }
 
 .header-container {
