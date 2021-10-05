@@ -13,14 +13,14 @@ const Header = () => {
 
   return (
     <div className="header-container">
-      <div className="logo-container">
-        <div className="logo-text" onClick={titleClick}>min-macro</div>
+      <div className="logo-container" onClick={titleClick}>
+        <div className="logo-text">min-macro</div>
         <div className="sub-text">minimalist macro tracker</div>
       </div>
       <div className="menu-container">
-        <div className="menu-item">
+        <div className="menu-item" onClick={accountClick}>
           <div className="icon-button">
-            <i className="fas fa-cogs" onClick={accountClick}/>
+            <i className="fas fa-cogs"/>
           </div>
         </div>
       </div>

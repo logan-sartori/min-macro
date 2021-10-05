@@ -26,7 +26,7 @@ const SignIn = () => {
   };
 
   return (
-    <div id="sign-in" className="sign-in fade">
+    <div className="signin-container">
       {error ? (
         <div className="text error-text">invalid username or password</div>
       ) : (

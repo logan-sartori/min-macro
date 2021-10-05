@@ -6,27 +6,22 @@ const Account = () => {
   const history = useHistory();
   const { currentUser, logOut } = useAuth();
 
-  const handleClick = () => {
+  const handleLogout = () => {
     logOut();
     history.push("/");
   };
 
   return (
-    <div className="account fade">
-      <div className="title">Account Settings</div>
-      <div className="user">
-        welcome {currentUser ? currentUser.username : ""}
-      </div>
-      <div className="button" onClick={handleClick}>
-        logout
-      </div>
-      <div className="button" onClick={handleClick}>
-        change password
-      </div>
-      <div className="button" onClick={handleClick}>
-        delete account
+    <div className="settings-container">
+      <div className="main-text">settings</div>
+      <div className="settings-container">
+        <div className="button" onClick={handleLogout}><i className="fas fa-sign-out-alt" />logout</div>
       </div>
     </div>
+
+
+
+    
   );
 };
 

@@ -1,0 +1,23 @@
+.signin-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  .error {
+    border: solid 3px $error-color;
+  }
+  .text {
+    font-size: 2rem;
+  }
+  .error-text {
+    color: $error-color;
+  }
+  form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+  }
+}

@@ -18,18 +18,27 @@ const Home = () => {
     <div className="home-container">
       <div className="main-text">
         <div className="title-text">welcome to min-macro</div>
-        <div className="sub-text">to begin tracking, sign-in</div>
+        {!currentUser ? (
+          <div className="sub-text">to begin tracking, sign-in</div>
+        ) : (
+          <div className="sub-text">click below to begin tracking</div>
+        )}
       </div>
-      <div className="button-container">
-        <div className="button" onClick={handleSignIn}>
-          <i className="fas fa-sign-in-alt" />
-          sign-in
+      {!currentUser ? (
+        <div className="button-container">
+          <div className="button" onClick={handleSignIn}>
+            <i className="fas fa-sign-in-alt" />
+            sign-in
+          </div>
+          <div className="button" onClick={handleRegister}>
+            <i className="fas fa-sign-in-alt" />
+            register
+          </div>
         </div>
-        <div className="button" onClick={handleRegister}>
-          <i className="fas fa-sign-in-alt" />
-          register
-        </div>
-      </div>
+      ) : (
+        <div></div>
+      )}
+      
       <div className="panel-container">
         <div className="panel">
           <i className="icon fas fa-chart-line" />
