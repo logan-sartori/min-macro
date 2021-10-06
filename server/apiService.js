@@ -2,7 +2,7 @@ let axios = require("axios");
 const search = async (query) => {
   const foodList = [];
   try {
-    return await axios
+    const result = await axios
       .get(
         `https://trackapi.nutritionix.com/v2/search/instant?query=${query.replace(
           " ",
@@ -14,14 +14,10 @@ const search = async (query) => {
             "x-app-key": process.env.NUT_APP_KEY,
           },
         }
-      )
-      .then(res => res.data);
-      // .then((res) => {
-      //   res.branded.array.forEach((e) => {
-      //     foodList.push(e.food_name);
-      //   });
-      //   res.common.array.forEach((e) => {});
-      // });
+      ).then(res => res.data);
+        branded = result.branded.map((e, i) => ({id: i, name: e.food_name}));
+        common = result.branded.map((e, i) => ({id: i + branded.length, name: e.food_name}));
+      return [...branded, ...common];
   } catch (e) {
     console.log(e);
   }

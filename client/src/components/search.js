@@ -1,24 +1,31 @@
 import React, { useState } from "react";
 import { useHistory } from "react-router-dom";
 import { searchApi } from "../services/apiSearch";
-import { useAuth} from "../services/authContext";
+import { useAuth } from "../services/authContext";
 
 const Search = () => {
   const [query, setQuery] = useState();
   const { currentUser } = useAuth();
+  const [foodList, setFoodList] = useState([]);
   let history = useHistory();
 
   const handleBack = () => {
     history.push("/home");
-  }
+  };
 
   const handleSearch = () => {
-    searchApi(query, currentUser.token).then(res => console.log(JSON.stringify(res)));
-  }
+    searchApi(query, currentUser.token).then((res) => setFoodList(res));
+  };
 
   const handleChange = (e) => {
     setQuery(e.target.value);
-  }
+  };
+
+  const populateResultList = () => {
+    return foodList.map(f => {
+      return <div key={f.id}className="result">{f.name}</div>;
+    });
+  };
 
   return (
     <div className="search-container fade">
@@ -28,9 +35,7 @@ const Search = () => {
         </div>
       </div>
       <div className="search-bar">
-        <div className="text-container">
-          type below to find food items
-        </div>
+        <div className="text-container">type below to find food items</div>
         <div className="bar-container">
           <input type="text" placeholder="search..." onChange={handleChange} />
           <div className="text-button" onClick={handleSearch}>
@@ -38,7 +43,9 @@ const Search = () => {
           </div>
         </div>
       </div>
-      <div className="results-container"></div>
+      <div className="results-container">
+        {populateResultList()}
+      </div>
     </div>
   );
 };
