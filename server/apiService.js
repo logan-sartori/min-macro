@@ -15,8 +15,8 @@ const search = async (query) => {
           },
         }
       ).then(res => res.data);
-        branded = result.branded.map((e, i) => ({id: i, name: e.food_name}));
-        common = result.branded.map((e, i) => ({id: i + branded.length, name: e.food_name}));
+        branded = result.branded.map((e, i) => ({id: i, name: e.food_name, brand: e.brand_name}));
+        common = result.common.map((e, i) => ({id: i + branded.length, name: e.food_name}));
       return [...branded, ...common];
   } catch (e) {
     console.log(e);

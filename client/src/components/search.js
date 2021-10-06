@@ -22,8 +22,14 @@ const Search = () => {
   };
 
   const populateResultList = () => {
-    return foodList.map(f => {
-      return <div key={f.id}className="result">{f.name}</div>;
+    return foodList.map((f) => {
+      return (
+        <div key={f.id} className="result">
+          
+          {f.brand ? `${f.brand} | ` : ""}
+          {f.name}
+        </div>
+      );
     });
   };
 
@@ -43,9 +49,7 @@ const Search = () => {
           </div>
         </div>
       </div>
-      <div className="results-container">
-        {populateResultList()}
-      </div>
+      <div className="results-container">{populateResultList()}</div>
     </div>
   );
 };
