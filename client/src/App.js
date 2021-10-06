@@ -5,6 +5,7 @@ import Register from "./components/register";
 import SignIn from "./components/sign-in";
 import Account from "./components/account";
 import Track from "./components/track";
+import Search from "./components/search";
 import PrivateRoute from "./components/privateRoute";
 import "./css/all.css";
 import "./css/app.css";
@@ -29,6 +30,7 @@ function App() {
               <Route path="/register" component={Register} />
               <Route path="/signin" component={SignIn} />
               <PrivateRoute path="/track" component={Track} />
+              <PrivateRoute path="/search" component={Search} />
               <PrivateRoute path="/account" component={Account} />
               <Route render={() => <Redirect to={{ pathname: "/" }} />} />
             </Switch>

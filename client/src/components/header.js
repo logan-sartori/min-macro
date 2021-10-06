@@ -20,7 +20,7 @@ const Header = () => {
       <div className="menu-container">
         <div className="menu-item" onClick={accountClick}>
           <div className="icon-button">
-            <i className="fas fa-cogs"/>
+            <i className="fas fa-cogs" />
           </div>
         </div>
       </div>

@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useState } from "react";
-import Modal from "./modal";
 
 const test_data = [
   {
@@ -38,7 +37,6 @@ const test_data = [
 
 const Track = () => {
   const [data, setData] = useState([]);
-  const [isOpen, setIsOpen] = useState(false);
   const totalCal = data.reduce((a, v) => (a = a + v.calories * v.servings), 0);
   const totalFat = data.reduce((a, v) => (a = a + v.fat), 0);
   const totalCarb = data.reduce((a, v) => (a = a + v.carbs), 0);
@@ -87,8 +85,6 @@ const Track = () => {
 
   return (
     <>
-      <Modal open={isOpen} title="search" onClose={() => setIsOpen(false)}>
-      </Modal>
       <div className="track fade">
         <div className="macro-container">
           <div className="title">
@@ -122,7 +118,7 @@ const Track = () => {
           <Footer />
         </table>
         <div className="controls">
-          <div className="button" onClick={() => setIsOpen(true)}>
+          <div className="button">
             <i className="fas fa-search"></i>search
           </div>
           <div className="button" onClick={handleClear}>

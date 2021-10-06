@@ -1,13 +1,11 @@
 import { useHistory } from "react-router-dom";
 import { useAuth } from "../services/authContext";
-import Modal from "./modal";
 
 import React, { useState } from "react";
 
 const Home = () => {
   const { currentUser } = useAuth();
   let history = useHistory();
-  const [showSearch, setShowSearch] = useState(false);
 
   const handleSignIn = () => {
     history.push("/signin");
@@ -18,7 +16,7 @@ const Home = () => {
   };
 
   const handleSearch = () => {
-    setShowSearch(true);
+    history.push("/search");
   };
 
   return (
@@ -43,10 +41,10 @@ const Home = () => {
           </div>
         </div>
       ) : (
-        <div></div>
+        ""
       )}
 
-      <div className={currentUser ? "panel-container" : "panel-container hidden" }>
+      <div className={currentUser ? "panel-container" : "panel-container hidden"}>
         <div className="panel">
           <i className="icon fas fa-chart-line" />
           <div className="panel-text">view</div>

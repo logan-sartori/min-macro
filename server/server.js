@@ -39,9 +39,7 @@ app.post("/api/register", async (req, res) => {
         password: hashedPassword,
       });
       const savedUser = await user.save();
-      res
-        .status(201)
-        .send({ username: savedUser.username, password: savedUser.password });
+      res.status(201).send({ username: savedUser.username, password: savedUser.password });
     } catch (e) {
       console.log(e);
       res.status(500).send();
@@ -75,6 +73,11 @@ app.post("/api/signin", async (req, res) => {
   }
 });
 
+app.post("/api/search", async (req, res) => {
+  const { searchQ } = req.body;
+
+});
+
 app.get("/*", (req, res) => {
   res.sendFile(path.join(__dirname, "../client/build/index.html"));
 });
@@ -92,4 +95,8 @@ function authenticateToken(req, res, next) {
     req.user = user;
     next();
   });
+}
+
+const apiSearch = (toFind) => {
+  
 }

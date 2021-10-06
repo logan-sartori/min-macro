@@ -1,0 +1,33 @@
+.search-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+
+  .back-container {
+    display: flex;
+    align-items: left;
+    width: 100%;
+  }
+  .search-bar {
+    display: flex;
+    align-items: left;
+    justify-content: center;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .bar-container {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+  }
+
+  i {
+    font-size: 2rem;
+  }
+  input {
+    width: 500px;
+  }
+}
