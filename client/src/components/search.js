@@ -1,8 +1,11 @@
-import React from "react";
+import React, { useState } from "react";
 import { useHistory } from "react-router-dom";
+import { searchApi } from "../services/apiSearch";
+import { useAuth} from "../services/authContext";
 
 const Search = () => {
-
+  const [query, setQuery] = useState();
+  const { currentUser } = useAuth();
   let history = useHistory();
 
   const handleBack = () => {
@@ -10,7 +13,11 @@ const Search = () => {
   }
 
   const handleSearch = () => {
-    
+    searchApi(query, currentUser.token).then(res => console.log(res));
+  }
+
+  const handleChange = (e) => {
+    setQuery(e.target.value);
   }
 
   return (
@@ -25,8 +32,8 @@ const Search = () => {
           type below to find food items
         </div>
         <div className="bar-container">
-          <input type="text" placeholder="search..." />
-          <div className="text-button">
+          <input type="text" placeholder="search..." onChange={handleChange} />
+          <div className="text-button" onClick={handleSearch}>
             <i className="fas fa-search" />
           </div>
         </div>

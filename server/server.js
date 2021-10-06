@@ -5,6 +5,7 @@ const jwt = require("jsonwebtoken");
 const connectToDatabase = require("./db.js");
 const User = require("./models/user.js");
 const cors = require("cors");
+const apiSearch = require("./apiService");
 
 require("dotenv").config();
 
@@ -73,9 +74,8 @@ app.post("/api/signin", async (req, res) => {
   }
 });
 
-app.post("/api/search", async (req, res) => {
-  const { searchQ } = req.body;
-
+app.get("/api/search", authenticateToken, async (req, res) => {
+  res.json(apiSearch(req.query.query));
 });
 
 app.get("/*", (req, res) => {
@@ -95,8 +95,4 @@ function authenticateToken(req, res, next) {
     req.user = user;
     next();
   });
-}
-
-const apiSearch = (toFind) => {
-  
 }
