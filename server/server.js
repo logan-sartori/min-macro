@@ -75,7 +75,9 @@ app.post("/api/signin", async (req, res) => {
 });
 
 app.get("/api/search", authenticateToken, async (req, res) => {
-  res.json(apiSearch(req.query.query));
+  let result = await apiSearch(req.query.query);
+  console.log(result);
+  res.json(result);
 });
 
 app.get("/*", (req, res) => {

@@ -13,7 +13,7 @@ const Search = () => {
   }
 
   const handleSearch = () => {
-    searchApi(query, currentUser.token).then(res => console.log(res));
+    searchApi(query, currentUser.token).then(res => console.log(JSON.stringify(res)));
   }
 
   const handleChange = (e) => {
