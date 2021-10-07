@@ -25,7 +25,6 @@ const Search = () => {
     return foodList.map((f) => {
       return (
         <div key={f.id} className="result">
-          
           {f.brand ? `${f.brand} | ` : ""}
           {f.name}
         </div>
