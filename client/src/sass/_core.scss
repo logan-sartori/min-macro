@@ -12,6 +12,16 @@ $error-color: #c82931;
   box-sizing: border-box;
 }
 
+html {
+  @extend .ffscroll;
+}
+
+.ffscroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--sub-color) transparent;
+}
+
+
 i {
   padding-right: 0;
 }

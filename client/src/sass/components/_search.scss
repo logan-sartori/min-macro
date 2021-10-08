@@ -30,4 +30,28 @@
   input {
     width: 500px;
   }
+  .results-container {
+    .brand {
+      color: $sub-color;
+    }
+
+    .result {
+      &:hover {
+        cursor: pointer;
+        color: $sub-color;
+        .brand {
+          color: $main-color;
+        }
+      }
+    }
+    display: flex;
+    padding: 1rem;
+    gap: 0.5rem;
+    flex-direction: column;
+    max-height: 300px;
+    width: auto;
+    overflow-y: scroll;
+    border-radius: $roundness;
+    background-color: rgba(0, 0, 0, 0.1);
+  }
 }

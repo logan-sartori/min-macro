@@ -10,16 +10,16 @@
 
 /* Handle */
 ::-webkit-scrollbar-thumb {
-  background: var(--sub-color);
+  background: $sub-color;
   transition: 0.25s;
   border-radius: 2px !important;
 }
 
 /* Handle on hover */
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--main-color);
+  background: $main-color;
 }
 
 ::-webkit-scrollbar-corner {
-  background: var(--sub-color);
+  background: $sub-color;
 }
