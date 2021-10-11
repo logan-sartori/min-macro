@@ -82,12 +82,12 @@ app.get("/api/search", authenticateToken, async (req, res) => {
 });
 
 app.get("/api/search/branded", authenticateToken, async (req, res) => {
-  const result = await apiSearch.getBrandedNutrients(req.query);
+  const result = await apiSearch.getBrandedNutrients(req.query.query);
   res.json(result);
 });
 
 app.get("/api/search/common", authenticateToken, async (req, res) => {
-  const result = await apiSearch.getCommonNutrients(req.query);
+  const result = await apiSearch.getCommonNutrients(req.query.query);
   res.json(result);
 });
 

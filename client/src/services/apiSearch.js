@@ -8,7 +8,7 @@ const searchApi = async (query, token) => {
 };
 
 const brandNutrients = async (id, token) => {
-  return await fetch(`http://localhost:3000/api/search/common?query=${id}`, {
+  return await fetch(`http://localhost:3000/api/search/branded?query=${id}`, {
     method: "GET",
     headers: {
       Authorization: `Bearer ${token}`,
@@ -17,7 +17,8 @@ const brandNutrients = async (id, token) => {
 };
 
 const commNutrients = async (name, token) => {
-  return await fetch(`http://localhost:3000/api/search/branded?query=${name}`, {
+  console.log(name)
+  return await fetch(`http://localhost:3000/api/search/common?query=${name}`, {
     method: "GET",
     headers: {
       Authorization: `Bearer ${token}`,

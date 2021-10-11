@@ -11,6 +11,7 @@ const Search = () => {
   const [query, setQuery] = useState();
   const { currentUser } = useAuth();
   const [foodList, setFoodList] = useState();
+  const [nutrients, setNutrients] = useState();
   let history = useHistory();
 
   const handleBack = () => {
@@ -27,10 +28,11 @@ const Search = () => {
 
   const handleResult = async (e) => {
     let { id, name, brand } = e;
-    const nutrients = brand
+    const nuts = brand
       ? await brandNutrients(id, currentUser.token)
       : await commNutrients(name, currentUser.token);
-    console.log(nutrients);
+    console.log(nuts);
+    setNutrients(nuts);
   };
 
   const populateResultList = () => {
@@ -56,6 +58,12 @@ const Search = () => {
       <div className="back-container">
         <div className="text-button" onClick={handleBack}>
           <i className="fas fa-arrow-left" />
+        </div>
+        <div className="nutrients">
+          {
+            nutrients ? `cal: ${nutrients.calories} carbs: ${nutrients.carbs}g fat: ${nutrients.fat}g protein: ${nutrients.protein}g serving: ${nutrients.serving_qty} ${nutrients.serving_unit}`: ""
+
+          }
         </div>
       </div>
       <div className="search-bar">

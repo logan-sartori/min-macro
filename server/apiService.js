@@ -29,6 +29,7 @@ const search = async (query) => {
 };
 
 const getBrandedNutrients = async (id) => {
+  console.log(process.env.NUT_APP_ID);
   let result = await axios
     .get(`https://trackapi.nutritionix.com/v2/search/item?nix_item_id=${id}`, {
       headers: {
@@ -38,6 +39,7 @@ const getBrandedNutrients = async (id) => {
     })
     .then((res) => (res = res.data.foods[0]))
     .catch((e) => console.error(e));
+
   return {
     serving_qty: result.serving_qty,
     serving_unit: result.serving_unit,
@@ -50,16 +52,19 @@ const getBrandedNutrients = async (id) => {
 
 const getCommonNutrients = async (name) => {
   let result = await axios
-    .post(`https://trackapi.nutritionix.com/v2/natural/nutrients`, {
-      headers: {
-        "x-app-id": process.env.NUT_APP_ID,
-        "x-app-key": process.env.NUT_APP_KEY,
-        "Content-Type": "application/json",
+    .post(
+      `https://trackapi.nutritionix.com/v2/natural/nutrients`,
+      {
+        "query": name,
       },
-      data: {
-        query: name,
-      },
-    })
+      {
+        headers: {
+          "x-app-id": process.env.NUT_APP_ID,
+          "x-app-key": process.env.NUT_APP_KEY,
+          "Content-Type": "application/json",
+        },
+      }
+    )
     .then((res) => (res = res.data.foods[0]))
     .catch((e) => console.error(e));
   return {
