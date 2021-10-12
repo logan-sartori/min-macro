@@ -1,8 +1,9 @@
-import React from "react";
+import React, {useEffect, useState} from "react";
 import { useHistory } from "react-router-dom";
 
-const Header = () => {
+const Header = ({showHeader}) => {
   let history = useHistory();
+  let [showHeaderText, setShowHeaderText] = useState(true);
 
   const titleClick = () => {
     history.push("/");
@@ -10,12 +11,16 @@ const Header = () => {
   const accountClick = () => {
     history.push("/account");
   };
+  useEffect(() =>{
+    setShowHeaderText(showHeader)
+  }, [])
+  
 
   return (
     <div className="header-container">
       <div className="logo-container" onClick={titleClick}>
         <div className="logo-text">min-macro</div>
-        <div className="sub-text">minimalist macro tracker</div>
+        {showHeaderText ? <div className="sub-text">minimalist macro tracker</div> : ""}
       </div>
       <div className="menu-container">
         <div className="menu-item" onClick={accountClick}>

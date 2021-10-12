@@ -24,7 +24,7 @@ function App() {
       <AuthProvider>
         <div className="main-container">
           <div className="center-container">
-            <Header />
+            <Header showHeader={true}/>
             <Switch>
               <Route exact path="/" component={Home} />
               <Route path="/register" component={Register} />
