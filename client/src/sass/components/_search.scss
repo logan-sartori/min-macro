@@ -54,4 +54,25 @@
     border-radius: $roundness;
     background-color: rgba(0, 0, 0, 0.1);
   }
+  .nutrients-container {
+    display: flex;
+    background-color: rgba(0, 0, 0, 0.1);
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+    border-radius: $roundness;
+    .item {
+      font-size: 2rem;
+      .type {
+        color: $sub-color;
+      }
+    }
+  }
+  .button-container {
+    display: flex;
+    gap: 1rem;
+    i {
+      font-size: 1rem;
+    }
+  }
 }

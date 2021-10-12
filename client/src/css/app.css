@@ -454,6 +454,27 @@ input {
 .search-container .results-container .result:hover .brand {
   color: #212222;
 }
+.search-container .nutrients-container {
+  display: flex;
+  background-color: rgba(0, 0, 0, 0.1);
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
+  border-radius: 0.5rem;
+}
+.search-container .nutrients-container .item {
+  font-size: 2rem;
+}
+.search-container .nutrients-container .item .type {
+  color: #aaaaaa;
+}
+.search-container .button-container {
+  display: flex;
+  gap: 1rem;
+}
+.search-container .button-container i {
+  font-size: 1rem;
+}
 
 .main-container {
   display: flex;

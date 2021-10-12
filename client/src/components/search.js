@@ -34,7 +34,7 @@ const Search = () => {
       ? await brandNutrients(id, currentUser.token)
       : await commNutrients(name, currentUser.token);
     console.log(nuts);
-    setView("nutrients")
+    setView("nutrients");
     setNutrients(nuts);
   };
 
@@ -71,13 +71,37 @@ const Search = () => {
   };
 
   const nutrientView = () => {
-    return (
-      <div className="nutrients">
-        {nutrients
-          ? `cal: ${nutrients.calories} carbs: ${nutrients.carbs}g fat: ${nutrients.fat}g protein: ${nutrients.protein}g serving: ${nutrients.serving_qty} ${nutrients.serving_unit}`
-          : ""}
+    return [
+      <div className="nutrients-container fade">
+        <div className="item">
+          <span className="type">cals: </span>
+          {nutrients ? nutrients.calories : "-"}
+        </div>
+        <div className="item">
+          <span className="type">carbs: </span>
+          {nutrients ? nutrients.carbs + "g" : "-"}
+        </div>
+        <div className="item">
+          <span className="type">fat: </span>
+          {nutrients ? nutrients.fat + "g" : "-"}
+        </div>
+        <div className="item">
+          <span className="type">protein: </span>
+          {nutrients ? nutrients.protein + "g" : "-"}
+        </div>
+        <div className="item">
+          <span className="type">serving: </span>
+          {nutrients
+            ? nutrients.serving_qty + " " + nutrients.serving_unit
+            : "-"}
+        </div>
+      </div>,
+      <div className="button-container">
+        <div className="button"><i className="fas fa-arrow-left" />back</div>
+        <div className="button"><i className="fas fa-plus" />save</div>
       </div>
-    );
+      ,
+    ];
   };
 
   const resultsList = () => {
