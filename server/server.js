@@ -83,7 +83,6 @@ app.get("/api/search", authenticateToken, async (req, res) => {
 
 app.get("/api/search/branded", authenticateToken, async (req, res) => {
   const result = await apiSearch.getBrandedNutrients(req.query.query);
-  console.log(result);
   res.json(result);
 });
 

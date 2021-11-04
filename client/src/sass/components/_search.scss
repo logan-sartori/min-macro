@@ -1,7 +1,7 @@
 .search-container {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
   height: 100%;
 
@@ -30,6 +30,17 @@
   input {
     width: 500px;
   }
+
+  .query {
+    color: $sub-color;
+  }
+
+  .results-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+  }
+
   .results-container {
     .brand {
       color: $sub-color;
@@ -61,12 +72,18 @@
     justify-content: center;
     align-items: center;
     border-radius: $roundness;
+    flex-direction: column;
+    padding: 1rem;
     .item {
-      font-size: 2rem;
+      font-size: 1rem;
       .type {
         color: $sub-color;
       }
     }
+  }
+
+  .title {
+    font-size: 1rem;
   }
   .button-container {
     display: flex;

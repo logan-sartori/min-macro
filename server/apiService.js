@@ -29,7 +29,6 @@ const search = async (query) => {
 };
 
 const getBrandedNutrients = async (id) => {
-  console.log(process.env.NUT_APP_ID);
   let result = await axios
     .get(`https://trackapi.nutritionix.com/v2/search/item?nix_item_id=${id}`, {
       headers: {

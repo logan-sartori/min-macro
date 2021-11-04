@@ -13,10 +13,17 @@ const Search = () => {
   const [foodList, setFoodList] = useState();
   const [nutrients, setNutrients] = useState();
   const [view, setView] = useState("search");
+  const [selectedFood, setSelectedFood] = useState();
   let history = useHistory();
 
   const handleBack = () => {
-    history.push("/home");
+    if (view === "nutrients") {
+      setView("results");
+    } else if (view === "results") {
+      setView("search")
+    } else {
+      history.push("/home");
+    }
   };
 
   const handleSearch = () => {
@@ -30,10 +37,10 @@ const Search = () => {
 
   const handleResult = async (e) => {
     let { id, name, brand } = e;
+    setSelectedFood(name);
     const nuts = brand
       ? await brandNutrients(id, currentUser.token)
       : await commNutrients(name, currentUser.token);
-    console.log(nuts);
     setView("nutrients");
     setNutrients(nuts);
   };
@@ -71,8 +78,11 @@ const Search = () => {
   };
 
   const nutrientView = () => {
-    return [
+    return (
       <div className="nutrients-container fade">
+        <div className="title">
+          {selectedFood.length > 50 ? `${selectedFood.substring(0, 50)} ...` : selectedFood}
+        </div>
         <div className="item">
           <span className="type">cals: </span>
           {nutrients ? nutrients.calories : "-"}
@@ -95,36 +105,32 @@ const Search = () => {
             ? nutrients.serving_qty + " " + nutrients.serving_unit
             : "-"}
         </div>
-      </div>,
-      <div className="button-container">
-        <div className="button"><i className="fas fa-arrow-left" />back</div>
-        <div className="button"><i className="fas fa-plus" />save</div>
+        <div className="button-container">
+          <div className="button" onClick={handleBack}><i className="fas fa-arrow-left"/>back</div>
+          <div className="button"><i className="fas fa-plus" />save</div>
+        </div>
       </div>
-      ,
-    ];
+    );
   };
 
   const resultsList = () => {
-    return foodList ? (
-      <div className="results-container fade">{populateResultList()}</div>
-    ) : (
-      <div></div>
-    );
+    return (
+      <div className="results-wrapper">
+        <div>Results for <span className="query">{query}</span></div>
+        {foodList ? <div className="results-container fade">{populateResultList()}</div>
+         : (
+        <div>No Results found!</div>
+        )}
+      </div>)
   };
 
   return (
     <div className="search-container fade">
-      <div className="back-container">
-        <div className="text-button" onClick={handleBack}>
-          <i className="fas fa-arrow-left" />
-        </div>
-      </div>
       {view === "search"
         ? searchView()
         : view === "results"
         ? resultsList()
         : nutrientView()}
-      <div></div>
     </div>
   );
 };

@@ -406,7 +406,7 @@ input {
 .search-container {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
   height: 100%;
 }
@@ -432,6 +432,14 @@ input {
 }
 .search-container input {
   width: 500px;
+}
+.search-container .query {
+  color: #aaaaaa;
+}
+.search-container .results-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 .search-container .results-container {
   display: flex;
@@ -461,12 +469,17 @@ input {
   justify-content: center;
   align-items: center;
   border-radius: 0.5rem;
+  flex-direction: column;
+  padding: 1rem;
 }
 .search-container .nutrients-container .item {
-  font-size: 2rem;
+  font-size: 1rem;
 }
 .search-container .nutrients-container .item .type {
   color: #aaaaaa;
+}
+.search-container .title {
+  font-size: 1rem;
 }
 .search-container .button-container {
   display: flex;
