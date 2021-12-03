@@ -478,12 +478,18 @@ input {
 .search-container .nutrients-container .item .type {
   color: #aaaaaa;
 }
+.search-container .nutrients-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
 .search-container .title {
   font-size: 1rem;
 }
 .search-container .button-container {
   display: flex;
   gap: 1rem;
+  justify-content: center;
 }
 .search-container .button-container i {
   font-size: 1rem;

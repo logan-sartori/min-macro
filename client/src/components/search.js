@@ -1,11 +1,8 @@
 import React, { useState } from "react";
 import { useHistory } from "react-router-dom";
-import {
-  searchApi,
-  brandNutrients,
-  commNutrients,
-} from "../services/apiSearch";
+import { searchApi, brandNutrients, commNutrients } from "../services/apiSearch";
 import { useAuth } from "../services/authContext";
+import { saveFood } from "../services/saveFood";
 
 const Search = () => {
   const [query, setQuery] = useState();
@@ -14,13 +11,14 @@ const Search = () => {
   const [nutrients, setNutrients] = useState();
   const [view, setView] = useState("search");
   const [selectedFood, setSelectedFood] = useState();
+  const [status, setStatus] = useState("");
   let history = useHistory();
 
   const handleBack = () => {
     if (view === "nutrients") {
       setView("results");
     } else if (view === "results") {
-      setView("search")
+      setView("search");
     } else {
       history.push("/home");
     }
@@ -38,9 +36,7 @@ const Search = () => {
   const handleResult = async (e) => {
     let { id, name, brand } = e;
     setSelectedFood(name);
-    const nuts = brand
-      ? await brandNutrients(id, currentUser.token)
-      : await commNutrients(name, currentUser.token);
+    const nuts = brand ? await brandNutrients(id, currentUser.token) : await commNutrients(name, currentUser.token);
     setView("nutrients");
     setNutrients(nuts);
   };
@@ -52,9 +48,7 @@ const Search = () => {
           key={f.id}
           name={f.id}
           className="result"
-          onClick={() =>
-            handleResult({ id: f.id, name: f.name, brand: f.brand })
-          }
+          onClick={() => handleResult({ id: f.id, name: f.name, brand: f.brand })}
         >
           <span className="brand">{f.brand ? `${f.brand}: ` : ""}</span>
           {f.name.length > 50 ? `${f.name.substring(0, 50)} ...` : f.name}
@@ -77,37 +71,62 @@ const Search = () => {
     );
   };
 
+  const handleSave = async () => {
+    const res = await saveFood(
+      {
+        username: currentUser.username,
+        food: {
+          name: selectedFood,
+          calories: nutrients.calories,
+          carbs: nutrients.carbs,
+          fat: nutrients.fat,
+          protein: nutrients.protein,
+          serving_qty: nutrients.serving_qty,
+          serving_unit: nutrients.serving_unit,
+        },
+      },
+      currentUser.token
+    ).then((res) => setStatus(res.result));
+  };
+
   const nutrientView = () => {
     return (
-      <div className="nutrients-container fade">
-        <div className="title">
-          {selectedFood.length > 50 ? `${selectedFood.substring(0, 50)} ...` : selectedFood}
-        </div>
-        <div className="item">
-          <span className="type">cals: </span>
-          {nutrients ? nutrients.calories : "-"}
-        </div>
-        <div className="item">
-          <span className="type">carbs: </span>
-          {nutrients ? nutrients.carbs + "g" : "-"}
-        </div>
-        <div className="item">
-          <span className="type">fat: </span>
-          {nutrients ? nutrients.fat + "g" : "-"}
-        </div>
-        <div className="item">
-          <span className="type">protein: </span>
-          {nutrients ? nutrients.protein + "g" : "-"}
-        </div>
-        <div className="item">
-          <span className="type">serving: </span>
-          {nutrients
-            ? nutrients.serving_qty + " " + nutrients.serving_unit
-            : "-"}
+      <div className="nutrients-wrapper fade">
+        <div className="">search results</div>
+        <div className="nutrients-container fade">
+          <div className="title query">
+            {selectedFood.length > 50 ? `${selectedFood.substring(0, 50)} ...` : selectedFood}
+          </div>
+          <div className="item">
+            <span className="type">cals: </span>
+            {nutrients ? nutrients.calories : "-"}
+          </div>
+          <div className="item">
+            <span className="type">carbs: </span>
+            {nutrients ? nutrients.carbs + "g" : "-"}
+          </div>
+          <div className="item">
+            <span className="type">fat: </span>
+            {nutrients ? nutrients.fat + "g" : "-"}
+          </div>
+          <div className="item">
+            <span className="type">protein: </span>
+            {nutrients ? nutrients.protein + "g" : "-"}
+          </div>
+          <div className="item">
+            <span className="type">serving: </span>
+            {nutrients ? nutrients.serving_qty + " " + nutrients.serving_unit : "-"}
+          </div>
         </div>
         <div className="button-container">
-          <div className="button" onClick={handleBack}><i className="fas fa-arrow-left"/>back</div>
-          <div className="button"><i className="fas fa-plus" />save</div>
+          <div className="button" onClick={handleBack}>
+            <i className="fas fa-arrow-left" />
+            back
+          </div>
+          <div className="button" onClick={handleSave}>
+            <i className="fas fa-plus" />
+            save
+          </div>
         </div>
       </div>
     );
@@ -115,22 +134,30 @@ const Search = () => {
 
   const resultsList = () => {
     return (
-      <div className="results-wrapper">
-        <div>Results for <span className="query">{query}</span></div>
-        {foodList ? <div className="results-container fade">{populateResultList()}</div>
-         : (
-        <div>No Results found!</div>
-        )}
-      </div>)
+      <>
+        <div className="results-wrapper">
+          <div>
+            Results for <span className="query">{query}</span>
+          </div>
+          {foodList ? (
+            <div className="results-container fade">{populateResultList()}</div>
+          ) : (
+            <div>No Results found!</div>
+          )}
+          <div className="button-container">
+            <div className="button" onClick={handleBack}>
+              <i className="fas fa-arrow-left" />
+              back
+            </div>
+          </div>
+        </div>
+      </>
+    );
   };
 
   return (
     <div className="search-container fade">
-      {view === "search"
-        ? searchView()
-        : view === "results"
-        ? resultsList()
-        : nutrientView()}
+      {view === "search" ? searchView() : view === "results" ? resultsList() : nutrientView()}
     </div>
   );
 };

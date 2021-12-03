@@ -17,7 +17,6 @@ const brandNutrients = async (id, token) => {
 };
 
 const commNutrients = async (name, token) => {
-  console.log(name)
   return await fetch(`http://localhost:3000/api/search/common?query=${name}`, {
     method: "GET",
     headers: {

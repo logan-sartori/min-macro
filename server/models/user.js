@@ -13,6 +13,17 @@ const userSchema = new mongoose.Schema({
     minlength: 3,
     required: true,
   },
+  foods: [
+    {
+      name: String,
+      calories: Number,
+      fat: Number,
+      carbs: Number,
+      protein: Number,
+      serving_qty: Number,
+      serving_unit: String,
+    },
+  ],
 });
 
 userSchema.set("toJSON", {
