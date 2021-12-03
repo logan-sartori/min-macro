@@ -47,6 +47,22 @@ body {
     opacity: 1;
   }
 }
+.loading {
+  display: inline-block;
+  width: 3rem;
+  height: 3rem;
+  border: 0.5rem solid #aaaaaa;
+  border-radius: 50%;
+  border-top-color: #212222;
+  animation: spin 1s ease-in-out infinite;
+  -webkit-animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
 .button {
   color: #212222;
   cursor: pointer;
@@ -493,6 +509,16 @@ input {
 }
 .search-container .button-container i {
   font-size: 1rem;
+}
+
+.status-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.loading-wrapper {
+  display: flex;
+  justify-content: center;
 }
 
 .main-container {

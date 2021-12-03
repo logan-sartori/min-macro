@@ -21,7 +21,6 @@ html {
   scrollbar-color: var(--sub-color) transparent;
 }
 
-
 i {
   padding-right: 0;
 }
@@ -53,8 +52,28 @@ body {
   animation: fadeIn 1s;
 }
 
-
 @keyframes fadeIn {
-  0% {opacity:0;}
-  100% {opacity:1;}
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.loading {
+  display: inline-block;
+  width: 3rem;
+  height: 3rem;
+  border: .5rem solid $sub-color;
+  border-radius: 50%;
+  border-top-color: $main-color;
+  animation: spin 1s ease-in-out infinite;
+  -webkit-animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }

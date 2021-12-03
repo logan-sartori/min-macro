@@ -5,19 +5,23 @@ import { useAuth } from "../services/authContext";
 import { saveFood } from "../services/saveFood";
 
 const Search = () => {
-  const [query, setQuery] = useState();
+  const [query, setQuery] = useState("");
   const { currentUser } = useAuth();
   const [foodList, setFoodList] = useState();
   const [nutrients, setNutrients] = useState();
   const [view, setView] = useState("search");
   const [selectedFood, setSelectedFood] = useState();
   const [status, setStatus] = useState("");
+  const [searchMessage, setSearchMessage] = useState();
   let history = useHistory();
 
   const handleBack = () => {
     if (view === "nutrients") {
       setView("results");
+      setStatus("");
     } else if (view === "results") {
+      setStatus("");
+      setQuery("");
       setView("search");
     } else {
       history.push("/home");
@@ -25,8 +29,15 @@ const Search = () => {
   };
 
   const handleSearch = () => {
-    setView("results");
-    searchApi(query, currentUser.token).then((res) => setFoodList(res));
+    if (query === "") {
+      setSearchMessage("please enter a search query");
+    } else {
+      setSearchMessage();
+      setFoodList();
+      searchApi(query, currentUser.token)
+        .then((res) => setFoodList(res))
+        .then(setView("results"));
+    }
   };
 
   const handleChange = (e) => {
@@ -42,19 +53,23 @@ const Search = () => {
   };
 
   const populateResultList = () => {
-    return foodList.map((f) => {
-      return (
-        <div
-          key={f.id}
-          name={f.id}
-          className="result"
-          onClick={() => handleResult({ id: f.id, name: f.name, brand: f.brand })}
-        >
-          <span className="brand">{f.brand ? `${f.brand}: ` : ""}</span>
-          {f.name.length > 50 ? `${f.name.substring(0, 50)} ...` : f.name}
-        </div>
-      );
-    });
+    if (foodList.length === 0) {
+      return <div>no results found</div>;
+    } else {
+      return foodList.map((f) => {
+        return (
+          <div
+            key={f.id}
+            name={f.id}
+            className="result"
+            onClick={() => handleResult({ id: f.id, name: f.name, brand: f.brand })}
+          >
+            <span className="brand">{f.brand ? `${f.brand}: ` : ""}</span>
+            {f.name.length > 50 ? `${f.name.substring(0, 50)} ...` : f.name}
+          </div>
+        );
+      });
+    }
   };
 
   const searchView = () => {
@@ -67,6 +82,7 @@ const Search = () => {
             <i className="fas fa-search" />
           </div>
         </div>
+        {searchMessage ? <div className="query">{searchMessage}</div> : ""}
       </div>
     );
   };
@@ -128,6 +144,9 @@ const Search = () => {
             save
           </div>
         </div>
+        <div className="status-wrapper query">
+          {status === "success" ? "saved food!" : status === "" ? "" : "error saving"}
+        </div>
       </div>
     );
   };
@@ -142,7 +161,9 @@ const Search = () => {
           {foodList ? (
             <div className="results-container fade">{populateResultList()}</div>
           ) : (
-            <div>No Results found!</div>
+            <div className="loading-wrapper">
+              <div className="loading"></div>
+            </div>
           )}
           <div className="button-container">
             <div className="button" onClick={handleBack}>
@@ -155,9 +176,19 @@ const Search = () => {
     );
   };
 
+  const loadingView = () => {
+    return <div className="loading"></div>;
+  };
+
   return (
     <div className="search-container fade">
-      {view === "search" ? searchView() : view === "results" ? resultsList() : nutrientView()}
+      {view === "search"
+        ? searchView()
+        : view === "results"
+        ? resultsList()
+        : view === "loading"
+        ? loadingView()
+        : nutrientView()}
     </div>
   );
 };
