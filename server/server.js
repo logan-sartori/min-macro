@@ -11,6 +11,8 @@ require("dotenv").config();
 
 connectToDatabase();
 
+var currentDate = new Date(1995, 11, 17);
+
 const app = express();
 app.use(express.json());
 app.use(cors());
@@ -89,10 +91,18 @@ app.get("/api/search", authenticateToken, async (req, res) => {
 });
 
 app.get("/api/foods", authenticateToken, async (req, res) => {
+  console.log(req.user)
+  // if (currentDate.getDay !== new Date().getDay()) {
+  //   currentDate = new Date();
+  //   const users = User.find({});
+  //   users.foreach((user) => {
+  //     user.foods = [];
+  //   });
+  // }
   const { username } = req.user;
   const user = await User.findOne({ username });
   res.json(user.foods);
-})
+});
 
 app.get("/api/search/branded", authenticateToken, async (req, res) => {
   const result = await apiSearch.getBrandedNutrients(req.query.query);
@@ -122,3 +132,4 @@ function authenticateToken(req, res, next) {
     next();
   });
 }
+

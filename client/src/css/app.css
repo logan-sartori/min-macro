@@ -527,13 +527,36 @@ input {
   align-items: center;
   height: 100%;
   flex-direction: column;
+  gap: 1rem;
+}
+.track-wrapper .sub {
+  color: #aaaaaa;
+}
+.track-wrapper .top-container {
+  max-height: 300px;
+  width: auto;
+  display: flex;
+  gap: 1rem;
+  align-items: left;
 }
 .track-wrapper .column-container {
   display: flex;
+  flex-direction: column;
+  text-align: left;
 }
-.track-wrapper .column-container .list-container .food-container {
-  display: flex;
-  gap: 1rem;
+.track-wrapper .column-container .list-container {
+  padding: 1rem;
+  max-height: 300px;
+  width: auto;
+  overflow-y: scroll;
+  border-radius: 0.5rem;
+  background-color: rgba(0, 0, 0, 0.1);
+  border-spacing: 2rem 0.5rem;
+}
+.track-wrapper .column-container .list-container .selectable:hover {
+  font-weight: bolder;
+  color: #212222;
+  cursor: pointer;
 }
 
 .main-container {
