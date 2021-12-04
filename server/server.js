@@ -88,6 +88,12 @@ app.get("/api/search", authenticateToken, async (req, res) => {
   res.json(result);
 });
 
+app.get("/api/foods", authenticateToken, async (req, res) => {
+  const { username } = req.user;
+  const user = await User.findOne({ username });
+  res.json(user.foods);
+})
+
 app.get("/api/search/branded", authenticateToken, async (req, res) => {
   const result = await apiSearch.getBrandedNutrients(req.query.query);
   res.json(result);

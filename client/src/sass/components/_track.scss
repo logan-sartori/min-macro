@@ -1,0 +1,26 @@
+.track-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  flex-direction: column;
+
+  .top-container {
+
+  }
+
+  .column-container {
+    display: flex;
+    .graph-container {
+
+    }
+    .list-container {
+      .food-container {
+        display: flex;
+        gap: 1rem;
+      }
+    }
+  }
+ 
+
+}

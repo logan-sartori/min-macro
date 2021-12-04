@@ -9,4 +9,13 @@ const saveFood = async (food, token) => {
   }).then((res) => res.json());
 };
 
-export { saveFood };
+const getFoods = async (username, token) => {
+  return await fetch(`http://localhost:3000/api/foods?user=${username}`, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  }).then((res) => res.json());
+}
+
+export { saveFood, getFoods };

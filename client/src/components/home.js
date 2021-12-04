@@ -15,6 +15,10 @@ const Home = () => {
     history.push("/register");
   };
 
+  const handleTrack = () => {
+    history.push("/track");
+  }
+
   const handleSearch = () => {
     history.push("/search");
   };
@@ -53,7 +57,7 @@ const Home = () => {
           <i className="icon fas fa-search" />
           <div className="panel-text">search</div>
         </div>
-        <div className="panel">
+        <div className="panel" onClick={handleTrack}>
           <i className="icon far fa-edit" />
           <div className="panel-text">track</div>
         </div>

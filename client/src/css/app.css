@@ -521,6 +521,21 @@ input {
   justify-content: center;
 }
 
+.track-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  flex-direction: column;
+}
+.track-wrapper .column-container {
+  display: flex;
+}
+.track-wrapper .column-container .list-container .food-container {
+  display: flex;
+  gap: 1rem;
+}
+
 .main-container {
   display: flex;
   justify-content: center;
