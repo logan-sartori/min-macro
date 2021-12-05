@@ -18,6 +18,14 @@
     gap: 1rem;
   }
 
+  .search-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+  }
+
   .bar-container {
     display: flex;
     flex-direction: row;
@@ -38,7 +46,7 @@
   .results-wrapper {
     display: flex;
     flex-direction: column;
-    gap: .5rem;
+    gap: 1rem;
   }
 
   .results-container {
@@ -83,10 +91,21 @@
     }
   }
 
+  .nutrient-header {
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  #quantity {
+    width: 6rem;
+  }
+
   .nutrients-wrapper {
     display: flex;
     flex-direction: column;
-    gap: .5rem;
+    gap: 1rem;
   }
 
   .title {

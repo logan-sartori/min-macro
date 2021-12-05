@@ -6,9 +6,9 @@ const Track = () => {
   const [data, setData] = useState([]);
   const { currentUser } = useAuth();
   const totalCal = data.reduce((a, v) => (a = a + v.calories * v.amount), 0);
-  const totalFat = data.reduce((a, v) => (a = a + v.fat), 0);
-  const totalCarb = data.reduce((a, v) => (a = a + v.carbs), 0);
-  const totalProtein = data.reduce((a, v) => (a = a + v.protein), 0);
+  const totalFat = data.reduce((a, v) => (a = a + v.fat * v.amount), 0);
+  const totalCarb = data.reduce((a, v) => (a = a + v.carbs * v.amount), 0);
+  const totalProtein = data.reduce((a, v) => (a = a + v.protein * v.amount), 0);
   const [selected, setSelected] = useState();
 
   const handleClick = (idx) => {
@@ -21,10 +21,10 @@ const Track = () => {
           <td className={idx === selected ? "sub selected" : ""} onClick={() => handleClick(idx)}>
             <span className="selectable">{food.name}</span>
           </td>
-          <td>{food.calories}</td>
-          <td>{food.carbs}</td>
-          <td>{food.fat}</td>
-          <td>{food.protein}</td>
+          <td>{food.calories * food.amount}</td>
+          <td>{food.carbs * food.amount}</td>
+          <td>{food.fat * food.amount}</td>
+          <td>{food.protein * food.amount}</td>
         </tr>
       );
     });

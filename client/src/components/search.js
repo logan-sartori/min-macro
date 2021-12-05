@@ -1,3 +1,4 @@
+import { load } from "dotenv";
 import React, { useState } from "react";
 import { useHistory } from "react-router-dom";
 import { searchApi, brandNutrients, commNutrients } from "../services/apiSearch";
@@ -13,16 +14,16 @@ const Search = () => {
   const [selectedFood, setSelectedFood] = useState();
   const [status, setStatus] = useState("");
   const [searchMessage, setSearchMessage] = useState();
+  const [loading, setLoading] = useState(false);
+  const [quantity, setQuantity] = useState();
   let history = useHistory();
 
   const handleBack = () => {
     if (view === "nutrients") {
-      setView("results");
-      setStatus("");
-    } else if (view === "results") {
-      setStatus("");
-      setQuery("");
       setView("search");
+      setQuantity();
+      setStatus("");
+      setLoading(false);
     } else {
       history.push("/home");
     }
@@ -32,16 +33,18 @@ const Search = () => {
     if (query === "") {
       setSearchMessage("please enter a search query");
     } else {
+      setLoading(true);
       setSearchMessage();
       setFoodList();
-      searchApi(query, currentUser.token)
-        .then((res) => setFoodList(res))
-        .then(setView("results"));
+      searchApi(query, currentUser.token).then((res) => setFoodList(res));
     }
   };
 
   const handleChange = (e) => {
     setQuery(e.target.value);
+    if (e.target.value.length === 0) {
+      setFoodList();
+    }
   };
 
   const handleResult = async (e) => {
@@ -74,21 +77,32 @@ const Search = () => {
 
   const searchView = () => {
     return (
-      <div className="search-bar">
-        <div className="text-container">type below to find food items</div>
-        <div className="bar-container">
-          <input type="text" placeholder="search..." onChange={handleChange} />
-          <div className="text-button" onClick={handleSearch}>
-            <i className="fas fa-search" />
+      <div className="search-wrapper">
+        <div className="search-bar">
+          <div className="text-container">type below to find food items</div>
+          <div className="bar-container">
+            <input type="text" placeholder="search..." onChange={handleChange} />
+            <div className="text-button" onClick={handleSearch}>
+              <i className="fas fa-search" />
+            </div>
           </div>
+          {searchMessage ? <div className="query">{searchMessage}</div> : ""}
         </div>
-        {searchMessage ? <div className="query">{searchMessage}</div> : ""}
+        {!foodList && loading ? loadingView() : foodList ? resultsList() : ""}
+      </div>
+    );
+  };
+
+  const loadingView = () => {
+    return (
+      <div className="loading-wrapper">
+        <div className="loading"></div>
       </div>
     );
   };
 
   const handleSave = async () => {
-    const res = await saveFood(
+    await saveFood(
       {
         username: currentUser.username,
         food: {
@@ -99,17 +113,24 @@ const Search = () => {
           protein: nutrients.protein,
           serving_qty: nutrients.serving_qty,
           serving_unit: nutrients.serving_unit,
-          amount: 1
+          amount: !quantity ? 1 : quantity,
         },
       },
       currentUser.token
     ).then((res) => setStatus(res.result));
   };
 
+  const handleQuantity = (e) => {
+    setQuantity(e.target.value);
+  };
+
   const nutrientView = () => {
     return (
       <div className="nutrients-wrapper fade">
-        <div className="">nutrient results</div>
+        <div className="nutrient-header">
+          <div className="">nutrient results</div>
+          <input id="quantity" type="text" placeholder="quantity" onChange={handleQuantity} />
+        </div>
         <div className="nutrients-container fade">
           <div className="title query">
             {selectedFood.length > 50 ? `${selectedFood.substring(0, 50)} ...` : selectedFood}
@@ -155,10 +176,7 @@ const Search = () => {
   const resultsList = () => {
     return (
       <>
-        <div className="results-wrapper">
-          <div>
-            Results for <span className="query">{query}</span>
-          </div>
+        <div className="results-wrapper fade">
           {foodList ? (
             <div className="results-container fade">{populateResultList()}</div>
           ) : (
@@ -177,21 +195,7 @@ const Search = () => {
     );
   };
 
-  const loadingView = () => {
-    return <div className="loading"></div>;
-  };
-
-  return (
-    <div className="search-container fade">
-      {view === "search"
-        ? searchView()
-        : view === "results"
-        ? resultsList()
-        : view === "loading"
-        ? loadingView()
-        : nutrientView()}
-    </div>
-  );
+  return <div className="search-container fade">{view === "search" ? searchView() : nutrientView()}</div>;
 };
 
 export default Search;

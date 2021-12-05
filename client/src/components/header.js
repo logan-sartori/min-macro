@@ -28,25 +28,29 @@ const Header = ({ showHeader }) => {
         {showHeaderText ? <div className="sub-text">minimalist macro tracker</div> : ""}
       </div>
       <div className="menu-container">
-        <div className="menu-item" onClick={trackClick}>
-          <div className="icon-button">
+        <div className="text-button" onClick={trackClick}>
+          {/* <div className="icon-button">
             <i className="fas fa-chart-line" />
-          </div>
+          </div>} */}
+          view
         </div>
-        <div className="menu-item" onClick={trackClick}>
-          <div className="icon-button">
-            <i className="fas fa-edit" />
-          </div>
-        </div>
-        <div className="menu-item" onClick={searchClick}>
-          <div className="icon-button">
+        <div className="text-button" onClick={searchClick}>
+          {/* <div className="icon-button">
             <i className="fas fa-search" />
-          </div>
+          </div> */}
+          search
         </div>
-        <div className="menu-item" onClick={accountClick}>
-          <div className="icon-button">
+        <div className="text-button" onClick={trackClick}>
+          {/* <div className="icon-button">
+            <i className="fas fa-edit" />
+          </div> */}
+          track
+        </div>
+        <div className="text-button" onClick={accountClick}>
+          {/* <div className="icon-button">
             <i className="fas fa-cogs" />
-          </div>
+          </div> */}
+          settings
         </div>
       </div>
     </div>
