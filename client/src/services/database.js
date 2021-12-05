@@ -16,6 +16,18 @@ const getFoods = async (username, token) => {
       Authorization: `Bearer ${token}`,
     },
   }).then((res) => res.json());
-}
+};
 
-export { saveFood, getFoods };
+const deleteFood = async (food, token) => {
+  console.log(food);
+  return await fetch(`http://localhost:3000/api/delete-food`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(food),
+  }).then((res) => res.json());
+};
+
+export { saveFood, getFoods, deleteFood };

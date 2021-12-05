@@ -22,6 +22,7 @@ const userSchema = new mongoose.Schema({
       protein: Number,
       serving_qty: Number,
       serving_unit: String,
+      amount: Number
     },
   ],
 });

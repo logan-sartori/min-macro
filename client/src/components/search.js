@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { useHistory } from "react-router-dom";
 import { searchApi, brandNutrients, commNutrients } from "../services/apiSearch";
 import { useAuth } from "../services/authContext";
-import { saveFood } from "../services/saveFood";
+import { saveFood } from "../services/database";
 
 const Search = () => {
   const [query, setQuery] = useState("");
@@ -99,6 +99,7 @@ const Search = () => {
           protein: nutrients.protein,
           serving_qty: nutrients.serving_qty,
           serving_unit: nutrients.serving_unit,
+          amount: 1
         },
       },
       currentUser.token
@@ -108,7 +109,7 @@ const Search = () => {
   const nutrientView = () => {
     return (
       <div className="nutrients-wrapper fade">
-        <div className="">search results</div>
+        <div className="">nutrient results</div>
         <div className="nutrients-container fade">
           <div className="title query">
             {selectedFood.length > 50 ? `${selectedFood.substring(0, 50)} ...` : selectedFood}

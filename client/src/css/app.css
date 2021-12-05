@@ -487,6 +487,7 @@ input {
   border-radius: 0.5rem;
   flex-direction: column;
   padding: 1rem;
+  min-width: 400px;
 }
 .search-container .nutrients-container .item {
   font-size: 1rem;
@@ -532,6 +533,9 @@ input {
 .track-wrapper .sub {
   color: #aaaaaa;
 }
+.track-wrapper .selected {
+  font-weight: bolder;
+}
 .track-wrapper .top-container {
   max-height: 300px;
   width: auto;
@@ -542,6 +546,7 @@ input {
 .track-wrapper .column-container {
   display: flex;
   flex-direction: column;
+  gap: 1rem;
   text-align: left;
 }
 .track-wrapper .column-container .list-container {
@@ -557,6 +562,11 @@ input {
   font-weight: bolder;
   color: #212222;
   cursor: pointer;
+}
+.track-wrapper .button-container {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
 }
 
 .main-container {

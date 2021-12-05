@@ -10,6 +10,10 @@
     color: $sub-color;
   }
 
+  .selected {
+    font-weight: bolder;
+  }
+
   .top-container {
     max-height: 300px;
     //font-size: 2rem;
@@ -27,6 +31,7 @@
     flex-direction: column;
     .graph-container {
     }
+    gap: 1rem;
     .list-container {
       padding: 1rem;
       max-height: 300px;
@@ -46,4 +51,11 @@
     }
     text-align: left;
   }
+  .button-container {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+  }
 }
+
+

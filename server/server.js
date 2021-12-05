@@ -6,6 +6,7 @@ const connectToDatabase = require("./db.js");
 const User = require("./models/user.js");
 const cors = require("cors");
 const apiSearch = require("./apiService");
+const user = require("./models/user.js");
 
 require("dotenv").config();
 
@@ -85,20 +86,20 @@ app.post("/api/save", authenticateToken, async (req, res) => {
   res.json({ result: "success" });
 });
 
+app.post("/api/delete-food", authenticateToken, async (req, res) => {
+  const {username, food} = req.body
+  const user = await User.findOne({username});
+  user.foods = user.foods.filter(f => f.name != food.name)
+  await user.save();
+  res.json({ result: "success"});
+});
+
 app.get("/api/search", authenticateToken, async (req, res) => {
   let result = await apiSearch.search(req.query.query);
   res.json(result);
 });
 
 app.get("/api/foods", authenticateToken, async (req, res) => {
-  console.log(req.user)
-  // if (currentDate.getDay !== new Date().getDay()) {
-  //   currentDate = new Date();
-  //   const users = User.find({});
-  //   users.foreach((user) => {
-  //     user.foods = [];
-  //   });
-  // }
   const { username } = req.user;
   const user = await User.findOne({ username });
   res.json(user.foods);
