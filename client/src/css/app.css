@@ -550,6 +550,12 @@ input {
 .track-wrapper .selected {
   font-weight: bolder;
 }
+.track-wrapper .name-input {
+  max-width: 300px;
+}
+.track-wrapper .number-input {
+  max-width: 75px;
+}
 .track-wrapper .top-container {
   max-height: 300px;
   width: auto;

@@ -1,6 +1,7 @@
+import { set } from "mongoose";
 import React, { useCallback, useEffect, useState } from "react";
 import { useAuth } from "../services/authContext";
-import { getFoods, deleteFood } from "../services/database";
+import { getFoods, deleteFood, editFood } from "../services/database";
 
 const Track = () => {
   const [data, setData] = useState([]);
@@ -10,29 +11,109 @@ const Track = () => {
   const totalCarb = data.reduce((a, v) => (a = a + v.carbs * v.amount), 0);
   const totalProtein = data.reduce((a, v) => (a = a + v.protein * v.amount), 0);
   const [selected, setSelected] = useState();
+  const [edit, setEdit] = useState();
+  const [needReload, setNeedReload] = useState(false);
 
-  const handleClick = (idx) => {
-    setSelected(idx);
+
+  const editChangeName = async (e) => {
+    data[edit].name = e.target.value;
   };
+  const editChangeCals = (e) => {
+    data[edit].cals = e.target.value;
+  };
+  const editChangeCarbs = (e) => {
+    data[edit].carbs = e.target.value;
+  };
+  const editChangeFat = (e) => {
+    data[edit].fat = e.target.value;
+  };
+  const editChangeProtein = (e) => {
+    data[edit].protein = e.target.value;
+  };
+  const editChangeNum = (e) => {
+    data[edit].amount = e.target.value;
+  };
+
   const populateList = useCallback(() => {
     return data.map((food, idx) => {
       return (
         <tr key={idx}>
           <td className={idx === selected ? "sub selected" : ""} onClick={() => handleClick(idx)}>
-            <span className="selectable">{food.name}</span>
+            <span className="selectable">
+              {edit === idx ? (
+                <input className="name-input" type="text" placeholder={food.name} onChange={editChangeName}></input>
+              ) : (
+                food.name
+              )}
+            </span>
           </td>
-          <td>{food.calories * food.amount}</td>
-          <td>{food.carbs * food.amount}</td>
-          <td>{food.fat * food.amount}</td>
-          <td>{food.protein * food.amount}</td>
+          <td>
+            {edit === idx ? (
+              <input
+                className="number-input"
+                type="text"
+                placeholder={food.calories * food.amount}
+                onChange={editChangeCals}
+              ></input>
+            ) : (
+              food.calories * food.amount
+            )}
+          </td>
+          <td>
+            {edit === idx ? (
+              <input
+                className="number-input"
+                type="text"
+                placeholder={food.carbs * food.amount}
+                onChange={editChangeCarbs}
+              ></input>
+            ) : (
+              food.carbs * food.amount
+            )}
+          </td>
+          <td>
+            {edit === idx ? (
+              <input
+                className="number-input"
+                type="text"
+                placeholder={food.fat * food.amount}
+                onChange={editChangeFat}
+              ></input>
+            ) : (
+              food.fat * food.amount
+            )}
+          </td>
+          <td>
+            {edit === idx ? (
+              <input
+                className="number-input"
+                type="text"
+                placeholder={food.protein * food.amount}
+                onChange={editChangeProtein}
+              ></input>
+            ) : (
+              food.protein * food.amount
+            )}
+          </td>
+          <td>
+            {edit === idx ? (
+              <input className="number-input" type="text" placeholder={food.amount} onChange={editChangeNum}></input>
+            ) : (
+              food.amount
+            )}
+          </td>
         </tr>
       );
     });
-  }, [data, selected]);
+  }, [data, selected, edit]);
+
+  useEffect(() => {
+
+  }, [needReload])
 
   useEffect(() => {
     getFoods(currentUser.username, currentUser.token).then((res) => setData(res));
-  }, [selected]);
+  }, [selected, needReload]);
 
   const getDate = () => {
     const curr = new Date();
@@ -51,6 +132,26 @@ const Track = () => {
     setSelected();
   };
 
+  const handleEdit = async () => {
+    if (edit) {
+      setEdit()
+      await editFood({username: currentUser.username, food: data[edit]}, currentUser.token)
+      setNeedReload(true);
+    } else {
+      setEdit(selected);
+    }
+    setSelected();
+    
+  };
+
+  const handleClick = (idx) => {
+    if (!edit && selected !== idx) {
+      setSelected(idx);
+    } else if (!edit && selected === idx) {
+      setSelected();
+    }
+  };
+
   return (
     <div className="track-wrapper fade">
       <div className="column-container">
@@ -63,12 +164,15 @@ const Track = () => {
               <th key="carbs"> carbs</th>
               <th key="fat"> fat</th>
               <th key="protein"> protein</th>
+              <th key="quantity"> num</th>
             </tr>
           </thead>
           <tbody>{populateList()}</tbody>
           <tfoot>
             <tr>
-              <td>totals</td>
+              <td>
+                <span className="sub">totals</span>
+              </td>
               <td>
                 <span className="sub">{totalCal}</span>
               </td>
@@ -85,8 +189,16 @@ const Track = () => {
           </tfoot>
         </table>
         <div className="button-container">
-          <div className="button">
-            <i className="fas fa-list"></i>view
+          <div className="button" onClick={handleEdit}>
+            {edit ? (
+              <span className="sub">
+                <i className="fas fa-list"></i> save
+              </span>
+            ) : (
+              <div>
+                <i className="fas fa-list"></i> edit
+              </div>
+            )}
           </div>
           <div className="button">
             <i className="fas fa-plus-circle"></i>create

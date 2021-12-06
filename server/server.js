@@ -87,11 +87,21 @@ app.post("/api/save", authenticateToken, async (req, res) => {
 });
 
 app.post("/api/delete-food", authenticateToken, async (req, res) => {
-  const {username, food} = req.body
-  const user = await User.findOne({username});
-  user.foods = user.foods.filter(f => f.name != food.name)
+  const { username, food } = req.body;
+  const user = await User.findOne({ username });
+  user.foods = user.foods.filter((f) => f._id != food._id);
   await user.save();
-  res.json({ result: "success"});
+  res.json({ result: "success" });
+});
+
+app.post("/api/edit-food", authenticateToken, async (req, res) => {
+  console.log("recieved edit")
+  const { username, food } = req.body;
+  console.log(food)
+  const user = await User.findOne({username})
+  user.foods = user.foods.filter((f) => f._id != food._id);
+  user.foods.push(food);
+  await user.save();
 });
 
 app.get("/api/search", authenticateToken, async (req, res) => {
@@ -133,4 +143,3 @@ function authenticateToken(req, res, next) {
     next();
   });
 }
-
