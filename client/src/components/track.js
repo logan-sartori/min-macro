@@ -26,7 +26,7 @@ const Track = () => {
 
   useEffect(() => {
     getFoods(currentUser.username, date, currentUser.token).then((res) => setData(res.sort(compare)));
-  }, []);
+  }, [selected]);
 
   const editChangeName = async (e) => {
     data[edit].name = e.target.value;
@@ -50,10 +50,7 @@ const Track = () => {
   const getDate = () => {
     return (
       <div>
-        food log for{" "}
-        <span className="sub">
-          {date}
-        </span>
+        food log for <span className="sub">{date}</span>
       </div>
     );
   };
@@ -112,7 +109,7 @@ const Track = () => {
         <div className="button" onClick={deleteHandler}>
           <i className="fas fa-trash-alt"></i>delete
         </div>
-        <div className="button">
+        <div className="button" onClick={clear}>
           <i className="far fa-times-circle"></i>clear
         </div>
       </div>
@@ -120,12 +117,19 @@ const Track = () => {
   };
 
   const deleteHandler = async () => {
-    await deleteFood({ username: currentUser.username, food: data[selected], date: date}, currentUser.token);
+    await deleteFood({ username: currentUser.username, food: data[selected], date: date }, currentUser.token);
     setSelected();
   };
 
+  const clear = async () => {
+    await deleteFood({ username: currentUser.username, food: "$$$CLEAR$$$", date: date }, currentUser.token);
+    setSelected()
+    getFoods(currentUser.username, date, currentUser.token).then((res) => setData(res.sort(compare)));
+  };
+
   const editHandler = async () => {
-    await editFood({ username: currentUser.username, food: data[edit] }, currentUser.token);
+    await editFood({ username: currentUser.username, food: data[edit], date: date }, currentUser.token);
+    setSelected();
   };
 
   const handleEdit = () => {
@@ -150,17 +154,21 @@ const Track = () => {
 
   const previousLog = async () => {
     const currentDate = new Date(date);
-    currentDate.setDate(currentDate.getDate() - 1)
+    currentDate.setDate(currentDate.getDate() - 1);
     setDate(currentDate.toDateString());
-    getFoods(currentUser.username, currentDate.toDateString(), currentUser.token).then((res) => setData(res.sort(compare)));
-  }
+    getFoods(currentUser.username, currentDate.toDateString(), currentUser.token).then((res) =>
+      setData(res.sort(compare))
+    );
+  };
 
   const nextLog = async () => {
     const currentDate = new Date(date);
-    currentDate.setDate(currentDate.getDate() + 1)
+    currentDate.setDate(currentDate.getDate() + 1);
     setDate(currentDate.toDateString());
-    await getFoods(currentUser.username, currentDate.toDateString(), currentUser.token).then((res) => setData(res.sort(compare)));
-  }
+    await getFoods(currentUser.username, currentDate.toDateString(), currentUser.token).then((res) =>
+      setData(res.sort(compare))
+    );
+  };
 
   return (
     <div className="track-wrapper fade">
@@ -168,8 +176,12 @@ const Track = () => {
         <div className="top-container">
           {getDate()}
           <div className="date-buttons">
-            <div className="text-button" onClick={previousLog}>previous</div>
-            <div className="text-button" onClick={nextLog}>next</div>
+            <div className="text-button" onClick={previousLog}>
+              previous
+            </div>
+            <div className="text-button" onClick={nextLog}>
+              next
+            </div>
           </div>
         </div>
         <table className="list-container">

@@ -95,19 +95,25 @@ app.post("/api/delete-food", authenticateToken, async (req, res) => {
   const { username, food, date } = req.body;
   const user = await User.findOne({ username });
   let log = user.log.filter(l => l.date == date)[0];
-  let editedFoods = log.foods.filter(f => f._id != food._id)
-  log.foods = editedFoods;
-  user.log = user.log.filter(l => l.date == date)
+  if (food == "$$$CLEAR$$$") {
+    log.foods = [];
+  } else {
+    let editedFoods = log.foods.filter(f => f._id != food._id)
+    log.foods = editedFoods;
+  }
   user.log = log;
   await user.save();
   res.json({ result: "success" });
 });
 
 app.post("/api/edit-food", authenticateToken, async (req, res) => {
-  const { username, food } = req.body;
+  const { username, food, date } = req.body;
   const user = await User.findOne({ username });
-  user.foods = user.foods.filter((f) => f._id != food._id);
-  user.foods.push(food);
+  let log = user.log.filter(l => l.date == date)[0];
+  let editedFoods = log.foods.filter(f => f._id != food._id)
+  editedFoods.push(food);
+  log.foods = editedFoods;
+  user.log = log;
   await user.save();
 });
 
