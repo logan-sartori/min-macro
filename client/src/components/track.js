@@ -1,4 +1,3 @@
-import { set } from "mongoose";
 import React, { useCallback, useEffect, useState } from "react";
 import { useAuth } from "../services/authContext";
 import { getFoods, deleteFood, editFood } from "../services/database";
@@ -6,20 +5,34 @@ import { getFoods, deleteFood, editFood } from "../services/database";
 const Track = () => {
   const [data, setData] = useState([]);
   const { currentUser } = useAuth();
+  const [selected, setSelected] = useState();
+  const [edit, setEdit] = useState();
+  const [date, setDate] = useState(new Date().toDateString());
+
+  function compare(a, b) {
+    if (a.name < b.name) {
+      return -1;
+    }
+    if (a.name > b.name) {
+      return 1;
+    }
+    return 0;
+  }
+
   const totalCal = data.reduce((a, v) => (a = a + v.calories * v.amount), 0);
   const totalFat = data.reduce((a, v) => (a = a + v.fat * v.amount), 0);
   const totalCarb = data.reduce((a, v) => (a = a + v.carbs * v.amount), 0);
   const totalProtein = data.reduce((a, v) => (a = a + v.protein * v.amount), 0);
-  const [selected, setSelected] = useState();
-  const [edit, setEdit] = useState();
-  const [needReload, setNeedReload] = useState(false);
 
+  useEffect(() => {
+    getFoods(currentUser.username, date, currentUser.token).then((res) => setData(res.sort(compare)));
+  }, []);
 
   const editChangeName = async (e) => {
     data[edit].name = e.target.value;
   };
   const editChangeCals = (e) => {
-    data[edit].cals = e.target.value;
+    data[edit].calories = e.target.value;
   };
   const editChangeCarbs = (e) => {
     data[edit].carbs = e.target.value;
@@ -34,128 +47,131 @@ const Track = () => {
     data[edit].amount = e.target.value;
   };
 
-  const populateList = useCallback(() => {
-    return data.map((food, idx) => {
-      return (
-        <tr key={idx}>
-          <td className={idx === selected ? "sub selected" : ""} onClick={() => handleClick(idx)}>
-            <span className="selectable">
-              {edit === idx ? (
-                <input className="name-input" type="text" placeholder={food.name} onChange={editChangeName}></input>
-              ) : (
-                food.name
-              )}
-            </span>
-          </td>
-          <td>
-            {edit === idx ? (
-              <input
-                className="number-input"
-                type="text"
-                placeholder={food.calories * food.amount}
-                onChange={editChangeCals}
-              ></input>
-            ) : (
-              food.calories * food.amount
-            )}
-          </td>
-          <td>
-            {edit === idx ? (
-              <input
-                className="number-input"
-                type="text"
-                placeholder={food.carbs * food.amount}
-                onChange={editChangeCarbs}
-              ></input>
-            ) : (
-              food.carbs * food.amount
-            )}
-          </td>
-          <td>
-            {edit === idx ? (
-              <input
-                className="number-input"
-                type="text"
-                placeholder={food.fat * food.amount}
-                onChange={editChangeFat}
-              ></input>
-            ) : (
-              food.fat * food.amount
-            )}
-          </td>
-          <td>
-            {edit === idx ? (
-              <input
-                className="number-input"
-                type="text"
-                placeholder={food.protein * food.amount}
-                onChange={editChangeProtein}
-              ></input>
-            ) : (
-              food.protein * food.amount
-            )}
-          </td>
-          <td>
-            {edit === idx ? (
-              <input className="number-input" type="text" placeholder={food.amount} onChange={editChangeNum}></input>
-            ) : (
-              food.amount
-            )}
-          </td>
-        </tr>
-      );
-    });
-  }, [data, selected, edit]);
-
-  useEffect(() => {
-
-  }, [needReload])
-
-  useEffect(() => {
-    getFoods(currentUser.username, currentUser.token).then((res) => setData(res));
-  }, [selected, needReload]);
-
   const getDate = () => {
-    const curr = new Date();
     return (
       <div>
         food log for{" "}
         <span className="sub">
-          {curr.getMonth() + 1}/{curr.getDate()}/{curr.getFullYear()}
+          {date}
         </span>
       </div>
     );
   };
 
-  const handleDelete = async () => {
-    const res = await deleteFood({ username: currentUser.username, food: data[selected] }, currentUser.token);
+  const rowData = (idx, item, editHandler, type) => {
+    return (
+      <td className={idx === selected ? "sub selected" : ""} onClick={() => handleSelect(idx)}>
+        <span className="selectable">
+          {edit === idx ? (
+            <input
+              className={type === "name" ? "name-input" : "number-input"}
+              type="text"
+              placeholder={item}
+              onChange={editHandler}
+            ></input>
+          ) : (
+            item
+          )}
+        </span>
+      </td>
+    );
+  };
+
+  const populateList = useCallback(() => {
+    return data.map((food, idx) => {
+      return (
+        <tr key={idx}>
+          {rowData(idx, food.name, editChangeName, "name")}
+          {rowData(idx, food.calories, editChangeCals, "num")}
+          {rowData(idx, food.carbs, editChangeCarbs, "num")}
+          {rowData(idx, food.fat, editChangeFat, "num")}
+          {rowData(idx, food.protein, editChangeProtein, "num")}
+          {rowData(idx, food.amount, editChangeNum, "num")}
+        </tr>
+      );
+    });
+  }, [data, selected, edit]);
+
+  const buttonPanel = () => {
+    return (
+      <div className="button-container">
+        <div className="button" onClick={handleEdit}>
+          {edit !== undefined ? (
+            <span className="sub">
+              <i className="fas fa-list"></i> save
+            </span>
+          ) : (
+            <div>
+              <i className="fas fa-list"></i> edit
+            </div>
+          )}
+        </div>
+        <div className="button">
+          <i className="fas fa-plus-circle"></i>create
+        </div>
+        <div className="button" onClick={deleteHandler}>
+          <i className="fas fa-trash-alt"></i>delete
+        </div>
+        <div className="button">
+          <i className="far fa-times-circle"></i>clear
+        </div>
+      </div>
+    );
+  };
+
+  const deleteHandler = async () => {
+    await deleteFood({ username: currentUser.username, food: data[selected], date: date}, currentUser.token);
     setSelected();
   };
 
-  const handleEdit = async () => {
-    if (edit) {
-      setEdit()
-      await editFood({username: currentUser.username, food: data[edit]}, currentUser.token)
-      setNeedReload(true);
-    } else {
+  const editHandler = async () => {
+    await editFood({ username: currentUser.username, food: data[edit] }, currentUser.token);
+  };
+
+  const handleEdit = () => {
+    if (edit === undefined) {
       setEdit(selected);
+      setSelected();
+    } else {
+      editHandler();
+      setEdit();
     }
-    setSelected();
-    
   };
 
-  const handleClick = (idx) => {
-    if (!edit && selected !== idx) {
-      setSelected(idx);
-    } else if (!edit && selected === idx) {
-      setSelected();
+  const handleSelect = (idx) => {
+    if (edit === undefined) {
+      if (selected !== idx) {
+        setSelected(idx);
+      } else {
+        setSelected();
+      }
     }
   };
+
+  const previousLog = async () => {
+    const currentDate = new Date(date);
+    currentDate.setDate(currentDate.getDate() - 1)
+    setDate(currentDate.toDateString());
+    getFoods(currentUser.username, currentDate.toDateString(), currentUser.token).then((res) => setData(res.sort(compare)));
+  }
+
+  const nextLog = async () => {
+    const currentDate = new Date(date);
+    currentDate.setDate(currentDate.getDate() + 1)
+    setDate(currentDate.toDateString());
+    await getFoods(currentUser.username, currentDate.toDateString(), currentUser.token).then((res) => setData(res.sort(compare)));
+  }
 
   return (
     <div className="track-wrapper fade">
       <div className="column-container">
-        <div className="top-container">{getDate()}</div>
+        <div className="top-container">
+          {getDate()}
+          <div className="date-buttons">
+            <div className="text-button" onClick={previousLog}>previous</div>
+            <div className="text-button" onClick={nextLog}>next</div>
+          </div>
+        </div>
         <table className="list-container">
           <thead>
             <tr>
@@ -188,28 +204,7 @@ const Track = () => {
             </tr>
           </tfoot>
         </table>
-        <div className="button-container">
-          <div className="button" onClick={handleEdit}>
-            {edit ? (
-              <span className="sub">
-                <i className="fas fa-list"></i> save
-              </span>
-            ) : (
-              <div>
-                <i className="fas fa-list"></i> edit
-              </div>
-            )}
-          </div>
-          <div className="button">
-            <i className="fas fa-plus-circle"></i>create
-          </div>
-          <div className="button" onClick={handleDelete}>
-            <i className="fas fa-trash-alt"></i>delete
-          </div>
-          <div className="button">
-            <i className="far fa-times-circle"></i>clear
-          </div>
-        </div>
+        {buttonPanel()}
       </div>
     </div>
   );

@@ -7,12 +7,11 @@ const User = require("./models/user.js");
 const cors = require("cors");
 const apiSearch = require("./apiService");
 const user = require("./models/user.js");
+const { isError } = require("util");
 
 require("dotenv").config();
 
 connectToDatabase();
-
-var currentDate = new Date(1995, 11, 17);
 
 const app = express();
 app.use(express.json());
@@ -81,24 +80,32 @@ app.post("/api/signin", async (req, res) => {
 app.post("/api/save", authenticateToken, async (req, res) => {
   const { username, food } = req.body;
   const user = await User.findOne({ username });
-  user.foods.push(food);
+  let currentLog = user.log.find((l) => l.date == new Date().toDateString());
+
+  if (currentLog == undefined) {
+    user.log.push({ date: new Date().toDateString(), foods: [food] });
+  } else {
+    currentLog.foods.push(food);
+  }
   await user.save();
   res.json({ result: "success" });
 });
 
 app.post("/api/delete-food", authenticateToken, async (req, res) => {
-  const { username, food } = req.body;
+  const { username, food, date } = req.body;
   const user = await User.findOne({ username });
-  user.foods = user.foods.filter((f) => f._id != food._id);
+  let log = user.log.filter(l => l.date == date)[0];
+  let editedFoods = log.foods.filter(f => f._id != food._id)
+  log.foods = editedFoods;
+  user.log = user.log.filter(l => l.date == date)
+  user.log = log;
   await user.save();
   res.json({ result: "success" });
 });
 
 app.post("/api/edit-food", authenticateToken, async (req, res) => {
-  console.log("recieved edit")
   const { username, food } = req.body;
-  console.log(food)
-  const user = await User.findOne({username})
+  const user = await User.findOne({ username });
   user.foods = user.foods.filter((f) => f._id != food._id);
   user.foods.push(food);
   await user.save();
@@ -110,9 +117,15 @@ app.get("/api/search", authenticateToken, async (req, res) => {
 });
 
 app.get("/api/foods", authenticateToken, async (req, res) => {
-  const { username } = req.user;
+  const username = req.query.user;
+  const date = req.query.date;
   const user = await User.findOne({ username });
-  res.json(user.foods);
+  const log = user.log.find((l) => l.date == date)
+  if (log != undefined) {
+    res.json(user.log.find((l) => l.date == date).foods);
+  } else {
+    res.json([]);
+  }
 });
 
 app.get("/api/search/branded", authenticateToken, async (req, res) => {

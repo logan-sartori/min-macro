@@ -13,16 +13,21 @@ const userSchema = new mongoose.Schema({
     minlength: 3,
     required: true,
   },
-  foods: [
+  log: [
     {
-      name: String,
-      calories: Number,
-      fat: Number,
-      carbs: Number,
-      protein: Number,
-      serving_qty: Number,
-      serving_unit: String,
-      amount: Number
+      date: String,
+      foods: [
+        {
+          name: String,
+          calories: Number,
+          fat: Number,
+          carbs: Number,
+          protein: Number,
+          serving_qty: Number,
+          serving_unit: String,
+          amount: Number,
+        },
+      ],
     },
   ],
 });

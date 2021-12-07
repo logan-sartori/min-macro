@@ -550,6 +550,10 @@ input {
 .track-wrapper .selected {
   font-weight: bolder;
 }
+.track-wrapper .date-buttons {
+  display: flex;
+  gap: 1rem;
+}
 .track-wrapper .name-input {
   max-width: 300px;
 }
@@ -561,7 +565,7 @@ input {
   width: auto;
   display: flex;
   gap: 1rem;
-  align-items: left;
+  justify-content: space-between;
 }
 .track-wrapper .column-container {
   display: flex;

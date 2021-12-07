@@ -1,16 +1,16 @@
-const saveFood = async (food, token) => {
+const saveFood = async (userFood, token) => {
   return await fetch(`http://localhost:3000/api/save`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${token}`,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify(food),
+    body: JSON.stringify(userFood),
   }).then((res) => res.json());
 };
 
-const getFoods = async (username, token) => {
-  return await fetch(`http://localhost:3000/api/foods?user=${username}`, {
+const getFoods = async (username, date, token) => {
+  return await fetch(`http://localhost:3000/api/foods?user=${username}&date=${date}`, {
     method: "GET",
     headers: {
       Authorization: `Bearer ${token}`,
@@ -18,25 +18,25 @@ const getFoods = async (username, token) => {
   }).then((res) => res.json());
 };
 
-const deleteFood = async (food, token) => {
+const deleteFood = async (userFood, token) => {
   return await fetch(`http://localhost:3000/api/delete-food`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${token}`,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify(food),
+    body: JSON.stringify(userFood),
   }).then((res) => res.json());
 };
 
-const editFood = async (food, token) => {
+const editFood = async (userFood, token) => {
   return await fetch(`http://localhost:3000/api/edit-food`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${token}`,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify(food),
+    body: JSON.stringify(userFood),
   }).then((res) => res.json());
 }
 
