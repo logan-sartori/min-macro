@@ -18,7 +18,7 @@ const SignIn = () => {
 
   const handleSignIn = async (e) => {
     e.preventDefault();
-    if (await signIn(info)) {
+    if (signIn(info)) {
       history.push("/");
     } else {
       setError(true);

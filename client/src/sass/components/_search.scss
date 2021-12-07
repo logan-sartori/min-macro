@@ -18,6 +18,24 @@
     gap: 1rem;
   }
 
+  .sub {
+    color: $sub-color;
+  }
+  .bottom-wrapper {
+    display: flex;
+    gap: 1rem;
+    flex-direction: column;
+    align-items: center;
+    i {
+      font-size: 1rem;
+    }
+    .date-container {
+      display: flex;
+      gap: 1rem;
+      flex-direction: row;
+    }
+  }
+
   .search-wrapper {
     display: flex;
     flex-direction: column;

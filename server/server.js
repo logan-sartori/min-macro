@@ -78,12 +78,11 @@ app.post("/api/signin", async (req, res) => {
 });
 
 app.post("/api/save", authenticateToken, async (req, res) => {
-  const { username, food } = req.body;
+  const { username, food, date } = req.body;
   const user = await User.findOne({ username });
-  let currentLog = user.log.find((l) => l.date == new Date().toDateString());
-
+  let currentLog = user.log.find((l) => l.date == date);
   if (currentLog == undefined) {
-    user.log.push({ date: new Date().toDateString(), foods: [food] });
+    user.log.push({ date: date, foods: [food] });
   } else {
     currentLog.foods.push(food);
   }
@@ -94,14 +93,14 @@ app.post("/api/save", authenticateToken, async (req, res) => {
 app.post("/api/delete-food", authenticateToken, async (req, res) => {
   const { username, food, date } = req.body;
   const user = await User.findOne({ username });
-  let log = user.log.filter(l => l.date == date)[0];
+  let log = user.log.filter((l) => l.date == date)[0]; // log to remove from
   if (food == "$$$CLEAR$$$") {
     log.foods = [];
   } else {
-    let editedFoods = log.foods.filter(f => f._id != food._id)
+    let editedFoods = log.foods.filter((f) => f._id != food._id);
     log.foods = editedFoods;
   }
-  user.log = log;
+  user.log.push(log);
   await user.save();
   res.json({ result: "success" });
 });
@@ -109,11 +108,11 @@ app.post("/api/delete-food", authenticateToken, async (req, res) => {
 app.post("/api/edit-food", authenticateToken, async (req, res) => {
   const { username, food, date } = req.body;
   const user = await User.findOne({ username });
-  let log = user.log.filter(l => l.date == date)[0];
-  let editedFoods = log.foods.filter(f => f._id != food._id)
+  let log = user.log.filter((l) => l.date == date)[0];
+  let editedFoods = log.foods.filter((f) => f._id != food._id);
   editedFoods.push(food);
   log.foods = editedFoods;
-  user.log = log;
+  user.log.push(log);
   await user.save();
 });
 
@@ -126,7 +125,7 @@ app.get("/api/foods", authenticateToken, async (req, res) => {
   const username = req.query.user;
   const date = req.query.date;
   const user = await User.findOne({ username });
-  const log = user.log.find((l) => l.date == date)
+  const log = user.log.find((l) => l.date == date);
   if (log != undefined) {
     res.json(user.log.find((l) => l.date == date).foods);
   } else {

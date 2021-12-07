@@ -16,6 +16,7 @@ const Search = () => {
   const [searchMessage, setSearchMessage] = useState();
   const [loading, setLoading] = useState(false);
   const [quantity, setQuantity] = useState();
+  const [date, setDate] = useState(new Date().toDateString());
   let history = useHistory();
 
   const handleBack = () => {
@@ -101,10 +102,23 @@ const Search = () => {
     );
   };
 
+  const previousDate = async () => {
+    const currentDate = new Date(date);
+    currentDate.setDate(currentDate.getDate() - 1);
+    setDate(currentDate.toDateString());
+  };
+
+  const nextDate = async () => {
+    const currentDate = new Date(date);
+    currentDate.setDate(currentDate.getDate() + 1);
+    setDate(currentDate.toDateString());
+  };
+
   const handleSave = async () => {
     await saveFood(
       {
         username: currentUser.username,
+        date: date,
         food: {
           name: selectedFood,
           calories: nutrients.calories,
@@ -156,16 +170,25 @@ const Search = () => {
             {nutrients ? nutrients.serving_qty + " " + nutrients.serving_unit : "-"}
           </div>
         </div>
-        <div className="button-container">
-          <div className="button" onClick={handleBack}>
-            <i className="fas fa-arrow-left" />
-            back
+        <div className="bottom-wrapper">
+          <div className="date-container">
+            <div className="text-button" onClick={previousDate}><i className="fas fa-arrow-left" /></div>
+            <div className="sub">{date}</div>
+            <div className="text-button" onClick={nextDate}><i className="fas fa-arrow-right" /></div>
           </div>
-          <div className="button" onClick={handleSave}>
-            <i className="fas fa-plus" />
-            save
+
+          <div className="button-container">
+            <div className="button" onClick={handleBack}>
+              <i className="fas fa-arrow-left" />
+              back
+            </div>
+            <div className="button" onClick={handleSave}>
+              <i className="fas fa-plus" />
+              save
+            </div>
           </div>
         </div>
+
         <div className="status-wrapper query">
           {status === "success" ? "saved food!" : status === "" ? "" : "error saving"}
         </div>
