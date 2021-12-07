@@ -32,8 +32,6 @@ const AuthProvider = ({ children }) => {
       body: JSON.stringify(info),
     }).then((res) => res.json());
 
-    console.log(res);
-
     if (!res.error) {
       saveUser(res);
       setCurrentUser(res);

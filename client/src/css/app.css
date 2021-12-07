@@ -306,6 +306,14 @@ input {
 .home-container .main-text .sub-text {
   color: #aaaaaa;
 }
+@media (max-width: 600px) {
+  .home-container .main-text .title-text {
+    font-size: 1.5rem;
+  }
+  .home-container .main-text .sub-text {
+    font-size: 0.75rem;
+  }
+}
 .home-container .button-container {
   display: flex;
   flex-direction: row;
@@ -344,6 +352,15 @@ input {
 .home-container .panel-container .panel .icon {
   font-size: 2rem;
 }
+@media (max-width: 600px) {
+  .home-container .panel-container .panel {
+    width: 125px;
+    height: 125px;
+  }
+  .home-container .panel-container .panel .icon {
+    font-size: 1rem;
+  }
+}
 
 .hidden {
   display: none !important;
@@ -365,11 +382,25 @@ input {
   color: #aaaaaa;
   cursor: pointer;
 }
+@media (max-width: 600px) {
+  .header-container .logo-container .logo-text {
+    font-size: 1.5rem;
+  }
+  .header-container .logo-container .sub-text {
+    font-size: 0.75rem;
+  }
+}
 .header-container .menu-container {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 1rem;
+}
+@media (max-width: 600px) {
+  .header-container .menu-container {
+    font-size: 0.75rem;
+    flex-direction: column;
+  }
 }
 
 .footer-container {

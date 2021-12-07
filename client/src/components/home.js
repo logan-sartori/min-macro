@@ -23,6 +23,10 @@ const Home = () => {
     history.push("/search");
   };
 
+  const handleView = () => {
+    history.push("/view");
+  }
+
   return (
     <div className="home-container fade">
       <div className="main-text">
@@ -49,7 +53,7 @@ const Home = () => {
       )}
 
       <div className={currentUser ? "panel-container" : "panel-container hidden"}>
-        <div className="panel">
+        <div className="panel" onClick={handleView}>
           <i className="icon fas fa-chart-line" />
           <div className="panel-text">view</div>
         </div>
