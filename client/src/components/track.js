@@ -8,7 +8,7 @@ const Track = () => {
   const [selected, setSelected] = useState();
   const [edit, setEdit] = useState();
   const [date, setDate] = useState(new Date().toDateString());
-  const [createView, setCreateView] = useState()
+  const [createView, setCreateView] = useState();
 
   function compare(a, b) {
     if (a.name < b.name) {
@@ -124,7 +124,7 @@ const Track = () => {
 
   const clear = async () => {
     await deleteFood({ username: currentUser.username, food: "$$$CLEAR$$$", date: date }, currentUser.token);
-    setSelected()
+    setSelected();
     getFoods(currentUser.username, date, currentUser.token).then((res) => setData(res.sort(compare)));
   };
 
