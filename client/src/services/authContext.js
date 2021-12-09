@@ -23,7 +23,7 @@ const AuthProvider = ({ children }) => {
   }, []);
 
   const signIn = async (info) => {
-    const res = await fetch("http://localhost:3000/api/signin/", {
+    const res = await fetch("http://10.0.0.55:3000/api/signin/", {
       method: "POST",
       headers: {
         Accept: "application/json",
@@ -41,7 +41,7 @@ const AuthProvider = ({ children }) => {
   };
 
   const register = async (info) => {
-    const res = await fetch("http://localhost:3000/api/register", {
+    const res = await fetch("http://10.0.0.55:3000/api/register", {
       method: "POST",
       headers: {
         Accept: "application/json",

@@ -1,5 +1,5 @@
 const saveFood = async (userFood, token) => {
-  return await fetch(`http://localhost:3000/api/save`, {
+  return await fetch(`http://10.0.0.55:3000/api/save`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${token}`,
@@ -10,7 +10,7 @@ const saveFood = async (userFood, token) => {
 };
 
 const getFoods = async (username, date, token) => {
-  return await fetch(`http://localhost:3000/api/foods?user=${username}&date=${date}`, {
+  return await fetch(`http://10.0.0.55:3000/api/foods?user=${username}&date=${date}`, {
     method: "GET",
     headers: {
       Authorization: `Bearer ${token}`,
@@ -19,7 +19,7 @@ const getFoods = async (username, date, token) => {
 };
 
 const getTotals = async (username, token) => {
-  return await fetch(`http://localhost:3000/api/track?username=${username}`, {
+  return await fetch(`http://10.0.0.55:3000/api/track?username=${username}`, {
     method: "GET",
     headers: {
       Authorization: `Bearer ${token}`,
@@ -28,7 +28,7 @@ const getTotals = async (username, token) => {
 };
 
 const deleteFood = async (userFood, token) => {
-  return await fetch(`http://localhost:3000/api/delete-food`, {
+  return await fetch(`http://10.0.0.55:3000/api/delete-food`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${token}`,
@@ -39,7 +39,7 @@ const deleteFood = async (userFood, token) => {
 };
 
 const editFood = async (userFood, token) => {
-  return await fetch(`http://localhost:3000/api/edit-food`, {
+  return await fetch(`http://10.0.0.55:3000/api/edit-food`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${token}`,

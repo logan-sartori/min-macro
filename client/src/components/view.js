@@ -79,7 +79,7 @@ const View = () => {
     labels,
     datasets: [
       {
-        label: "macro log",
+        label: "total calories",
         data: dataset,
         borderColor: "#aaaaaa",
         backgroundColor: "#212222",

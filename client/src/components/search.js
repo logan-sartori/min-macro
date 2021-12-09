@@ -30,7 +30,8 @@ const Search = () => {
     }
   };
 
-  const handleSearch = () => {
+  const handleSearch = (e) => {
+    e.preventDefault();
     if (query === "") {
       setSearchMessage("please enter a search query");
     } else {
@@ -82,7 +83,9 @@ const Search = () => {
         <div className="search-bar">
           <div className="text-container">type below to find food items</div>
           <div className="bar-container">
-            <input type="text" placeholder="search..." onChange={handleChange} />
+            <form onSubmit={handleSearch}>
+              <input type="text" placeholder="search..." onChange={handleChange} />
+            </form>
             <div className="text-button" onClick={handleSearch}>
               <i className="fas fa-search" />
             </div>
@@ -172,9 +175,13 @@ const Search = () => {
         </div>
         <div className="bottom-wrapper">
           <div className="date-container">
-            <div className="text-button" onClick={previousDate}><i className="fas fa-arrow-left" /></div>
+            <div className="text-button" onClick={previousDate}>
+              <i className="fas fa-arrow-left" />
+            </div>
             <div className="sub">{date}</div>
-            <div className="text-button" onClick={nextDate}><i className="fas fa-arrow-right" /></div>
+            <div className="text-button" onClick={nextDate}>
+              <i className="fas fa-arrow-right" />
+            </div>
           </div>
 
           <div className="button-container">
