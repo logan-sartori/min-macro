@@ -17,6 +17,9 @@ const Header = ({ showHeader }) => {
   const trackClick = () => {
     history.push("/track");
   };
+  const viewClick = () => {
+    history.push("/view");
+  };
   useEffect(() => {
     setShowHeaderText(showHeader);
   }, []);
@@ -28,7 +31,7 @@ const Header = ({ showHeader }) => {
         {showHeaderText ? <div className="sub-text">minimalist macro tracker</div> : ""}
       </div>
       <div className="menu-container">
-        <div className="text-button" onClick={trackClick}>
+        <div className="text-button" onClick={viewClick}>
           {/* <div className="icon-button">
             <i className="fas fa-chart-line" />
           </div>} */}

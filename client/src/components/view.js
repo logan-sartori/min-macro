@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -9,9 +9,28 @@ import {
   Tooltip,
   Legend,
 } from "chart.js";
+import { useAuth } from "../services/authContext";
 import { Line } from "react-chartjs-2";
+import { getTotals } from "../services/database";
+
 const View = () => {
+  const { currentUser } = useAuth();
   ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend);
+
+  const [labels, setLabels] = useState();
+  const [dataset, setDataset] = useState();
+
+  const getData = async () => {
+    await getTotals(currentUser.username, currentUser.token).then((res) => {
+      setLabels(res.map((i) => i.date));
+      setDataset(res.map((i) => i.totalCals));
+    });
+  };
+
+  useEffect(() => {
+    getData();
+  }, []);
+
 
   const options = {
     responsive: true,
@@ -51,18 +70,17 @@ const View = () => {
             family: "Roboto Mono",
           },
         },
+        // max: Math.max(dataset) + 250
       },
     },
   };
 
-  const labels = ["January", "February", "March", "April", "May", "June", "July"];
-
-  const data = {
+  let data = {
     labels,
     datasets: [
       {
         label: "macro log",
-        data: [1, 2, 3, 4, 4, 4, 4],
+        data: dataset,
         borderColor: "#aaaaaa",
         backgroundColor: "#212222",
       },

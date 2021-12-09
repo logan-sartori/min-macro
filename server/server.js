@@ -8,6 +8,7 @@ const cors = require("cors");
 const apiSearch = require("./apiService");
 const user = require("./models/user.js");
 const { isError } = require("util");
+const { O_RDONLY } = require("constants");
 
 require("dotenv").config();
 
@@ -81,19 +82,43 @@ app.post("/api/save", authenticateToken, async (req, res) => {
   const { username, food, date } = req.body;
   const user = await User.findOne({ username });
   let currentLog = user.log.find((l) => l.date == date);
+  const foodToAdd = {
+    name: food.name,
+    calories: food.calories == undefined ? 0 : food.calories,
+    carbs: food.carbs == undefined ? 0 : food.carbs,
+    fat: food.fat == undefined ? 0 : food.fat,
+    protein: food.protein == undefined ? 0 : food.protein,
+    serving_qty: food.serving_qty,
+    serving_unit: food.serving_unit,
+    amount: food.amount,
+  };
+
   if (currentLog == undefined) {
-    user.log.push({ date: date, foods: [food] });
+    user.log.push({ date: date, foods: [foodToAdd] });
   } else {
-    currentLog.foods.push(food);
+    currentLog.foods.push(foodToAdd);
   }
   await user.save();
   res.json({ result: "success" });
 });
 
+app.get("/api/track", authenticateToken, async (req, res) => {
+  const username = req.query.username;
+  const user = await User.findOne({ username });
+  const result = user.log.map((log) => {
+    return {
+      date: log.date,
+      totalCals: log.foods.reduce((a, v) => (a = a + v.calories * v.amount), 0),
+    };
+  });
+
+  res.json(result.sort((a, b) => new Date(a.date) - new Date(b.date)));
+});
+
 app.post("/api/delete-food", authenticateToken, async (req, res) => {
   const { username, food, date } = req.body;
   const user = await User.findOne({ username });
-  let log = user.log.filter((l) => l.date == date)[0]; // log to remove from
+  let log = user.log.filter((l) => l.date == date)[0];
   if (food == "$$$CLEAR$$$") {
     log.foods = [];
   } else {
@@ -112,6 +137,7 @@ app.post("/api/edit-food", authenticateToken, async (req, res) => {
   let editedFoods = log.foods.filter((f) => f._id != food._id);
   editedFoods.push(food);
   log.foods = editedFoods;
+  user.log = user.log.filter(i => i._id != log.id); 
   user.log.push(log);
   await user.save();
 });
