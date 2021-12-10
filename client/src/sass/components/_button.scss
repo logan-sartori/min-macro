@@ -4,9 +4,8 @@
   transition: 0.25s;
   padding: 0.4rem;
   border-radius: $roundness;
-  background: rgba(0, 0, 0, 0.1);
+  background: $panel-color;
   text-align: center;
-  -webkit-user-select: none;
   user-select: none;
   align-content: center;
   height: min-content;
@@ -16,8 +15,8 @@
   gap: 0.4rem;
 
   &:hover {
-    color: $bg-color;
-    background: $text-color;
+    color: $main-color;
+    background: $sub-color;
     outline: none;
   }
   &:focus {

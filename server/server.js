@@ -9,6 +9,7 @@ const apiSearch = require("./apiService");
 const user = require("./models/user.js");
 const { isError } = require("util");
 const { O_RDONLY } = require("constants");
+const { use } = require("bcrypt/promises");
 
 require("dotenv").config();
 
@@ -125,6 +126,7 @@ app.post("/api/delete-food", authenticateToken, async (req, res) => {
     let editedFoods = log.foods.filter((f) => f._id != food._id);
     log.foods = editedFoods;
   }
+  user.log = user.log.filter(i => i._id != log._id);
   user.log.push(log);
   await user.save();
   res.json({ result: "success" });
@@ -137,7 +139,7 @@ app.post("/api/edit-food", authenticateToken, async (req, res) => {
   let editedFoods = log.foods.filter((f) => f._id != food._id);
   editedFoods.push(food);
   log.foods = editedFoods;
-  user.log = user.log.filter(i => i._id != log.id); 
+  user.log = user.log.filter(i => i._id != log._id); 
   user.log.push(log);
   await user.save();
 });

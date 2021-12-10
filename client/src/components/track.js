@@ -1,8 +1,11 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { useAuth } from "../services/authContext";
 import { getFoods, deleteFood, editFood } from "../services/database";
+import { useHistory } from "react-router-dom";
 
 const Track = () => {
+
+  const history = useHistory();
   const [data, setData] = useState([]);
   const { currentUser } = useAuth();
   const [selected, setSelected] = useState();
@@ -90,6 +93,10 @@ const Track = () => {
     });
   }, [data, selected, edit]);
 
+  const handleCreate = () => {
+    history.push("/create");
+  }
+
   const buttonPanel = () => {
     return (
       <div className="button-container">
@@ -104,7 +111,7 @@ const Track = () => {
             </div>
           )}
         </div>
-        <div className="button">
+        <div className="button" onClick={handleCreate}>
           <i className="fas fa-plus-circle"></i>create
         </div>
         <div className="button" onClick={deleteHandler}>

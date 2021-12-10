@@ -2,7 +2,7 @@ input {
   outline: none;
   border: none;
   border-radius: $roundness;
-  background: rgba(0, 0, 0, 0.1);
+  background: $panel-color;
   color: $text-color;
   padding: 0.5rem;
   font-size: 1rem;

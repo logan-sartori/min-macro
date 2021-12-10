@@ -7,6 +7,7 @@ import Account from "./components/account";
 import Track from "./components/track";
 import Search from "./components/search";
 import View from "./components/view";
+import Create from "./components/create";
 import PrivateRoute from "./components/privateRoute";
 import "./css/all.css";
 import "./css/app.css";
@@ -34,6 +35,7 @@ function App() {
               <PrivateRoute path="/search" component={Search} />
               <PrivateRoute path="/account" component={Account} />
               <PrivateRoute path="/view" component={View} />
+              <PrivateRoute path="/create" component={Create} />
               <Route render={() => <Redirect to={{ pathname: "/" }} />} />
             </Switch>
             <Footer />

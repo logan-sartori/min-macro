@@ -21,6 +21,7 @@
   .sub {
     color: $sub-color;
   }
+
   .bottom-wrapper {
     display: flex;
     gap: 1rem;
@@ -89,11 +90,12 @@
     width: auto;
     overflow-y: scroll;
     border-radius: $roundness;
-    background-color: rgba(0, 0, 0, 0.1);
+    background-color: $panel-color;
   }
+  
   .nutrients-container {
     display: flex;
-    background-color: rgba(0, 0, 0, 0.1);
+    background-color: $panel-color;
     gap: 1rem;
     justify-content: center;
     align-items: center;

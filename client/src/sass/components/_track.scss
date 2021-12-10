@@ -27,11 +27,7 @@
   }
   .top-container {
     max-height: 300px;
-    //font-size: 2rem;
     width: auto;
-    //overflow-y: scroll;
-    // border-radius: $roundness;
-    // background-color: rgba(0, 0, 0, 0.1);
     display: flex;
     gap: 1rem;
     justify-content: space-between;
@@ -49,7 +45,7 @@
       width: auto;
       overflow-y: scroll;
       border-radius: $roundness;
-      background-color: rgba(0, 0, 0, 0.1);
+      background-color: $panel-color;
       border-spacing: 2rem 0.5rem;
       .selectable {
         &:hover {
@@ -68,5 +64,3 @@
     justify-content: center;
   }
 }
-
-

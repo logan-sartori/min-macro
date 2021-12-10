@@ -2,11 +2,12 @@
 
 $roundness: 0.5rem;
 $font: "Roboto Mono";
-$bg-color: #737373;
-$main-color: #212222;
-$sub-color: #aaaaaa;
-$text-color: #212222;
+$bg-color: #737373; //#737373;
+$main-color: #212222; //#eee;//
+$sub-color: #aaaaaa; //#6B6D76;//
+$text-color: #212222; //#eee;
 $error-color: #c82931;
+$panel-color: rgba(0, 0, 0, .1); //rgba(0, 0, 0, 0.1);
 
 * {
   box-sizing: border-box;
@@ -65,11 +66,10 @@ body {
   display: inline-block;
   width: 3rem;
   height: 3rem;
-  border: .5rem solid $sub-color;
+  border: 0.5rem solid $sub-color;
   border-radius: 50%;
   border-top-color: $main-color;
   animation: spin 1s ease-in-out infinite;
-  -webkit-animation: spin 1s ease-in-out infinite;
 }
 
 @keyframes spin {

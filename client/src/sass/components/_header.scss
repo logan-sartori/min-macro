@@ -3,7 +3,7 @@
   align-items: center;
   justify-content: space-between;
   .logo-container {
-    font-weight: bold;
+    
     .logo-text {
       font-size: 2rem;
       cursor: pointer;
@@ -12,23 +12,11 @@
       color: $sub-color;
       cursor: pointer;
     }
-    @media (max-width: 600px) {
-      .logo-text {
-        font-size: 1.5rem;
-      }
-      .sub-text {
-        font-size: 0.75rem;
-      }
-    }
   }
   .menu-container {
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 1rem;
-    @media (max-width: 600px) {
-      font-size: 0.75rem;
-      flex-direction: column;
-    }
   }
 }
