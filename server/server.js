@@ -51,7 +51,18 @@ app.post("/api/register", async (req, res) => {
     }
   }
 });
+app.post("/api/settings", authenticateToken, async (req, res) => {
+  const { username, settings } = req.body;
+  const user = await User.findOne({username});
+  user.settings = { ...user.settings, goalCalories: settings.goalCalories}
+  await user.save();
+})
 
+app.get("/api/settings", authenticateToken, async (req, res) => {
+  const username = req.query.user;
+  const user = await User.findOne({username})
+  res.json(user.settings)
+})
 app.post("/api/signin", async (req, res) => {
   const { username, password } = req.body;
 

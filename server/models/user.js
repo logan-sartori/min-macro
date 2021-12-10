@@ -30,6 +30,9 @@ const userSchema = new mongoose.Schema({
       ],
     },
   ],
+  settings: {
+    goalCalories: Number
+  }
 });
 
 userSchema.set("toJSON", {

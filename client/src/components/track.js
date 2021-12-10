@@ -1,16 +1,17 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { useAuth } from "../services/authContext";
-import { getFoods, deleteFood, editFood } from "../services/database";
+import { getFoods, deleteFood, editFood, getSettings } from "../services/database";
 import { useHistory } from "react-router-dom";
 import Create from "./create";
 
-const Track = ({goalCalories}) => {
+const Track = () => {
   const [data, setData] = useState([]);
   const { currentUser } = useAuth();
   const [selected, setSelected] = useState();
   const [edit, setEdit] = useState();
   const [date, setDate] = useState(new Date().toDateString());
   const [createView, setCreateView] = useState(false);
+  const [goalCalories, setGoalCalories] = useState();
 
   function compare(a, b) {
     if (a.name < b.name) {
@@ -21,6 +22,10 @@ const Track = ({goalCalories}) => {
     }
     return 0;
   }
+
+  useEffect(async () => {
+    await getSettings(currentUser.username, currentUser.token).then(res => setGoalCalories(res.goalCalories));
+  })
 
   const totalCal = data.reduce((a, v) => (a = a + v.calories * v.amount), 0);
   const totalFat = data.reduce((a, v) => (a = a + v.fat * v.amount), 0);

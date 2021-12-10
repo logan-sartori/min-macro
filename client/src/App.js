@@ -18,6 +18,7 @@ import { useState } from "react";
 function App() {
   const [goalCalories, setGoalCalories] = useState(3000);
 
+
   return (
     <Router>
       <AuthProvider>

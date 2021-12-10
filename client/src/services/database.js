@@ -49,4 +49,23 @@ const editFood = async (userFood, token) => {
   }).then((res) => res.json());
 };
 
-export { saveFood, getFoods, deleteFood, editFood, getTotals };
+const saveSettings = async (settings, token) => {
+  return await fetch(`http://10.0.0.55:3000/api/settings`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(settings),
+  })
+}
+
+const getSettings = async (username, token) => {
+  return await fetch(`http://10.0.0.55:3000/api/settings?user=${username}`, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  }).then(res => res.json())
+}
+export { saveFood, getFoods, deleteFood, editFood, getTotals, saveSettings, getSettings };
