@@ -1,11 +1,10 @@
 import React, { useState } from "react";
 import { useAuth } from "../services/authContext";
 import { saveFood } from "../services/database";
-import { useHistory } from "react-router-dom";
 
-const Create = () => {
-  const history = useHistory();
+const Create = ({ date, setCreateView }) => {
   const { currentUser } = useAuth();
+  const [errorMessage, setErrorMessage] = useState();
 
   const [food, setFood] = useState({
     name: "",
@@ -17,23 +16,19 @@ const Create = () => {
     amount: 0,
   });
 
-  const handleSave = () => {
-    console.log(food);
-    // saveFood(
-    //   {
-    //     username: currentUser.username,
-    //     date: date,
-    //     food: food,
-    //   },
-    //   currentUser.token
-    // );
+  const handleSave = async () => {
+    await saveFood(
+      {
+        username: currentUser.username,
+        date: date,
+        food: food,
+      },
+      currentUser.token
+    ).then((res) => {
+      res.result === "success";
+      setCreateView(false);
+    });
   };
-
-  const handleBack = () => {
-    history.push("/track");
-  };
-
-  const handleName = (e) => {};
 
   return (
     <div className="create-wrapper fade">
@@ -48,6 +43,11 @@ const Create = () => {
           ></input>
           <input type="text" placeholder="carbs" onChange={(e) => setFood({ ...food, carbs: e.target.value })}></input>
           <input type="text" placeholder="fat" onChange={(e) => setFood({ ...food, fat: e.target.value })}></input>
+          <input
+            type="text"
+            placeholder="protein"
+            onChange={(e) => setFood({ ...food, protein: e.target.value })}
+          ></input>
           <input
             type="text"
             placeholder="serving unit"
@@ -65,6 +65,10 @@ const Create = () => {
           ></input>
         </div>
         <div className="button-container" onClick={handleSave}>
+          <div className="button" onClick={() => setCreateView(false)}>
+            <i className="fas fa-arrow-left" />
+            back
+          </div>
           <div className="button">
             <i className="fas fa-plus" />
             save

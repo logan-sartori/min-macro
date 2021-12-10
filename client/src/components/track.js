@@ -2,16 +2,15 @@ import React, { useCallback, useEffect, useState } from "react";
 import { useAuth } from "../services/authContext";
 import { getFoods, deleteFood, editFood } from "../services/database";
 import { useHistory } from "react-router-dom";
+import Create from "./create";
 
-const Track = () => {
-
-  const history = useHistory();
+const Track = ({goalCalories}) => {
   const [data, setData] = useState([]);
   const { currentUser } = useAuth();
   const [selected, setSelected] = useState();
   const [edit, setEdit] = useState();
   const [date, setDate] = useState(new Date().toDateString());
-  const [createView, setCreateView] = useState();
+  const [createView, setCreateView] = useState(false);
 
   function compare(a, b) {
     if (a.name < b.name) {
@@ -30,7 +29,7 @@ const Track = () => {
 
   useEffect(() => {
     getFoods(currentUser.username, date, currentUser.token).then((res) => setData(res.sort(compare)));
-  }, [selected]);
+  }, [selected, createView]);
 
   const editChangeName = async (e) => {
     data[edit].name = e.target.value;
@@ -94,8 +93,8 @@ const Track = () => {
   }, [data, selected, edit]);
 
   const handleCreate = () => {
-    history.push("/create");
-  }
+    setCreateView(true);
+  };
 
   const buttonPanel = () => {
     return (
@@ -181,54 +180,61 @@ const Track = () => {
   };
 
   return (
-    <div className="track-wrapper fade">
-      <div className="column-container">
-        <div className="top-container">
-          {getDate()}
-          <div className="date-buttons">
-            <div className="text-button" onClick={previousLog}>
-              previous
+    <>
+      {createView ? (
+        <Create date={date} setCreateView={setCreateView} />
+      ) : (
+        <div className="track-wrapper fade">
+          <div className="calorie goal">Remaining calories: {goalCalories - totalCal}</div>
+          <div className="column-container">
+            <div className="top-container">
+              {getDate()}
+              <div className="date-buttons">
+                <div className="text-button" onClick={previousLog}>
+                  previous
+                </div>
+                <div className="text-button" onClick={nextLog}>
+                  next
+                </div>
+              </div>
             </div>
-            <div className="text-button" onClick={nextLog}>
-              next
-            </div>
+            <table className="list-container">
+              <thead>
+                <tr>
+                  <th key="name">name</th>
+                  <th key="cals"> cals</th>
+                  <th key="carbs"> carbs</th>
+                  <th key="fat"> fat</th>
+                  <th key="protein"> protein</th>
+                  <th key="quantity"> num</th>
+                </tr>
+              </thead>
+              <tbody>{populateList()}</tbody>
+              <tfoot>
+                <tr>
+                  <td>
+                    <span className="sub">totals</span>
+                  </td>
+                  <td>
+                    <span className="sub">{totalCal}</span>
+                  </td>
+                  <td>
+                    <span className="sub">{totalCarb}</span>
+                  </td>
+                  <td>
+                    <span className="sub">{totalFat}</span>
+                  </td>
+                  <td>
+                    <span className="sub">{totalProtein}</span>
+                  </td>
+                </tr>
+              </tfoot>
+            </table>
+            {buttonPanel()}
           </div>
         </div>
-        <table className="list-container">
-          <thead>
-            <tr>
-              <th key="name">name</th>
-              <th key="cals"> cals</th>
-              <th key="carbs"> carbs</th>
-              <th key="fat"> fat</th>
-              <th key="protein"> protein</th>
-              <th key="quantity"> num</th>
-            </tr>
-          </thead>
-          <tbody>{populateList()}</tbody>
-          <tfoot>
-            <tr>
-              <td>
-                <span className="sub">totals</span>
-              </td>
-              <td>
-                <span className="sub">{totalCal}</span>
-              </td>
-              <td>
-                <span className="sub">{totalCarb}</span>
-              </td>
-              <td>
-                <span className="sub">{totalFat}</span>
-              </td>
-              <td>
-                <span className="sub">{totalProtein}</span>
-              </td>
-            </tr>
-          </tfoot>
-        </table>
-        {buttonPanel()}
-      </div>
-    </div>
+      )}
+    </>
   );
 };
 

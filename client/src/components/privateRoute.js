@@ -2,7 +2,7 @@ import React from "react";
 import { Route, Redirect } from "react-router-dom";
 import { useAuth } from "../services/authContext";
 
-export default function PrivateRoute({ component: Component, ...rest }) {
+export default function PrivateRoute({ component: Component, data, ...rest }) {
   const { currentUser } = useAuth();
 
   return (
@@ -10,7 +10,7 @@ export default function PrivateRoute({ component: Component, ...rest }) {
       {...rest}
       render={(props) => {
         return currentUser ? (
-          <Component {...props} />
+          <Component {...data} {...props} />
         ) : (
           <Redirect to="/login" />
         );

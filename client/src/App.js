@@ -7,35 +7,31 @@ import Account from "./components/account";
 import Track from "./components/track";
 import Search from "./components/search";
 import View from "./components/view";
-import Create from "./components/create";
 import PrivateRoute from "./components/privateRoute";
 import "./css/all.css";
 import "./css/app.css";
 
-import {
-  BrowserRouter as Router,
-  Switch,
-  Route,
-  Redirect,
-} from "react-router-dom";
+import { BrowserRouter as Router, Switch, Route, Redirect } from "react-router-dom";
 import { AuthProvider } from "./services/authContext";
+import { useState } from "react";
 
 function App() {
+  const [goalCalories, setGoalCalories] = useState(3000);
+
   return (
     <Router>
       <AuthProvider>
         <div className="main-container">
           <div className="center-container">
-            <Header showHeader={true}/>
+            <Header showHeader={true} />
             <Switch>
               <Route exact path="/" component={Home} />
               <Route path="/register" component={Register} />
               <Route path="/signin" component={SignIn} />
-              <PrivateRoute path="/track" component={Track} />
+              <PrivateRoute path="/track" component={Track} data={{goalCalories}}/>
               <PrivateRoute path="/search" component={Search} />
-              <PrivateRoute path="/account" component={Account} />
+              <PrivateRoute path="/account" component={Account} data={{setGoalCalories}} />
               <PrivateRoute path="/view" component={View} />
-              <PrivateRoute path="/create" component={Create} />
               <Route render={() => <Redirect to={{ pathname: "/" }} />} />
             </Switch>
             <Footer />
