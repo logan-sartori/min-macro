@@ -58,7 +58,7 @@ const Register = () => {
       ) : (
         <div className="text error-text">{errorUsername}</div>
       )}
-      <form>
+      <form className="input-container">
         <input
           className={errorUsername !== "" ? "error" : ""}
           name="username"
@@ -82,6 +82,7 @@ const Register = () => {
         />
       </form>
       <div id="register-button" className="button" onClick={handleRegister}>
+        <i className="fas fa-plus" />
         register
       </div>
     </div>

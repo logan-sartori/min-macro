@@ -62,6 +62,10 @@ body {
     transform: rotate(360deg);
   }
 }
+.hidden {
+  display: none !important;
+}
+
 .button {
   color: #212222;
   cursor: pointer;
@@ -289,7 +293,7 @@ input {
 .home-container {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1rem;
 }
 .home-container .main-text {
   display: flex;
@@ -361,6 +365,7 @@ input {
   justify-content: center;
   align-items: center;
   gap: 1rem;
+  padding: 0.5rem;
 }
 
 .footer-container {
@@ -378,7 +383,7 @@ input {
   border: solid 3px #c82931;
 }
 .signin-container .text {
-  font-size: 2rem;
+  font-size: 1rem;
 }
 .signin-container .error-text {
   color: #c82931;
@@ -393,19 +398,28 @@ input {
 
 .settings-container {
   display: flex;
-  justify-content: center;
   flex-direction: column;
+  gap: 1rem;
   align-items: center;
-  gap: 2rem;
 }
-.settings-container .main-text {
-  font-size: 2rem;
-}
-.settings-container .settings-container {
+.settings-container .calorie-container {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  gap: 1rem;
+}
+.settings-container .calorie-container .input-container {
+  display: flex;
   align-items: center;
+  gap: 1rem;
+}
+.settings-container .logout-container {
+  display: flex;
+  align-self: left;
+  gap: 1rem;
+}
+.settings-container .t {
+  display: flex;
+  align-self: left !important;
 }
 
 .search-container {
@@ -558,6 +572,9 @@ input {
 .track-wrapper .selected {
   font-weight: bolder;
 }
+.track-wrapper .calorie-goal {
+  display: flex;
+}
 .track-wrapper .date-buttons {
   display: flex;
   gap: 1rem;
@@ -571,6 +588,11 @@ input {
 .track-wrapper .top-container {
   max-height: 300px;
   width: auto;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+}
+.track-wrapper .goal-container {
   display: flex;
   gap: 1rem;
   justify-content: space-between;
@@ -620,6 +642,18 @@ input {
 .create-wrapper .wrapper .button-container {
   display: flex;
   justify-content: center;
+  gap: 1rem;
+}
+
+.register {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+}
+.register .input-container {
+  display: flex;
+  flex-direction: column;
   gap: 1rem;
 }
 

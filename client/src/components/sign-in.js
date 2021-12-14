@@ -50,6 +50,7 @@ const SignIn = () => {
         />
       </form>
       <div id="sign-in-button" onClick={handleSignIn} className="button">
+      <i className="fas fa-sign-in-alt" />
         sign-in
       </div>
     </div>

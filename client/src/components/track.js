@@ -24,8 +24,8 @@ const Track = () => {
   }
 
   useEffect(async () => {
-    await getSettings(currentUser.username, currentUser.token).then(res => setGoalCalories(res.goalCalories));
-  })
+    await getSettings(currentUser.username, currentUser.token).then((res) => setGoalCalories(res.goalCalories));
+  });
 
   const totalCal = data.reduce((a, v) => (a = a + v.calories * v.amount), 0);
   const totalFat = data.reduce((a, v) => (a = a + v.fat * v.amount), 0);
@@ -104,24 +104,24 @@ const Track = () => {
   const buttonPanel = () => {
     return (
       <div className="button-container">
+        <div className="button" onClick={handleCreate}>
+          <i className="fas fa-plus-circle"></i>create
+        </div>
         <div className="button" onClick={handleEdit}>
           {edit !== undefined ? (
-            <span className="sub">
-              <i className="fas fa-list"></i> save
+            <span className="save">
+              <i className="fas fa-save"></i> save
             </span>
           ) : (
             <div>
-              <i className="fas fa-list"></i> edit
+              <i className="fas fa-wrench"></i> edit
             </div>
           )}
-        </div>
-        <div className="button" onClick={handleCreate}>
-          <i className="fas fa-plus-circle"></i>create
         </div>
         <div className="button" onClick={deleteHandler}>
           <i className="fas fa-trash-alt"></i>delete
         </div>
-        <div className="button" onClick={clear}>
+        <div className="button hidden" onClick={clear}>
           <i className="far fa-times-circle"></i>clear
         </div>
       </div>
@@ -190,8 +190,12 @@ const Track = () => {
         <Create date={date} setCreateView={setCreateView} />
       ) : (
         <div className="track-wrapper fade">
-          <div className="calorie goal">Remaining calories: {goalCalories - totalCal}</div>
           <div className="column-container">
+            <div className="calorie-goal">
+              <div>
+                remaining calories: <span className="sub">{goalCalories - totalCal}</span>
+              </div>
+            </div>
             <div className="top-container">
               {getDate()}
               <div className="date-buttons">

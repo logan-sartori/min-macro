@@ -24,18 +24,18 @@ const Account = ({ setGoalCalories }) => {
   };
 
   return (
-    <div className="settings-container fade">
-      <div className="main-text">settings</div>
-      <div style={{display: "flex", gap: "1rem", alignItems: "center"}}>
-        <input type="text" placeholder="goal calories" onChange={handleCaloriesChange} />
-        <div className="button" onClick={save}>
-          <i className="fas fa-plus" />
-          save
+    <div className="settings-container">
+      <div className="calorie-container">
+        <div>goal calories</div>
+        <div className="input-container">
+          <input type="text" placeholder="goal calories" onChange={handleCaloriesChange} />
+          <div className="button" onClick={save}>
+            <i className="fas fa-plus" />
+            save
+          </div>
         </div>
       </div>
-
-      <div className="settings-container">
-        <div>welcome {currentUser.username} </div>
+      <div className="logout-container">
         <div className="button" onClick={handleLogout}>
           <i className="fas fa-sign-out-alt" />
           logout

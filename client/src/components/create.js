@@ -17,6 +17,10 @@ const Create = ({ date, setCreateView }) => {
   });
 
   const handleSave = async () => {
+    if (food.name === "") {
+      return
+    }
+    
     await saveFood(
       {
         username: currentUser.username,

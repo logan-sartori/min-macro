@@ -10,8 +10,13 @@
     color: $sub-color;
   }
 
+
   .selected {
     font-weight: bolder;
+  }
+
+  .calorie-goal {
+    display: flex;
   }
 
   .date-buttons {
@@ -33,11 +38,15 @@
     justify-content: space-between;
   }
 
+  .goal-container {
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+  }
+
   .column-container {
     display: flex;
     flex-direction: column;
-    .graph-container {
-    }
     gap: 1rem;
     .list-container {
       padding: 1rem;
