@@ -18,7 +18,7 @@ const SignIn = () => {
 
   const handleSignIn = async (e) => {
     e.preventDefault();
-    console.log("clicked")
+    console.log("clicked");
     if (await signIn(info)) {
       history.push("/");
     } else {
@@ -28,12 +28,12 @@ const SignIn = () => {
 
   return (
     <div className="signin-container fade">
-      {error ? (
-        <div className="text error-text">invalid username or password</div>
-      ) : (
-        <div className="text">enter account info</div>
-      )}
       <form>
+        {error ? (
+          <div className="text error-text">invalid username or password</div>
+        ) : (
+          <div className="text">enter account info</div>
+        )}
         <input
           className={error ? "error" : ""}
           name="username"
@@ -50,7 +50,7 @@ const SignIn = () => {
         />
       </form>
       <div id="sign-in-button" onClick={handleSignIn} className="button">
-      <i className="fas fa-sign-in-alt" />
+        <i className="fas fa-sign-in-alt" />
         sign-in
       </div>
     </div>

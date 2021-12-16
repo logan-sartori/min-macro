@@ -48,10 +48,10 @@
     display: flex;
     flex-direction: column;
     gap: 1rem;
+    width: 85%;
     .list-container {
       padding: 1rem;
       max-height: 300px;
-      width: auto;
       overflow-y: scroll;
       border-radius: $roundness;
       background-color: $panel-color;

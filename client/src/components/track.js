@@ -13,6 +13,19 @@ const Track = () => {
   const [createView, setCreateView] = useState(false);
   const [goalCalories, setGoalCalories] = useState();
 
+  useEffect(async () => {
+    await getSettings(currentUser.username, currentUser.token).then((res) => setGoalCalories(res.goalCalories));
+  });
+
+  useEffect(() => {
+    getFoods(currentUser.username, date, currentUser.token).then((res) => setData(res.sort(compare)));
+  }, [selected, createView]);
+
+  const totalCal = data.reduce((a, v) => (a = a + v.calories * v.amount), 0);
+  const totalFat = data.reduce((a, v) => (a = a + v.fat * v.amount), 0);
+  const totalCarb = data.reduce((a, v) => (a = a + v.carbs * v.amount), 0);
+  const totalProtein = data.reduce((a, v) => (a = a + v.protein * v.amount), 0);
+
   function compare(a, b) {
     if (a.name < b.name) {
       return -1;
@@ -22,19 +35,6 @@ const Track = () => {
     }
     return 0;
   }
-
-  useEffect(async () => {
-    await getSettings(currentUser.username, currentUser.token).then((res) => setGoalCalories(res.goalCalories));
-  });
-
-  const totalCal = data.reduce((a, v) => (a = a + v.calories * v.amount), 0);
-  const totalFat = data.reduce((a, v) => (a = a + v.fat * v.amount), 0);
-  const totalCarb = data.reduce((a, v) => (a = a + v.carbs * v.amount), 0);
-  const totalProtein = data.reduce((a, v) => (a = a + v.protein * v.amount), 0);
-
-  useEffect(() => {
-    getFoods(currentUser.username, date, currentUser.token).then((res) => setData(res.sort(compare)));
-  }, [selected, createView]);
 
   const editChangeName = async (e) => {
     data[edit].name = e.target.value;
@@ -84,13 +84,15 @@ const Track = () => {
 
   const populateList = useCallback(() => {
     return data.map((food, idx) => {
+      const name = food.name.length > 30 ? food.name.substring(0, 30) + "..." : food.name;
       return (
         <tr key={idx}>
-          {rowData(idx, food.name, editChangeName, "name")}
+          {rowData(idx, name, editChangeName, "name")}
           {rowData(idx, food.calories, editChangeCals, "num")}
           {rowData(idx, food.carbs, editChangeCarbs, "num")}
           {rowData(idx, food.fat, editChangeFat, "num")}
           {rowData(idx, food.protein, editChangeProtein, "num")}
+          <td>{food.serving_qty + " " + food.serving_unit}</td>
           {rowData(idx, food.amount, editChangeNum, "num")}
         </tr>
       );
@@ -101,7 +103,7 @@ const Track = () => {
     setCreateView(true);
   };
 
-  const buttonPanel = () => {
+  const ButtonPanel = () => {
     return (
       <div className="button-container">
         <div className="button" onClick={handleCreate}>
@@ -215,6 +217,7 @@ const Track = () => {
                   <th key="carbs"> carbs</th>
                   <th key="fat"> fat</th>
                   <th key="protein"> protein</th>
+                  <th key="serving"> serving</th>
                   <th key="quantity"> num</th>
                 </tr>
               </thead>
@@ -239,7 +242,7 @@ const Track = () => {
                 </tr>
               </tfoot>
             </table>
-            {buttonPanel()}
+            <ButtonPanel />
           </div>
         </div>
       )}

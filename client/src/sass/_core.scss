@@ -81,3 +81,11 @@ body {
 .hidden {
   display: none !important;
 }
+
+.error {
+  border: solid 3px $error-color;
+}
+
+.error-text {
+  color: $error-color;
+}

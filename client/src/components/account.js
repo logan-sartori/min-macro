@@ -24,7 +24,7 @@ const Account = ({ setGoalCalories }) => {
   };
 
   return (
-    <div className="settings-container">
+    <div className="settings-container fade">
       <div className="calorie-container">
         <div>goal calories</div>
         <div className="input-container">

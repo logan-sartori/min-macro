@@ -1,3 +1,4 @@
+import { set } from "mongoose";
 import React, { useState } from "react";
 import { useAuth } from "../services/authContext";
 import { saveFood } from "../services/database";
@@ -18,9 +19,12 @@ const Create = ({ date, setCreateView }) => {
 
   const handleSave = async () => {
     if (food.name === "") {
-      return
+      setErrorMessage("food name required");
+      return;
+    } else {
+      setErrorMessage();
     }
-    
+
     await saveFood(
       {
         username: currentUser.username,
@@ -34,12 +38,29 @@ const Create = ({ date, setCreateView }) => {
     });
   };
 
+  const onNameChange = (e) => {
+    setErrorMessage()
+    setFood({ ...food, name: e.target.value });
+  };
+
   return (
     <div className="create-wrapper fade">
       <div className="wrapper">
         <div className="input-wrapper">
-          <div className="top-text">enter food values</div>
-          <input type="text" placeholder="name" onChange={(e) => setFood({ ...food, name: e.target.value })}></input>
+          {
+            errorMessage === undefined ? (
+              <div className="top-text">enter food values</div>
+            ) : (
+              <div className="top-text error-text">foodname required</div>
+            )
+            /* <div className="top-text">enter food values</div> */
+          }
+          <input
+            className={errorMessage === undefined ? "" : "error"}
+            type="text"
+            placeholder="name"
+            onChange={onNameChange}
+          ></input>
           <input
             type="text"
             placeholder="calories"

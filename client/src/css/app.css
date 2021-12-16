@@ -66,6 +66,14 @@ body {
   display: none !important;
 }
 
+.error {
+  border: solid 3px #c82931;
+}
+
+.error-text {
+  color: #c82931;
+}
+
 .button {
   color: #212222;
   cursor: pointer;
@@ -392,7 +400,6 @@ input {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: center;
   gap: 1rem;
 }
 
@@ -601,12 +608,12 @@ input {
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  width: 85%;
   text-align: left;
 }
 .track-wrapper .column-container .list-container {
   padding: 1rem;
   max-height: 300px;
-  width: auto;
   overflow-y: scroll;
   border-radius: 0.5rem;
   background-color: rgba(0, 0, 0, 0.1);
