@@ -1,6 +1,5 @@
 const searchApi = async (query, token) => {
-  console.log(process.env.REACT_APP_SERVER_ADDRESS)
-  return await fetch(`${process.env.REACT_APP_REACT_APP_SERVER_ADDRESS}/api/search?query=${query}`, {
+  return await fetch(`${process.env.REACT_APP_SERVER_ADDRESS}/api/search?query=${query}`, {
     method: "GET",
     headers: {
       Authorization: `Bearer ${token}`,

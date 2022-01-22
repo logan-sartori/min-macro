@@ -22,7 +22,7 @@ const AuthProvider = ({ children }) => {
   }, []);
 
   const signIn = async (info) => {
-    const res = await fetch(`${process.env}/api/signin/`, {
+    const res = await fetch(`${process.env.REACT_APP_SERVER_ADDRESS}/api/signin/`, {
       method: "POST",
       headers: {
         Accept: "application/json",

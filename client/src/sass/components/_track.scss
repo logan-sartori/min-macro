@@ -10,11 +10,6 @@
     color: $sub-color;
   }
 
-
-  .selected {
-    // font-weight: bolder;
-  }
-
   .calorie-goal {
     display: flex;
   }
@@ -59,7 +54,7 @@
       .selectable {
         &:hover {
           // font-weight: bolder;
-          //color: $main-color;
+          color: $sub-color;
           cursor: pointer;
           //transform: scale(1.01);
         }

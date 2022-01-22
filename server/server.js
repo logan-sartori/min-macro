@@ -19,13 +19,6 @@ const port = 3000;
 
 app.use(express.static(path.join(__dirname, "../client/build")));
 
-console.log(__dirname);
-
-app.get("/users", authenticateToken, async (req, res) => {
-  const data = await User.find();
-  res.json(data);
-});
-
 app.post("/api/register", async (req, res) => {
   const { username, password } = req.body;
   const existingUser = await User.findOne({ username });

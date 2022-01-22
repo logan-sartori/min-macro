@@ -406,7 +406,6 @@ input {
 .settings-container {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
   align-items: center;
 }
 .settings-container .calorie-container {
@@ -620,6 +619,7 @@ input {
   border-spacing: 2rem 0.5rem;
 }
 .track-wrapper .column-container .list-container .selectable:hover {
+  color: #aaaaaa;
   cursor: pointer;
 }
 .track-wrapper .button-container {
