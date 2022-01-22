@@ -6,10 +6,6 @@ const connectToDatabase = require("./db.js");
 const User = require("./models/user.js");
 const cors = require("cors");
 const apiSearch = require("./apiService");
-const user = require("./models/user.js");
-const { isError } = require("util");
-const { O_RDONLY } = require("constants");
-const { use } = require("bcrypt/promises");
 
 require("dotenv").config();
 
@@ -42,6 +38,9 @@ app.post("/api/register", async (req, res) => {
       const user = new User({
         username: username,
         password: hashedPassword,
+        settings: {
+          goalCalories: 2000
+        }
       });
       const savedUser = await user.save();
       res.status(201).send({ username: savedUser.username, password: savedUser.password });
@@ -56,6 +55,7 @@ app.post("/api/settings", authenticateToken, async (req, res) => {
   const user = await User.findOne({username});
   user.settings = { ...user.settings, goalCalories: settings.goalCalories}
   await user.save();
+  res.json({result: "saved settings"});
 })
 
 app.get("/api/settings", authenticateToken, async (req, res) => {
@@ -102,7 +102,7 @@ app.post("/api/save", authenticateToken, async (req, res) => {
     protein: food.protein == undefined ? 0 : food.protein,
     serving_qty: food.serving_qty,
     serving_unit: food.serving_unit,
-    amount: food.amount,
+    amount: food.amount == undefined ? 0 : food.amount,
   };
 
   if (currentLog == undefined) {

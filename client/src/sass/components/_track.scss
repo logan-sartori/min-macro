@@ -12,7 +12,7 @@
 
 
   .selected {
-    font-weight: bolder;
+    // font-weight: bolder;
   }
 
   .calorie-goal {
@@ -58,8 +58,8 @@
       border-spacing: 2rem 0.5rem;
       .selectable {
         &:hover {
-          font-weight: bolder;
-          color: $main-color;
+          // font-weight: bolder;
+          //color: $main-color;
           cursor: pointer;
           //transform: scale(1.01);
         }

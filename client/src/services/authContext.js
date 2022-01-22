@@ -4,8 +4,7 @@ const AuthContext = React.createContext();
 
 const storageKeyUser = "currentUserKey";
 
-const saveUser = (user) =>
-  localStorage.setItem(storageKeyUser, JSON.stringify(user));
+const saveUser = (user) => localStorage.setItem(storageKeyUser, JSON.stringify(user));
 const loadUser = () => JSON.parse(localStorage.getItem(storageKeyUser));
 const logoutUser = () => localStorage.removeItem(storageKeyUser);
 
@@ -23,7 +22,7 @@ const AuthProvider = ({ children }) => {
   }, []);
 
   const signIn = async (info) => {
-    const res = await fetch("http://10.0.0.55:3000/api/signin/", {
+    const res = await fetch(`${process.env}/api/signin/`, {
       method: "POST",
       headers: {
         Accept: "application/json",
@@ -41,7 +40,7 @@ const AuthProvider = ({ children }) => {
   };
 
   const register = async (info) => {
-    const res = await fetch("http://10.0.0.55:3000/api/register", {
+    const res = await fetch(`${process.env.REACT_APP_SERVER_ADDRESS}/api/register`, {
       method: "POST",
       headers: {
         Accept: "application/json",
@@ -69,11 +68,7 @@ const AuthProvider = ({ children }) => {
     register,
   };
 
-  return (
-    <AuthContext.Provider value={value}>
-      {!loading && children}
-    </AuthContext.Provider>
-  );
+  return <AuthContext.Provider value={value}>{!loading && children}</AuthContext.Provider>;
 };
 
 export { AuthProvider, useAuth };

@@ -1,5 +1,5 @@
 const saveFood = async (userFood, token) => {
-  return await fetch(`http://10.0.0.55:3000/api/save`, {
+  return await fetch(`${process.env.REACT_APP_SERVER_ADDRESS}/api/save`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${token}`,
@@ -10,7 +10,7 @@ const saveFood = async (userFood, token) => {
 };
 
 const getFoods = async (username, date, token) => {
-  return await fetch(`http://10.0.0.55:3000/api/foods?user=${username}&date=${date}`, {
+  return await fetch(`${process.env.REACT_APP_SERVER_ADDRESS}/api/foods?user=${username}&date=${date}`, {
     method: "GET",
     headers: {
       Authorization: `Bearer ${token}`,
@@ -19,7 +19,7 @@ const getFoods = async (username, date, token) => {
 };
 
 const getTotals = async (username, token) => {
-  return await fetch(`http://10.0.0.55:3000/api/track?username=${username}`, {
+  return await fetch(`${process.env.REACT_APP_SERVER_ADDRESS}/api/track?username=${username}`, {
     method: "GET",
     headers: {
       Authorization: `Bearer ${token}`,
@@ -28,7 +28,7 @@ const getTotals = async (username, token) => {
 };
 
 const deleteFood = async (userFood, token) => {
-  return await fetch(`http://10.0.0.55:3000/api/delete-food`, {
+  return await fetch(`${process.env.REACT_APP_SERVER_ADDRESS}/api/delete-food`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${token}`,
@@ -39,7 +39,7 @@ const deleteFood = async (userFood, token) => {
 };
 
 const editFood = async (userFood, token) => {
-  return await fetch(`http://10.0.0.55:3000/api/edit-food`, {
+  return await fetch(`${process.env.REACT_APP_SERVER_ADDRESS}/api/edit-food`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${token}`,
@@ -50,7 +50,7 @@ const editFood = async (userFood, token) => {
 };
 
 const saveSettings = async (settings, token) => {
-  return await fetch(`http://10.0.0.55:3000/api/settings`, {
+  return await fetch(`${process.env.REACT_APP_SERVER_ADDRESS}/api/settings`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${token}`,
@@ -61,7 +61,7 @@ const saveSettings = async (settings, token) => {
 }
 
 const getSettings = async (username, token) => {
-  return await fetch(`http://10.0.0.55:3000/api/settings?user=${username}`, {
+  return await fetch(`${process.env.REACT_APP_SERVER_ADDRESS}/api/settings?user=${username}`, {
     method: "GET",
     headers: {
       Authorization: `Bearer ${token}`,

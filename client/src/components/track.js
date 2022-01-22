@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { useAuth } from "../services/authContext";
 import { getFoods, deleteFood, editFood, getSettings } from "../services/database";
-import { useHistory } from "react-router-dom";
 import Create from "./create";
 
 const Track = () => {
@@ -92,7 +91,6 @@ const Track = () => {
           {rowData(idx, food.carbs, editChangeCarbs, "num")}
           {rowData(idx, food.fat, editChangeFat, "num")}
           {rowData(idx, food.protein, editChangeProtein, "num")}
-          <td>{food.serving_qty + " " + food.serving_unit}</td>
           {rowData(idx, food.amount, editChangeNum, "num")}
         </tr>
       );
@@ -195,7 +193,7 @@ const Track = () => {
           <div className="column-container">
             <div className="calorie-goal">
               <div>
-                remaining calories: <span className="sub">{goalCalories - totalCal}</span>
+                remaining calories: <span className="sub">{`${goalCalories - totalCal}`}</span>
               </div>
             </div>
             <div className="top-container">
@@ -218,7 +216,6 @@ const Track = () => {
                   <th key="fat"> fat</th>
                   <th key="protein"> protein</th>
                   <th key="serving"> serving</th>
-                  <th key="quantity"> num</th>
                 </tr>
               </thead>
               <tbody>{populateList()}</tbody>

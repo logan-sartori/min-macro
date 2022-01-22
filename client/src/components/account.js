@@ -7,6 +7,7 @@ const Account = ({ setGoalCalories }) => {
   const history = useHistory();
   const { currentUser, logOut } = useAuth();
   const [settingsCals, setSettingsCals] = useState();
+  const [saved, setSaved] = useState();
 
   const handleLogout = () => {
     logOut();
@@ -14,13 +15,16 @@ const Account = ({ setGoalCalories }) => {
   };
 
   const save = async () => {
-    await saveSettings({ username: currentUser.username, settings: { goalCalories: settingsCals } }, currentUser.token);
+    await saveSettings(
+      { username: currentUser.username, settings: { goalCalories: settingsCals } },
+      currentUser.token
+    ).then((res) => setSaved(res.result));
     setGoalCalories(settingsCals);
   };
 
   const handleCaloriesChange = (e) => {
-    console.log("test");
     setSettingsCals(e.target.value);
+    setSaved();
   };
 
   return (
@@ -34,6 +38,7 @@ const Account = ({ setGoalCalories }) => {
             save
           </div>
         </div>
+        <div className="saved">{saved !== undefined ? `saved goal!` : ""}</div>
       </div>
       <div className="logout-container">
         <div className="button" onClick={handleLogout}>

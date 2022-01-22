@@ -428,6 +428,9 @@ input {
   display: flex;
   align-self: left !important;
 }
+.settings-container .saved {
+  align-self: center;
+}
 
 .search-container {
   display: flex;
@@ -576,9 +579,6 @@ input {
 .track-wrapper .sub {
   color: #aaaaaa;
 }
-.track-wrapper .selected {
-  font-weight: bolder;
-}
 .track-wrapper .calorie-goal {
   display: flex;
 }
@@ -620,8 +620,6 @@ input {
   border-spacing: 2rem 0.5rem;
 }
 .track-wrapper .column-container .list-container .selectable:hover {
-  font-weight: bolder;
-  color: #212222;
   cursor: pointer;
 }
 .track-wrapper .button-container {

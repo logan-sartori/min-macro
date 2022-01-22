@@ -42,7 +42,7 @@ const Register = () => {
       if (res.error) {
         setErrorUsername(res.error);
       } else {
-        history.push("/track");
+        history.push("/");
       }
     }
   };
