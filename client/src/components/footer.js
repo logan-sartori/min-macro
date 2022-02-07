@@ -3,7 +3,7 @@ import React from 'react';
 
 const Footer = () => {
     const onClick = () => {
-        window.open("http://54.88.168.72:3001")
+        window.open("https://logansartori.dev")
     }
     return (
         <div className="footer-container">
