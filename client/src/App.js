@@ -18,9 +18,10 @@ import { useState } from "react";
 function App() {
   const [goalCalories, setGoalCalories] = useState(3000);
 
+  const basename = process.env.REACT_APP_BASENAME || null
 
   return (
-    <Router>
+    <Router basename={basename}>
       <AuthProvider>
         <div className="main-container">
           <div className="center-container">
