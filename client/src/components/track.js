@@ -57,7 +57,7 @@ const Track = () => {
   const getDate = () => {
     return (
       <div>
-        food log for <span className="sub">{date}</span>
+        <span className="log-date">food log for</span> <span className="sub">{date}</span>
       </div>
     );
   };

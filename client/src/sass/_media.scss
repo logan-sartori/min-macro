@@ -1,0 +1,85 @@
+$sm: 0.8rem;
+$bg: 1.5rem;
+@media screen and (max-width: 900px) {
+  input {
+    font-size: $sm;
+    border-radius: .3rem;
+  }
+  body {
+    font-size: $sm !important;
+  }
+  .home-container {
+    .main-text {
+      .title-text {
+        font-size: $bg;
+      }
+      .sub-text {
+        font-size: $sm;
+      }
+    }
+    .panel-container {
+      .panel {
+        .icon {
+          font-size: $bg;
+        }
+        .panel-text {
+          font-size: $sm;
+        }
+      }
+    }
+  }
+  .header-container {
+    .logo-container {
+      .logo-text {
+        font-size: 1rem;
+      }
+      .sub-text {
+        display: none;
+        font-size: $sm;
+      }
+    }
+    .menu-container {
+      font-size: $sm;
+    }
+  }
+  .footer-container {
+    font-size: $sm;
+  }
+  .search-container {
+    i {
+      font-size: $bg;
+    }
+    font-size: $sm;
+    input {
+      width: 275px;
+    }
+    .nutrients-container {
+      .item {
+        font-size: $sm;
+      }
+      min-width: 100px;
+    }
+    .title {
+      font-size: $sm;
+    }
+  }
+  .track-wrapper {
+    font-size: $sm;
+    .column-container {
+      input {
+        line-height: $sm;
+        font-size: $sm;
+        width: 2rem;
+      }
+      .log-date {
+        display: none;
+      }
+      .list-container {
+        width: auto;
+        font-size: .6rem;
+        border-spacing: .3rem .3rem;
+      }
+    }
+    
+  }
+}

@@ -406,6 +406,7 @@ input {
 .settings-container {
   display: flex;
   flex-direction: column;
+  gap: 1rem;
   align-items: center;
 }
 .settings-container .calorie-container {
@@ -420,7 +421,6 @@ input {
 }
 .settings-container .logout-container {
   display: flex;
-  align-self: left;
   gap: 1rem;
 }
 .settings-container .t {
@@ -478,6 +478,7 @@ input {
   display: flex;
   flex-direction: row;
   gap: 1rem;
+  align-items: center;
 }
 .search-container i {
   font-size: 2rem;
@@ -677,6 +678,81 @@ input {
   justify-content: space-between;
   width: 100%;
   gap: 1rem;
+}
+
+@media screen and (max-width: 900px) {
+  input {
+    font-size: 0.8rem;
+    border-radius: 0.3rem;
+  }
+
+  body {
+    font-size: 0.8rem !important;
+  }
+
+  .home-container .main-text .title-text {
+    font-size: 1.5rem;
+  }
+  .home-container .main-text .sub-text {
+    font-size: 0.8rem;
+  }
+  .home-container .panel-container .panel .icon {
+    font-size: 1.5rem;
+  }
+  .home-container .panel-container .panel .panel-text {
+    font-size: 0.8rem;
+  }
+
+  .header-container .logo-container .logo-text {
+    font-size: 1rem;
+  }
+  .header-container .logo-container .sub-text {
+    display: none;
+    font-size: 0.8rem;
+  }
+  .header-container .menu-container {
+    font-size: 0.8rem;
+  }
+
+  .footer-container {
+    font-size: 0.8rem;
+  }
+
+  .search-container {
+    font-size: 0.8rem;
+  }
+  .search-container i {
+    font-size: 1.5rem;
+  }
+  .search-container input {
+    width: 275px;
+  }
+  .search-container .nutrients-container {
+    min-width: 100px;
+  }
+  .search-container .nutrients-container .item {
+    font-size: 0.8rem;
+  }
+  .search-container .title {
+    font-size: 0.8rem;
+  }
+
+  .track-wrapper {
+    font-size: 0.8rem;
+  }
+  .track-wrapper .column-container input {
+    line-height: 0.8rem;
+    font-size: 0.8rem;
+    width: 2rem;
+  }
+  .track-wrapper .column-container .log-date {
+    display: none;
+  }
+  .track-wrapper .column-container .list-container {
+    width: auto;
+    font-size: 0.6rem;
+    border-spacing: 0.3rem 0.3rem;
+  }
 }
 
 /*# sourceMappingURL=app.css.map */
