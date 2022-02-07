@@ -1,8 +1,8 @@
 {
   "files": {
     "main.css": "/min-macro/static/css/main.3e6d1101.chunk.css",
-    "main.js": "/min-macro/static/js/main.b0fb01b5.chunk.js",
-    "main.js.map": "/min-macro/static/js/main.b0fb01b5.chunk.js.map",
+    "main.js": "/min-macro/static/js/main.404e585a.chunk.js",
+    "main.js.map": "/min-macro/static/js/main.404e585a.chunk.js.map",
     "runtime-main.js": "/min-macro/static/js/runtime-main.5d2f2e4c.js",
     "runtime-main.js.map": "/min-macro/static/js/runtime-main.5d2f2e4c.js.map",
     "static/js/2.bbb5b833.chunk.js": "/min-macro/static/js/2.bbb5b833.chunk.js",
@@ -16,6 +16,6 @@
     "static/js/runtime-main.5d2f2e4c.js",
     "static/js/2.bbb5b833.chunk.js",
     "static/css/main.3e6d1101.chunk.css",
-    "static/js/main.b0fb01b5.chunk.js"
+    "static/js/main.404e585a.chunk.js"
   ]
 }
