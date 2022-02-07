@@ -175,7 +175,7 @@ app.get("/api/search/common", authenticateToken, async (req, res) => {
   res.json(result);
 });
 
-app.get("/min-macro", (req, res) => {
+app.get("/*", (req, res) => {
   res.sendFile(path.join(__dirname, "../client/build/index.html"));
 });
 
