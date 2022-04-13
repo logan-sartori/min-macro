@@ -32,8 +32,8 @@ app.post("/api/register", async (req, res) => {
         username: username,
         password: hashedPassword,
         settings: {
-          goalCalories: 2000
-        }
+          goalCalories: 2000,
+        },
       });
       const savedUser = await user.save();
       res.status(201).send({ username: savedUser.username, password: savedUser.password });
@@ -45,17 +45,17 @@ app.post("/api/register", async (req, res) => {
 });
 app.post("/api/settings", authenticateToken, async (req, res) => {
   const { username, settings } = req.body;
-  const user = await User.findOne({username});
-  user.settings = { ...user.settings, goalCalories: settings.goalCalories}
+  const user = await User.findOne({ username });
+  user.settings = { ...user.settings, goalCalories: settings.goalCalories };
   await user.save();
-  res.json({result: "saved settings"});
-})
+  res.json({ result: "saved settings" });
+});
 
 app.get("/api/settings", authenticateToken, async (req, res) => {
   const username = req.query.user;
-  const user = await User.findOne({username})
-  res.json(user.settings)
-})
+  const user = await User.findOne({ username });
+  res.json(user.settings);
+});
 
 app.post("/api/signin", async (req, res) => {
   const { username, password } = req.body;
@@ -90,13 +90,13 @@ app.post("/api/save", authenticateToken, async (req, res) => {
   let currentLog = user.log.find((l) => l.date == date);
   const foodToAdd = {
     name: food.name,
-    calories: food.calories == undefined ? 0 : food.calories,
-    carbs: food.carbs == undefined ? 0 : food.carbs,
-    fat: food.fat == undefined ? 0 : food.fat,
-    protein: food.protein == undefined ? 0 : food.protein,
-    serving_qty: food.serving_qty,
+    calories: food.calories == undefined ? 0 : Math.round(food.calories),
+    carbs: food.carbs == undefined ? 0 : Math.round(food.carbs),
+    fat: food.fat == undefined ? 0 : Math.round(food.fat),
+    protein: food.protein == undefined ? 0 : Math.round(food.protein),
+    serving_qty: Math.round(food.serving_qty),
     serving_unit: food.serving_unit,
-    amount: food.amount == undefined ? 0 : food.amount,
+    amount: food.amount == undefined ? 0 : Math.round(food.amount),
   };
 
   if (currentLog == undefined) {
@@ -131,7 +131,7 @@ app.post("/api/delete-food", authenticateToken, async (req, res) => {
     let editedFoods = log.foods.filter((f) => f._id != food._id);
     log.foods = editedFoods;
   }
-  user.log = user.log.filter(i => i._id != log._id);
+  user.log = user.log.filter((i) => i._id != log._id);
   user.log.push(log);
   await user.save();
   res.json({ result: "success" });
@@ -144,7 +144,7 @@ app.post("/api/edit-food", authenticateToken, async (req, res) => {
   let editedFoods = log.foods.filter((f) => f._id != food._id);
   editedFoods.push(food);
   log.foods = editedFoods;
-  user.log = user.log.filter(i => i._id != log._id); 
+  user.log = user.log.filter((i) => i._id != log._id);
   user.log.push(log);
   await user.save();
 });

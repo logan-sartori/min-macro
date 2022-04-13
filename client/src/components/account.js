@@ -27,6 +27,27 @@ const Account = ({ setGoalCalories }) => {
     setSaved();
   };
 
+  const About = () => {
+    return (
+      <div style={{ maxWidth: "75%" }}>
+        <p>brief about</p>
+        <p>
+          This app was my first experience with full stack web development. As some of my friends have begun to use it,
+          I have been maintaining it when I have time between my coursework, as I am still in college. This does work
+          with a free API key that has a limited amount of uses, so if searching seems to be broken I am most likely out
+          of API accesses for the day.
+        </p>
+        <p>
+          The styling of this site was heavily inspired by{" "}
+          <span className="text-button" onClick={() => window.open("https://monkeytype.com")}>
+            monkeytype
+          </span>
+          . I really enjoy using their site and the styles in which it is composed of.
+        </p>
+      </div>
+    );
+  };
+
   return (
     <div className="settings-container fade">
       <div className="calorie-container">
@@ -46,6 +67,7 @@ const Account = ({ setGoalCalories }) => {
           logout
         </div>
       </div>
+      <About />
     </div>
   );
 };
