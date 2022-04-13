@@ -56,6 +56,7 @@ app.get("/api/settings", authenticateToken, async (req, res) => {
   const user = await User.findOne({username})
   res.json(user.settings)
 })
+
 app.post("/api/signin", async (req, res) => {
   const { username, password } = req.body;
 
@@ -67,7 +68,7 @@ app.post("/api/signin", async (req, res) => {
 
   try {
     if (await bcrypt.compare(password, user.password)) {
-      const tok = jwt.sign(user.toJSON(), process.env.ACCESS_TOKEN_SECRET);
+      const tok = jwt.sign(JSON.stringify({ username: user.username }), process.env.ACCESS_TOKEN_SECRET);
       const u = {
         token: tok,
         username: user.username,
